@@ -1,0 +1,53 @@
+There is a finite set  $\goodsset$ of \emph{goods}, with $|\goodsset|=\ngoods$,  and a finite set $\agentset$ of agents, with $|\agentset| = \nagents$. Each good $\good$ has a finite integer \emph{capacity} $\supply{\good}\in \mathbb{N}$. 
+
+ 
+
+
+ 
+A \emph{bundle} is an integral vector, $\bundle \in \mathbb{N}^m$.  
+If $\x$ contains good $\good$, we use $(\x-\e^j)^+$ to denote the bundle $\x$ with one unit of good $\good$ removed.   
+The bundle consumed by agent $\agent$ is denoted by~$\bundle_{\agent}$. There might be further constraints on consumption; let $\choices_\agent \subseteq  \mathbb{N}^m $ denote the set of \emph{acceptable} bundles for agent $\agent$. We assume that $\ooo \in \choices_\agent$ for all $\agent$, meaning each agent has an outside option. However, we do not assume  free disposal, indicating that if a bundle $\bundle_{\agent}$ is acceptable to agent $i$, it is possible that $\bundle'_{\agent}\leq \bundle_{\agent}$ is not acceptable. Furthermore, we assume the maximum size of an acceptable bundle for any agent is at most $\Delta$.\footnote{Formally, $\Delta:=\max _{i \in N} \max _{x \in \Psi_i} \sum_{j \in M} x_j$. In applications, such as course allocation or refugee resettlement, $\Delta$ is around 6.}
+An (ex-post or deterministic) \emph{allocation} $\allocs=(\gallocv{1}, \ldots, \gallocv{\nagents})$ is a list of acceptable bundles, one for each agent. Allocation $\allocs$ is \emph{feasible} with respect to capacities $\supplyvector$ if  $\sum_{\agent \in \agentset} \allocv{\agent} \leq \supplyvector$.  
+
+Each agent $\agent$ has a strict preference relation $\succ_\agent$ over the set $\choices_\agent$. We assume {(without loss)} 
+ that $\ooo$ is the least preferred bundle for all agents. 
+We denote the weak relation of $\succ_\agent$ by $\succeq_\agent$; i.e.,  $\x\succeq_\agent \y$ means  either $\x\succ_\agent \y$ or $\x=\y$, and denote the preference profile of  all agents by $\succ:= (\succ_\agent)_{\agent \in \agentset}$.  We  use  $\succ_{-i}$ to denote the preference profile of agents excluding agent $i$.
+
+In addition to (ex-post) allocations, our paper considers (ex-ante) lottery allocations and their associated stochastic order. %
+Let $\mathcal{L}(\choices_\agent)$ denote the set of lotteries over $\choices_\agent$. We use $\lottery{x}{i}\in \mathcal{L}(\choices_\agent)$ to indicate a lottery obtained by agent $i$ and  $\expect{\lottery{x}{i}}$ to denote expectation of this lottery.
+
+A \emph{lottery allocation}, $\lottery{X}{}=(\lottery{x}{1},..,\lottery{x}{n})\in 
+\mathcal{L}(\choices_1)\times ..\times \mathcal{L}(\choices_n)$, is a list of lotteries over the acceptable bundles, one for each agent.  
+The lottery allocation $(\lottery{x}{1},..,\lottery{x}{n})$ is \emph{feasible}  with respect to capacity $\bf c$ if $\sum_{i=1}^n \expect{\lottery{x}{i}} \le  \bf c$.
+A lottery allocation $\lottery{X}{}$ %
+is \emph{implementable} over a set of ex-post allocations (which are not necessarily feasible) if it can be realized as a lottery over this set of allocations.
+Since our primitives are ordinal preferences rather than their cardinal representations, we will assume that agent $i$  prefers lottery $\lottery{x}{}$ to lottery $\lottery{y}{}$ if and only if $\lottery{x}{}$ (first-order) stochastically dominates $\lottery{y}{}$ (when ordered by $\succ_i$). 
+
+
+
+\begin{definition} [\citeauthor{bogomolnaia2001new}, \citeyear{bogomolnaia2001new}]
+For agent $i$, consider two lotteries $\lottery{x}{}, \lottery{y}{} \in \mathcal{L}(\choices_i)$. 
+We say that $\lottery{x}{}$ \emph{stochastically dominates} $\lottery{y}{}$, denoted 
+$\lottery{x}{}\succeq^{sd}_i \lottery{y}{}$, if for every bundle $\z \in \choices_i$, 
+\[
+\sum_{\x \succeq_i \z} \mathbb{P}_{\x}(\lottery{x}{}) \;\;\ge\;\; 
+\sum_{\y \succeq_i \z} \mathbb{P}_{\y}(\lottery{y}{}),
+\]
+where $\mathbb{P}_{\mathbf{x}}(\lottery{x}{})$ denotes the probability that lottery $\lottery{x}{}$ 
+yields outcome $\mathbf{x}$. We say that $\lottery{x}{}$ \emph{strictly stochastically dominates} 
+$\lottery{y}{}$, denoted $\lottery{x}{}\succ^{sd}_i \lottery{y}{}$, if the inequality is strict for at least one bundle $\z$.
+\end{definition}
+
+Note that stochastic dominance places only very weak assumptions on agents' preferences over lotteries viz. that preferences satisfy monotonicity.\footnote{Most decision-theoretic models assume monotonicity although some recent models of preferences for randomization allow for violations of monotonicity  \citep{agranov2022revealed}.} In particular, we do not assume that agents are expected utility maximizers.\footnote{In the special case when agents are expected utility maximizers, the condition says that agent $i$ prefers $\lottery{x}{}$ to $\lottery{y}{}$ if the agent obtains higher expected utility from $\lottery{x}{}$ than from $\lottery{y}{}$ for \emph{any} von Neumann-Morgenstern (cardinal) representation of his ordinal preferences  $\succ_i$.}
+
+
+
+
+An \emph{economy} is a tuple $\mathcal{E}=(N,M,\supplyvector{}, (\choices_\agent)_{\agent\in\agentset}, \succ)$. We shorten this to $\mathcal{E}=\economy$, as capacities $\mathbf{c}$ and preferences $\succ$ completely define the economy.
+A (direct) \emph{mechanism} $\mechanism(\cdot)$ maps every economy to a lottery allocation, and  $\Phi_i(\cdot)$ denotes the lottery obtained by agent $i$ in this mechanism. {We say that a mechanism has an ex-ante property \textsf{P} if its lottery allocation has property \textsf{P}; we say that a mechanism has an ex-post property \textsf{Q} if \emph{all} realizations of the mechanism's lottery allocation have property \textsf{Q}.} 
+
+
+
+
+
+

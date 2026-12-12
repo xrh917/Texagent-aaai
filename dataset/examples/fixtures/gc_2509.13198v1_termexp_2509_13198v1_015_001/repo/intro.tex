@@ -1,0 +1,278 @@
+
+Combinatorial assignment is a flexible and powerful model for allocation of indivisible resources without the use of money or of explicit priorities. 
+Combinatorial assignment captures many complex allocation problems including course allocation \citep{budish2011combinatorial,budish2012multi}, allocation of food donations to food banks \citep{prendergast2017food,prendergast2022allocation}, and refugee resettlement \citep{ahani2021dynamic, delacretaz2023matching}.
+In these settings, agents typically reveal their preferences over bundles of resources and the designer hopes to pick a  fair and efficient allocation.
+
+
+
+
+
+
+
+
+
+
+
+
+In order to achieve fairness, mechanisms that allocate indivisible resources often use randomization.
+It is therefore important to ensure that the mechanism's fairness and efficiency properties are desirable both ex ante (i.e., prior to the realization of the lotteries) and ex post. In this paper, we will focus on canonical ex-ante efficiency and fairness requirements for a random mechanism based only on ordinal preference information:  \emph{ordinal efficiency} and \emph{ordinal envy-freeness} \citep{bogomolnaia2001new}.\footnote{Perhaps better terms for these concepts would be ``ex-ante ordinal efficiency'' and ``ex-ante ordinal envy-freeness'' to contrast with ``ex-ante cardinal efficiency'' and ``ex-ante cardinal envy-freeness'' both of which fix a von Neumann-Morgenstern utility representation of preferences over lotteries. Note that ex-ante cardinal efficiency is stronger than ex-ante ordinal efficiency while ex-ante cardinal envy-freeness is weaker than ex-ante ordinal envy-freeness.}  Ordinal efficiency requires that no alternative assignment exist in which every agent receives a lottery that first-order stochastically dominates (ordered by their preferences) the original one.  Ordinal efficiency implies ex-post efficiency by ensuring that ex-post inefficient allocations are never assigned a positive probability. Ordinal envy-freeness requires that 
+every agent receive a lottery that first-order stochastically dominates the lottery received by any other agent.
+Since we only assume that agents' preferences over lotteries satisfy monotonicity (rather than be expected-utility maximizers)\footnote{Our reasons are practical rather than axiomatic. First, it is difficult to elicit preferences over lotteries over many consumption bundles. Second, in many market design applications it is preferable to make as few assumptions about agents' behaviour as possible to ensure that outcomes are robust to various forms of errors and misspecifications (this might be reminiscent of the ``Wilson's doctrine'' that criticizes the reliance on the common knowledge assumption in mechanism design). While the monotonicity assumption might appear weak, there is nevertheless some recent experimental evidence of its violation \citep{agranov2022revealed}.}, ordinal efficiency and ordinal envy-freeness are the natural ex-ante analogues of Pareto-efficiency and ex-post envy-freeness.\footnote{Of course, with indivisible goods, the set of ex-post envy-free outcomes can be empty even with two agents and one good, therefore, envy-freeness in the divisible-goods setting is the more reasonable analogue \citep{foley1967resource,varian1974equity}.}
+
+There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (CERI) \citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, CERI and BPS mechanisms are only strategyproof in the large \citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \citep{bogomolnaia2001new}. 
+
+The main insight of our paper is that by using a single market-clearing price vector to guide the ex-ante and ex-post allocations, the designer can simultaneously achieve ordinal efficiency, ordinal envy-freeness, approximate ex-post efficiency, approximate ex-post envy-freeness, as well as strong truthtelling incentives in large markets even in the most general combinatorial assignment settings.  
+To achieve this, we introduce a new version of competitive equilibrium in an economy with an artificial currency (henceforth, ``tokens'') in spirit of \citet{varian1974equity} and \citet{budish2011combinatorial}. 
+The key technical twist is that we make the budgets of tokens be \emph{exogenously random} for all agents. %
+Our Competitive Equilibrium from Random Incomes (CERI) works as follows: agents are allocated distributions of token budgets, they report their ordinal preferences over bundles, and the designer computes their expected demand by averaging over optimal bundles at each budget realization.\footnote{We will use ``budget'' and ``income'' interchangeably.} 
+Finally, the designer computes a linear and anonymous equilibrium price vector that equates aggregate expected demand to supply for every good. 
+At CERI prices, an agent's allocation is therefore a lottery (or, more generally, a distribution) over optimal bundles at different budgets.
+CERI prices turn out to be  precisely the prices that ensure desirable properties of the ex-ante and ex-post allocations.
+
+First, we deal with existence and implementability.   
+For a given profile of budget distributions, it might not be possible to exactly equate aggregate expected demand with supply (e.g., when budgets are identical and deterministic). 
+However, we show that if distributions of budgets are continuous for all agents, then a CERI always exists (Theorem~\ref{theo:exist}).\footnote{The result is substantial since any discrete distribution of budgets can be made continuous by arbitrarily small perturbations.} 
+Since CERI only outputs an ex-ante allocation (i.e., lottery for each agent), the key concern is whether a CERI allocation is implementable as a single lottery over ex-post feasible allocations. Unlike the unit-demand setting, we cannot merely rely on the Birkhoff-von Neumann (BvN) Theorem \citep{birkhoff1946tres,vonneumann1953assignment} to guarantee exact implementability. However, Theorem~\ref{theo:feasibility} shows that any CERI allocation can be implemented as a lottery over approximately feasible allocations supported by CERI prices and by appropriate realizations from correlated token budget distributions.%
+
+Second, we turn to efficiency.
+We show that any CERI allocation is ordinally efficient (i.e., our First Welfare Theorem).
+We also show that any ordinally efficient allocation can be supported by a CERI with appropriate (independent) distributions of agents' token budgets (i.e., our Second Welfare Theorem).
+Hence, an allocation is ordinally efficient if and only if it is a CERI allocation (Theorem~\ref{thm:characterization}). By connecting this characterization to approximate implementability established earlier, we show that any CERI allocation is implementable over near-feasible Pareto-efficient allocations (Theorem~\ref{theo:expostefficiency}).
+While the economic content of our characterization---that efficient and equilibrium outcomes coincide in competitive markets---might be familiar from general equilibrium theory \citep{arrow1951extension,debreu1951coefficient}, the connection between ordinal efficiency and competitive pricing that we establish is novel. Additionally, we believe that our characterization of ordinally efficient allocations opens a door towards exploring market design applications in which token budgets are deliberately set unequally by the designer in order to correct for natural asymmetries between agents. For example, food banks are allocated different amounts of token currency to account for the different sizes of their client populations \citep{prendergast2017food}.
+
+
+
+
+
+\ignore{you already have some of these, but I think discuss more on our characterization, 1 price vs many prices, and its insights into unitdemand and multi unit demand. 
+
+
+insights into unit demand.
+\begin{itemize}
+\item In unit demand, there is a one-to-one correspondence between the PS mechanism \cite{bogomolnaia2001new} and a CERI. The PS mechanism can be conceptualized similarly to a descending auction clock from 1 to 0 (start to stop of consumption). Item prices are determined by the time the resource runs out. The pattern of an agent's consumption, divided into subintervals, aligns with the order of preference. This facilitates the construction of budget distribution, establishing it as a CERI.
+
+
+
+\item Deterministic Serial Dictatorship also corresponds to CERI. In particular, in the order of the mechanism  the $k$-th agent's budget and the price of the item he consumes can be set to be $\frac{1}{k}$
+
+The random serial dictatorship  selects one of these outcome at random,  Due to significant price variations in each outcome, achieving coordination on the same price among all Deterministic Serial Dictatorship outcomes is impossible. Consequently, it does not qualify as a CERI and therefore, RSD lacks ordinal efficiency.
+\end{itemize}
+
+insights into multi-unit demand.
+\begin{itemize}
+    \item eating mechanism no longer characterize every efficicent one. see example??
+    \item     
+    The CERI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \citet{budis} \begin{quote}
+    The second interpretation is that ex-post fairness is a means
+to an end, namely ex-ante welfare. More specifically, Budish and Cantillon [2012]
+showed us that the ex-post unfairness of the RSD has a cost in terms of ex-ante
+welfare, and Approximate CEEI avoids this concern by imposing ex-post fairness
+as a design objective
+\end{quote} Our results provide additional insights: the efficiency of CERI is rather due to its resemblance to a CERI. The allocation of CERI is supported by a single price. In fact, CERI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  
+    Our results also suggest that if efficiency is the sole concern, there are various alternative outcome without envy-free constraints. Specifically, one can use CERI with any profile of budget distribution. %
+       
+\end{itemize}
+}
+
+Third, we discuss envy-freeness. We show that if token budget distributions are identical then CERI produces an ordinally envy-free allocation (Theorem~\ref{theo:envy}). Moreover, if budget distributions are on a sufficiently small support, then any realization of CERI is ex-post envy-free up to one good (EF1) \citep{lipton2004approximately,budish2011combinatorial}. Therefore, we can simultaneously ensure that the lottery allocation is ordinally envy-free and that all ex-post allocations are EF1 by setting agents' budget distributions to be identical \emph{and} by requiring that they have a sufficiently small support.
+
+The power of the single market-clearing CERI price vector becomes especially clear when we consider truthtelling incentives of mechanisms for combinatorial assignment.
+As a warm-up, we combine the results above in Theorem~\ref{thm:ceris} to show that, under identical budget distributions, a mechanism (\CERIU) that uses CERI as its allocation rule is ordinally (and hence ex-ante cardinally) envy-free entailing that it is \emph{strategyproof in the large} \citep{azevedo2019strategy}. However, strategyproofness in the large provides a relatively weak incentive for truthtelling when we consider the whole market. Specifically, strategyproofness in the large and even stronger notions of asymptotic strategyproofness \citep{liu2016ordinal} do not ensure that, in any finite economy, a positive fraction of agents have a dominant strategy to truthfully report their preferences. To address this limitation, we introduce \emph{uniform strategyproofness} which is a far stronger incentive compatibility notion in large markets than those in the literature. Uniform strategyproofness requires that, as the market grows large, \emph{all agents} have a dominant strategy to truthfully report their preferences with a probability arbitrarily close to 1. To this end, we develop another CERI-based mechanism, called \Mone, which satisfies uniform strategyproofness while preserving asymptotic ordinal efficiency.
+
+
+
+The technical idea behind \Mone\ is an exogenously \emph{random grid} of the type space. After agents report their types, the mechanism selects a grid point which approximates the type distribution. 
+In \Mone, we compute a CERI using the grid point's  approximation of the type distribution and allocate bundles to agents using the prices from this CERI. 
+The grid choice  balances efficiency and the provision of incentives. A coarse grid reduces the likelihood that an agent's misreport can affect the type distribution approximation, ensuring uniform strategyproofness. On the other hand, a fine grid closely reflects the original type distribution and leads to allocations that are close to efficient under truthful reporting. However, a finer grid gives the agents stronger incentives to misreport their preferences. 
+By carefully choosing the size of the random grid, we demonstrate that \Mone~is uniformly strategyproof, asymptotically ordinally efficient, ordinally envy-free, and ex-post EF1 (Theorem~\ref{thm:m1}).
+In ``small'' markets, away from the asymptotic limit, while \Mone~is not ordinally efficient, it can nevertheless be realized as a lottery over approximately feasible, Pareto-efficient allocations.
+
+
+
+
+
+
+
+
+
+
+
+\begin{table}[ht]
+\centering
+\smaller
+
+\begin{tabular}{c|ccccc}
+\hline
+    
+    Mechanism/Property & Ordinally Eff. & Ex-post Eff. & Ordinally EF & Ex-post EF1 & Strategyproof \\
+    \hline
+    RSD  & No & Yes & No & No & Yes \\
+    HBS Draft & No & Yes & No & No & No \\
+    CERI & No & Yes$^*$ & No & Yes & In the large \\
+    BPS  & Yes & Yes$^*$ & Yes & No & In the large \\
+    \CERIU\ (this paper) & Yes & Yes$^*$ & Yes & Yes & In the large \\
+    \Mone~(this paper)  & Asymp. & Asymp.$^*$ & Yes & Yes & Uniformly \\
+    \hline
+\end{tabular}
+\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \citet{budish2012multi} and \citet{kominers2010course}. CERI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\ref{thm:ceris}). \Mone~= CERI mechanism for a large market (Theorem~\ref{thm:m1}). {\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\kappa$-ex-post efficient; see Section~\ref{sec:asymproperties}.}
+    \label{tab:allocation}
+    \end{table}
+
+
+
+
+
+
+
+
+Taken together, our paper makes three key contributions. First, we introduce the idea of using a single market-clearing (CERI) price vector in order to achieve desirable ex-ante and ex-post properties of combinatorial assignment mechanisms (Table~\ref{tab:allocation}). Second, we offer a novel price-theoretic lens on existing mechanisms for assignment of indivisible resources. Third, we illustrate how CERI can be used to develop new mechanisms such as \Mone\, and to pinpoint the balance between efficiency, envy-freeness and incentives, both in large and small markets.
+
+After reviewing related work, we present the combinatorial assignment model in Section~\ref{sec:model}. Then in Section~\ref{sec:ceri} we define CERI, provide  existence and implementability results, discuss the characterization of ordinally efficient allocations, and describe envy-freeness properties. In Section~\ref{sec:cerimech} we describe \CERIU\ and use CERI to offer a price-theoretic foundation for other assignment mechanisms in the literature. In Section~\ref{sec:strategyproof} we introduce \Mone\ and describe its (large-market) properties. Section~\ref{sec:conclusion} is a conclusion. 
+\ignore{
+\begin{itemize}
+  
+  \item In CA, these results do not extends. there are attractive (effficient and fair) allocations that can not be obtained by neither rsd nor eating algorithm,  in not only  finite but also large market. \tn{need to cook up example like Aviad for large market. }
+  The  literature thus far provides some mechanisms with selected subsets of good properties. (See tables). It is often difficult to compare these mechanisms because  a mechanism is strong in one dimension is often weak in another. IN general, combinatorial assignment  problems    
+    Lacks of foundation to study tradeoffs betwwen efficicncy-trainess and stratergyproof,   and how to understand relationship between existing mechanisms. Lack of tools to build better ones.
+  \item contribuion of this paper is two fold, first to build foundation and use it to design better mechanisms. we introduce on a novel concept of CERI. We show that CERI  characterizes all exante efficicent mechanisms. CERI exists for all contunous distribution and  can be implemented over allocation that approximate feasible.
+  \item  CERI provides a foundation on mechanism that exante efficient in combinatorial assignemnt, previous characterzation only known for unit demand, and that result does not extends to combinatorial case.   \tn{This is foundation, ,It open up a broad new class of mechanism that are provable to be exante efficient. Also show that any extante efficicent mechanism has to looks like CERI. and help us to understand better why RSD is worse compared with ACCEI.(Need to make this a nice economic interpretation/contributions) Make a picture.}
+
+  
+  \item the second contribution is using CERI we build three versions of mechanisms..with different level of stratgy proof. The fist level is SPL as in budish, which assume a single agent does not change agrregate distribution. Second level we call  highly stratergy proof: it says for every $\epsilon$ there exists $n_\epsilon$ such that if the number of agent is more than $n_\epsilon$, the mechanism is stratergy proof with prob at least $1-\epsilon$. The third  level is stratergy proof.  (need to explain $\epsilon$-close efficicency)
+ 
+  
+
+\item need to describe how to build these mechanisms, what makes it novel. \\
+in M0, characterization of CERI and implementation result  makes it easy to prove exnate efficicency. chossing budget the same make exante envy-free, and therefor Stratergy-proof in the large.  choosing budget from small interval makes ex post envy-free.
+
+in M1: we aim for stronger notion of stratergy proof
+
+In \Mtwo:  budget distribution is determined before equilibrium computation. unlike budish. This is the key to make mechanism strategyproof. the idea is to divide economy into 2, applying prices across. easy to see the mechanism is stratergy-proof, but 2 different economy, hard to show efficiency. One need new idea: Novelty 2: random grid idea help coordinate prices with high probability.\\
+
+\end{itemize}
+
+
+}
+
+
+\ignore{
+
+CERI vs CERI: Deterministic vs ordinally efficient. BUT 
+
+CERI vs. CERI: CERI cannot implement every ordinally efficient allocation.
+
+CERI vs. CERI: CERI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \tn{ We might not be able to do it. Budish breaks ties by random order...}
+
+\tn{main disadvantage of CERI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on CERI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }
+
+
+
+
+
+The assignment problem, central to market design applications, involves allocating objects to agents based on their ordinal preferences. To ensure efficiency and fairness without resorting to monetary transfers, it is necessary to employ randomization \cite{cite_source}.
+Prior literature has extensively investigated random allocations, but primarily focus on situations where agents consume at most one object. In this context, the existing body of work offers comprehensive insights and solutions \cite{cite_source}, encompassing characterizations of all efficient\footnote{A random allocation is efficient if it is not stochastically dominated by any other random allocation.} random allocations through a natural eating mechanism \cite{cite_source}. However, in the combinatorial  setting, when agents consume bundles of goods, a wide range of efficient random outcomes exists that cannot be supported by the eating mechanism. This introduces a gap in understanding the entire class of potential efficient mechanisms for combinatorial assignment,  making it challenging for researchers to assess and compare various mechanisms.
+
+
+
+
+Our paper introduces a general and natural class of mechanisms, called  Competitive Equilibrium with Random Income (CERI), that characterizes {\em all} ordinally efficicent random allocations  in the combinatorial assignment problem. CERI consists of prices and a distribution of random incomes for each agent such that under the random income, the aggregate expected consumption clears the market. We show that CERI exists when the random incomes are drawn from continous distributions.
+
+CERI introduces a novel approach to constructing mechanisms for combinatorial assignment, offering new insights for existing solutions and the ability to derive new ones. Specifically, we demonstrate various methods to design mechanisms based on CERI that are (approximately) efficient, fair, and strategyproof.
+
+\begin{itemize}
+    \item Approximate equilibrium with equal income CERI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation.
+    \item An approximately efficient  allocation mechanism that is both exante envy free and approximate expost envy free
+    \item strategy proof and approximately efficient  allocation mechanism for online/ dynamic...    
+\end{itemize}
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Relationship to existing work}
+Our paper is related to three strands of the literature. First, we are able to illuminate the price-theoretic foundations of existing mechanisms (such as the Probabilistic Serial mechanism) for assignment with unit-demand agents. As a result, we can offer implementations of these mechanisms which have stronger incentive properties.
+Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (CERI and Bundled Probabilistic Serial) into a single mechanism.
+Third, our results are broadly related to a literature on pseudomarkets in which agents are assumed to be expected utility maximizers.
+In summary, the benefit of using a single, anonymous price vector in CERI is that it fully characterizes ordinally efficient outcomes, allows us to obtain EF1 allocations and yields uniform strategyproofness. The cost is that in our setting ex-post efficient economies are only approximately feasible. While feasibility violations could be removed by using nonlinear pricing, it might add complexity, lose incentive guarantees and create potential opportunities for arbitrage in probability shares.
+
+\subsection*{Ordinal preferences: unit-demand assignment}
+Results from our paper shed a new light on existing assignment problems for unit-demand agents with ordinal preferences. In a celebrated paper, \citet{bogomolnaia2001new} introduced the Simultaneous Eating mechanisms that characterize all ordinally efficient allocations. A special case, the Probabilistic Serial mechanism in which all ``eating speeds'' are the same, delivers an ordinally envy-free outcome. Hence, for the unit-demand setting, CERI allocations (for different profiles of budget distributions) coincide with the allocations produced by Simultaneous Eating  mechanisms (for different profiles of ``eating speeds''). Our characterization entails that in the unit-demand setting an allocation is ordinally efficient if and only if every ex-post efficient allocation in its support can be supported by a single, anonymous equilibrium price vector. Moreover, an ordinally efficient allocation is ordinally envy-free if and only if agents face the same budget distributions in the CERI. In Section~\ref{sec:cerimech}, we provide a mapping between the ``eating speeds'' and ``finish times'' in the Probabilistic Serial mechanism and the budgets and prices in a CERI.
+
+\citet{bogomolnaia2001new} showed that the Probabilistic Serial mechanism is not strategyproof.\footnote{Moreover, they showed that there are no ordinally efficient and strategyproof mechanisms that satisfy the equal treatment of equals property when the numbers of agent/good is greater than four.} However, \citet{kojima2010incentives} noted that the Probabilistic Serial mechanism is  strategyproof in a large enough replica economy. \citet{che2010asymptotic} demonstrated the asymptotic equivalence of Probabilistic Serial to the Random Serial Dictatorship. \citet{liu2016ordinal} then established a broader equivalence between asymptotically strategyproof and asymptotically efficient mechanisms. Compared to previous work on large markets, we strengthen the notion of asymptotic strategyproofness to uniform strategyproofness. Moreover, a special case of \Mone\ is an asymptotically ordinally efficient and uniformly strategyproof implementation of the Probabilistic Serial mechanism.
+
+\subsection*{Ordinal preferences: combinatorial assignment}
+Our work is intimately related to combinatorial assignment mechanisms with ordinal preferences \citep{budish2011combinatorial,budish2012multi,kornbluth2021undergraduate}.
+The most celebrated such mechanism is the CERI introduced by \citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, CERI allocations are ex-post EF1.
+
+However, the CERI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the CERI mechanism coincides with RSD (see Section~\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies CERI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the CERI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\footnote{Our construction of a CERI is similar to \citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the CERI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an CERI (Appendix~\ref{app:B}).
+A final difference between the properties of CERI and of CERI is that the CERI allocation bounds depend on the market size and are expressed in terms of the $\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\ell^\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \citep[p. 4136-4137]{nguyen2021delta}.
+Hence, our \CERIU\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of CERI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\ref{thm:ceris}).
+
+
+
+
+\citet{nguyen2016assignment} proposed the BPS mechanism for combinatorial assignment. The BPS mechanism extends the PS mechanism to the combinatorial setting. The BPS mechanism is ordinally efficient and ordinally envy-free. In Section~\ref{sec:cerimech}, we provide a mapping between the ``eating speeds'' and ``finish times'' in the BPS mechanism and the budgets and prices in a CERI. But, unlike CERI, BPS neither guarantees ex-post EF1 nor characterize all ordinally efficient allocations (as shown in Example~\ref{ex:eating}).
+
+Overall, mechanisms based on CERI can combine the best features of CERI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \citep{azevedo2019strategy} (see Table~\ref{tab:allocation}).
+
+
+\subsection*{Cardinal preference representations}
+There is a substantial literature on efficient and fair allocation of indivisible goods in which agents are assumed to be expected utility maximizers.\footnote{There is a well known connection between models with ordinal and vNM preferences. \citet{mclennan2002ordinal} showed that any ordinally efficient lottery allocation maximizes the sum of expected utilities for some vector of vNM utility functions that are consistent with the ordinal preferences. See also \citet{manea2008constructive} and \citet{carroll2010efficiency}. }
+\citet{aziz2023best} explored how to combine various desirable ex-ante and ex-post properties (what they called the ``best of both worlds'') and derived a number of impossibility results under the assumption of additive preferences over bundles.  CERI mechanisms can also claim to satisfy the ``best of both worlds'' property.
+\citet{cole2021existence} show that for a class of partition-based utility functions one can guarantee allocations that are exactly realizable (i.e., the lottery allocation is assumed to come from the set of lotteries over ex-post feasible allocations), ex-ante cardinally efficient and ex-ante cardinally envy-free. Their notion of efficiency is stronger than ours, but their notion of envy-freeness is weaker. Moreover, imposing exact implementability means that ex-post efficient allocations are supported by different market-clearing price vectors which weakens the large-market incentive compatibility properties of their solution.
+Finally, a strand of work explored ``pseudomarket'' allocation rules (reminiscent of ours) in which expected-utility maximizing agents can select their most preferred lotteries at competitive prices using budgets of tokens \citep{hylland1979efficient,budish2013designing,gul2019market,nguyen2021delta, echenique2021constrained}. In this setting, \citet{miralles2021foundations} provide First and Second Welfare Theorems while \cite{nguyen2024equilibrium} provide necessary and sufficient conditions for exact implementability in a sufficiently rich preference domain.
+
+We only assume that agents' preferences are monotonic in probabilities so the designer is only required to elicit an ordinal ranking over bundles. Indeed, there is evidence that relying on ordinal preferences is more robust from a practical market design perspective: Recent work suggests that market participants (e.g., in course allocation) make more mistakes when their ranking over bundles is sensitive to the cardinal representation of preferences \citep{budish2022can}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

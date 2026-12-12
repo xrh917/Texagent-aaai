@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: TexAgentBench
+message: "If you use this benchmark or the TexAgent-Skills runtime skills, please cite the associated paper."
+type: software
+license: MIT
+authors:
+  - family-names: Xu
+    given-names: Ruohan
+  - family-names: Xu
+    given-names: Anjie
+  - family-names: Wang
+    given-names: Leye

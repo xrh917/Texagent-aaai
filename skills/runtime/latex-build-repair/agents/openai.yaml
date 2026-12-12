@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX Build Repair"
+  short_description: "Fix LaTeX build and PDF-visible final-state failures"
+  default_prompt: "Use $latex-build-repair to diagnose and repair a LaTeX build, reference, citation, anchor, or PDF-visible final-state failure."

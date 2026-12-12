@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX Layout Template"
+  short_description: "Adjust LaTeX templates and rendered layout"
+  default_prompt: "Use $latex-layout-template to convert or adjust a LaTeX paper layout while preserving content."

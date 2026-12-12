@@ -1,0 +1,30 @@
+{
+  "schema_version": "texagent-skill-map/v1",
+  "description": "Primary solving skill per task family. Each family is solved by one runtime family skill; the shared entry point selects it from the public task requirements.",
+  "families": {
+    "project_understanding": {
+      "primary": "latex-source-understanding",
+      "version": "v3.1.1"
+    },
+    "end_to_end_repository_closure": {
+      "primary": "latex-submission-review",
+      "version": "2.0.2"
+    },
+    "content_generation": {
+      "primary": "latex-grounded-authoring",
+      "version": "v3.2.7"
+    },
+    "compilation_repair": {
+      "primary": "latex-build-repair",
+      "version": "v3.2.11"
+    },
+    "typesetting_formatting": {
+      "primary": "latex-layout-template",
+      "version": "v3.1.18"
+    },
+    "global_consistency_sync": {
+      "primary": "latex-consistency-sync",
+      "version": "v3.3.1"
+    }
+  }
+}

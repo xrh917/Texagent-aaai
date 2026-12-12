@@ -1,0 +1,52 @@
+schema_version: submission_standard_pack/v1
+pack_id: icml/2026
+venue: icml
+year: 2026
+version_label: ICML 2026 Call for Papers
+rule_status: pinned
+update_policy: add_new_year_pack
+retrieved_at: "2026-07-05"
+source_refs:
+  - icml_2026_cfp
+rules:
+  - rule_id: venue.icml.2026.page_limit.main_body
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission]
+    evidence: [rendered_pdf, source_text]
+    checker_kind: hybrid
+    repair_policy: preserve_content_and_report_if_page_budget_cannot_be_met
+    source_refs: [icml_2026_cfp]
+    description: ICML 2026 submissions must satisfy the official main-paper page limit while preserving references, impact statement, and appendices as allowed.
+  - rule_id: venue.icml.2026.correct_style_files
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [source_text, venue_assets, rendered_pdf]
+    checker_kind: script
+    repair_policy: use_correct_icml_style_files_and_remove_conflicting_template_controls
+    source_refs: [icml_2026_cfp]
+    description: ICML 2026 requires the correct official style files; wrong or modified formatting assets are submission blockers.
+  - rule_id: venue.icml.2026.impact_statement_present
+    layer: checklist_and_reporting
+    severity: major
+    scope: [submission_review]
+    mode: [submission, camera_ready]
+    evidence: [source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: preserve_or_add_impact_statement_from_paper_evidence_without_fabrication
+    source_refs: [icml_2026_cfp]
+    description: Impact statement handling must follow ICML 2026 requirements and be present when required by the official CFP.
+  - rule_id: venue.icml.2026.anonymity_for_review
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission]
+    evidence: [source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: remove_identity_revealing_review_version_material_without_deleting_scientific_content
+    source_refs: [icml_2026_cfp]
+    description: Review submissions must follow ICML anonymity requirements for author identity and related metadata.
+

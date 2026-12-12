@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+example-run/
+latex_bench/workspaces/
+latex_bench/eval/llm_judge/IMPLEMENTATION_SUMMARY.md
+latex_bench/eval/llm_judge/QUICKSTART.md
+latex_bench/eval/llm_judge/README.md

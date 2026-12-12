@@ -1,0 +1,35 @@
+\subsection*{Envy-freeness}
+
+We now examine the envy-freeness properties of CERI both from the ex-ante and ex-post perspectives.
+
+\begin{definition}[\citeauthor{bogomolnaia2001new}, \citeyear{bogomolnaia2001new}]
+A lottery allocation $(\Tilde{\bf x}_1,.., \Tilde{\bf x}_n)$ is \emph{ordinally} \emph{envy-free} if
+  $\Tilde{\bf x}_{i}\succeq^{sd}_{i} \Tilde{\bf x}_{i'}$ for all pairs of agents $i,  i'$.  
+\end{definition}
+
+In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the ACEEI mechanism are not.
+Since exact ex-post envy-freeness is not achievable in our setting due to the indivisibility of goods, we introduce the following relaxation based on envy-freeness up to one good due to \citet{lipton2004approximately} and \citet{budish2011combinatorial}.
+
+
+\begin{definition} 
+A lottery allocation $(\Tilde{\bf x}_1,.., \Tilde{\bf x}_n)$ is \emph{(ex-post) envy-free up to one good (EF1)}, if for all pairs of agents $i,  i'$  and every  realization ${\bf x}_i$ of $\Tilde{\bf x}_i$ and  ${\bf x}_{i'}$ of $\Tilde{\bf x}_{i'}$
+there exists a good $j$ such that   ${\bf x}_i\succeq_i ({\bf x}_{i'}-{\bf e}^j)^+$. 
+\end{definition} 
+
+
+
+
+Note that our definition of ex-post envy-freeness is a slight generalization of \citeauthor{lipton2004approximately}'s and \citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by ACEEI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. 
+
+The envy-freeness properties of CERI are summarized in the following result.
+
+\begin{theorem}[Envy-freeness]\label{theo:envy}
+Consider an economy $\mathcal{E}=\economy$ and a profile of random incomes $(\randombudget{1},\ldots,\randombudget{\nagents})$.
+\begin{itemize}
+
+\item[(i)] If for all agents $i, j \in N$, we have that $\randombudget{i} = \randombudget{j}$, %
+then the CERI allocation is ordinally envy-free. \item[(ii)] If the support of all the budget distributions is within the interval $[b, \frac{\Delta}{\Delta-1}b]$, where $b > 0$ is a constant, then the ex-post implementation of the CERI is ex-post EF1. 
+\end{itemize}
+\end{theorem}
+
+Note that the two conditions that ensure ex-ante and ex-post envy-freeness properties in Theorem~\ref{theo:envy} are independent. If income distributions are not the same, but have a sufficiently small support, it is possible that a CERI allocation is not ordinally envy-free, but each allocation in the ex-post implementation is EF1. Conversely, if income distributions are identical but come from a large interval, then the CERI allocation will be ordinally envy-free, but some (or all) allocations in the ex-post implementation would not be EF1.

@@ -1,0 +1,52 @@
+schema_version: submission_standard_pack/v1
+pack_id: cvpr/2026
+venue: cvpr
+year: 2026
+version_label: CVPR 2026 Author Kit
+rule_status: pinned
+update_policy: add_new_year_pack
+retrieved_at: "2026-07-05"
+source_refs:
+  - cvpr_2026_author_kit
+rules:
+  - rule_id: venue.cvpr.2026.official_author_kit_active
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [source_text, venue_assets, rendered_pdf]
+    checker_kind: script
+    repair_policy: use_cvpr_2026_author_kit_assets_without_mutating_official_style_files
+    source_refs: [cvpr_2026_author_kit]
+    description: CVPR 2026 submissions must use the official CVPR author kit assets for LaTeX formatting.
+  - rule_id: venue.cvpr.2026.two_column_layout
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: migrate_to_cvpr_column_mode_using_template_native_controls
+    source_refs: [cvpr_2026_author_kit]
+    description: Final PDF must render in the CVPR-style two-column layout rather than retaining source-template column mode.
+  - rule_id: venue.cvpr.2026.no_official_style_mutation
+    layer: build_and_package_hygiene
+    severity: major
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [venue_assets, source_text, package_tree]
+    checker_kind: script
+    repair_policy: keep_official_style_files_pristine_and_apply_local_wrappers_only
+    source_refs: [cvpr_2026_author_kit]
+    description: Official CVPR style/class files should remain pristine; local paper wrappers should carry adaptation edits.
+  - rule_id: venue.cvpr.2026.camera_ready_metadata_when_final
+    layer: venue_compliance
+    severity: major
+    scope: [template_migration, submission_review]
+    mode: [camera_ready]
+    evidence: [source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: preserve_camera_ready_author_metadata_and_acknowledgments
+    source_refs: [cvpr_2026_author_kit]
+    description: Camera-ready mode must preserve and render author metadata and acknowledgments according to the official author kit.
+

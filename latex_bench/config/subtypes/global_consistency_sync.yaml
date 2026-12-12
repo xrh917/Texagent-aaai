@@ -1,0 +1,90 @@
+family: global_consistency_sync
+completion_tree_id: gcs_default_v1
+completion_tree_profiles:
+  citation_integrity_diagnosis: gcs_citation_diagnosis_v1
+  citation_integrity_repair: gcs_citation_repair_v1
+subtypes:
+  - id: gcs_numeric_claim_sync
+    family: global_consistency_sync
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers: [check_patch_apply, check_compile, check_gcs_numeric_claim_sync, check_diff_scope, check_forbidden_edits, check_ref_label_regression]
+    spec_text: |
+      [任务定义] 同步论文中的数值、实验结果、百分比或比较 claim，使相关位置保持一致。
+      [边界] 不得随意改动无关数值或删除证据；同步范围由 gcs_contract/impact_set 指定。
+      [难点] L3 用 gcs_contract 表达多跳、多文件或 claim-evidence 链，不拆新 subtype。
+      [造题规则] 脚本发现数值链、预检边界、装配 reference_diff；agent 只写自然语言同步任务。
+      [评测规则] 数值同步主 checker、编译、scope、forbidden 和 ref/label 保护通过。
+    critical_rules:
+      - id: numeric_chain_synced
+        levels: [L1, L2, L3]
+        expr: check_gcs_numeric_claim_sync.passed == true
+        on_fail: record
+  - id: gcs_reference_chain_sync
+    family: global_consistency_sync
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers: [check_patch_apply, check_compile, check_gcs_reference_chain_sync, check_diff_scope, check_forbidden_edits, check_ref_label_regression]
+    spec_text: |
+      [任务定义] 同步或审计 label/ref/cite/bib/章节引用链，消除命名、目标、元数据、对象位置或语义支持漂移。
+      [Citation Integrity L1] citation_integrity_diagnosis：给定指定段落或短范围，审计其中所有引用并输出 JSON 诊断报告；不修改仓库。
+      [Citation Integrity L2] citation_integrity_repair：给定指定段落或短范围，修复其中的 citation-integrity 问题并保持可编译和无关内容不变。
+      [错误类型] Citation benchmark case 应使用 seeded hard faults（如 wrong_reference_metadata、nonexistent_source、unsupported_citation_context）；canonicality 只能作为次要信号，不应作为主错误。
+      [边界] 不允许删除引用点或文献项来规避一致性问题；L1 不要求全量审计整篇论文，只检查 prompt 指定段落或短范围内的所有 citation contexts；L2 不允许大面积改写正文来掩盖错误引用。
+      [难点] L3 可覆盖多级引用链、跨 tex/bib 文件的间接同步，或章节对象 move/split/merge 后正文 mention、caption、label/ref/cref、appendix/supplement pointer 的同步；citation L1/L2 通过 sync_contract.consistency_dimension 区分，不拆新 subtype。
+      [造题规则] 脚本锁定引用链、指定范围、允许文件、answer schema 或 reference_diff；agent 题面只描述可见范围、起始 anchor 和输出/修复目标，隐藏 target 清单与 gold。
+      [评测规则] 引用链主 checker、answer-mode citation report checker 或 workspace-edit 编译/scope/forbidden/ref-label 检查通过。
+    critical_rules:
+      - id: reference_chain_synced
+        levels: [L1, L2, L3]
+        expr: check_gcs_reference_chain_sync.passed == true
+        on_fail: record
+  - id: gcs_terminology_macro_sync
+    family: global_consistency_sync
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers: [check_patch_apply, check_compile, check_gcs_terminology_macro_sync, check_diff_scope, check_forbidden_edits, check_ref_label_regression]
+    spec_text: |
+      [任务定义] 同步术语、缩写、宏定义或宏使用，使全文命名和语义一致。
+      [边界] 不得用局部替换破坏宏定义或引入未定义命令。
+      [难点] L3 可包含宏定义端、使用端和正文术语的跨文件同步。
+      [造题规则] 脚本发现术语/宏链并确定 reference_diff；agent 仅描述自然语言同步任务。
+      [评测规则] 术语/宏同步主 checker、编译和 scope 保护通过。
+    critical_rules:
+      - id: terminology_macro_synced
+        levels: [L1, L2, L3]
+        expr: check_gcs_terminology_macro_sync.passed == true
+        on_fail: record
+  - id: gcs_formal_statement_sync
+    family: global_consistency_sync
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers: [check_patch_apply, check_compile, check_gcs_formal_statement_sync, check_diff_scope, check_forbidden_edits, check_ref_label_regression]
+    spec_text: |
+      [当前状态] 暂缓发布；default_prod 不包含该 subtype 的 active cases。仅保留 registry/checker 以兼容历史实验，除非重新授权并限定为硬形式化、可确定同步目标，否则不要新造或发布。
+      [任务定义] 同步 theorem/lemma/assumption/equation 等 formal statement 与正文描述或引用。
+      [边界] 不得弱化或删除 formal statement 来绕过矛盾；应修复声明与使用端不一致。
+      [难点] L3 可涉及多个 formal artifacts 的依赖链，由 gcs_contract 表达。
+      [造题规则] 脚本锁定 formal chain、影响集合和 reference_diff；agent 写自然语言同步目标。
+      [评测规则] formal statement 主 checker、编译、scope、forbidden 和 ref/label 保护通过。
+    critical_rules:
+      - id: formal_statement_synced
+        levels: [L1, L2, L3]
+        expr: check_gcs_formal_statement_sync.passed == true
+        on_fail: record
+  - id: gcs_cross_file_object_sync
+    family: global_consistency_sync
+    levels: [L2, L3]
+    judge_mode: script
+    required_checkers: [check_patch_apply, check_compile, check_gcs_cross_file_object_sync, check_diff_scope, check_forbidden_edits, check_ref_label_regression]
+    spec_text: |
+      [任务定义] 跨文件同步论文对象的移动、拆分、合并、重命名或 appendix/supplement linked update，覆盖对象定义端、正文 mention、caption、label/ref/cref 和相关 appendix/supplement 指针。
+      [边界] 不是单纯全局替换或单文件编辑；hidden sync actions 必须能从 repo 搜索和 public prompt 合理发现，不允许要求不可见对象清单。
+      [难点] L3 可同时涉及 tex/bib/sty 中的 macro/label namespace、正文引用链、caption、appendix note、旧状态清理和保护相似但无关对象。
+      [造题规则] 脚本必须锁定 object_sync_contract、impact_set、old_state_cleanup、protected_objects、allowed_edit_scope 和 reference/final-state evidence；public prompt 应描述对象变更和搜索入口。
+      [评测规则] 跨文件对象同步 checker、编译、scope、forbidden 和 ref/label regression 检查通过；不得只改目标文件、不清理旧状态或删除引用点。
+    critical_rules:
+      - id: cross_file_object_synced
+        levels: [L2, L3]
+        expr: check_gcs_cross_file_object_sync.passed == true
+        on_fail: record

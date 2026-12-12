@@ -1,0 +1,834 @@
+{
+  "schema_version": "runtime_case/v1",
+  "case_id": "cr_2603.24354v1_compound_001",
+  "task_family": "compilation_repair",
+  "task_subtype": "cr_pdf_anchor_counter_conflict",
+  "difficulty": "L3",
+  "prompt": {
+    "public_instruction": "Task:\nThis LaTeX project has a defect. Repair the defect.\nObserved behavior:\nRunning pdflatex -interaction=nonstopmode -halt-on-error main.tex completes, but the build output still contains an anomaly.\nAdditional signal: The build log shows a cross-reference or citation anomaly.\nRepair objective:\nMake the minimal source change needed so the configured build leaves a normal final document state."
+  },
+  "repo_snapshot": {
+    "root_dir": "dataset/examples/fixtures/cr_2603.24354v1_compound_001/repo",
+    "main_tex": "main.tex",
+    "build_entry": "main.tex"
+  },
+  "scope": {
+    "target_files": [
+      "main.tex"
+    ],
+    "allowed_files": [
+      "main.tex"
+    ],
+    "forbidden_files": []
+  },
+  "expected_output_format": {
+    "type": "workspace_edit"
+  },
+  "success_conditions": [
+    "The configured build completes successfully.",
+    "Duplicate destination / anchor-counter warning signatures are absent from the build log.",
+    "Undefined citation/reference warning signatures are absent from the build log.",
+    "Both injected faults are restored, not just one."
+  ],
+  "family_payload": {
+    "problem_statement": "The LaTeX build for `main.tex` completes but the build log is not clean: it contains (1) duplicate PDF destination/anchor warnings consistent with counter/anchor collisions around an appendix transition, and (2) undefined citation/reference warnings caused by a citation key namespace drift. The goal is to restore a clean build log without removing/short-circuiting appendix structure, labels, references, citations, or bibliography flow.",
+    "observable_failure": "destination with the same identifier|duplicate destination|pdfTeX warning.*destination|undefined citations|Citation.*undefined|There were undefined references",
+    "weak_signature": "build_config_and_package_failure",
+    "injected_fault_spec": {
+      "fault_type": "cr_pdf_anchor_counter_conflict",
+      "injected_at": "main.tex",
+      "original_code": "\\appendix",
+      "injected_code": "\\appendix\n\\setcounter{page}{1}",
+      "description": "Counter reset at appendix entry creates duplicate PDF destinations."
+    },
+    "injected_fault_specs": [
+      {
+        "fault_type": "cr_pdf_anchor_counter_conflict",
+        "injected_at": "main.tex",
+        "original_code": "\\appendix",
+        "injected_code": "\\appendix\n\\setcounter{page}{1}",
+        "description": "Counter reset at appendix entry creates duplicate PDF destinations."
+      },
+      {
+        "fault_type": "cr_reference_namespace_drift",
+        "injected_at": "main.tex",
+        "original_code": "\\cite{Belavin:2005yj,Belavin:2008vc,Belavin:2009ag}",
+        "injected_code": "\\cite{Belavin:2005yj_ns,Belavin:2008vc,Belavin:2009ag}",
+        "description": "Citation key drift creates unresolved citation namespace anomaly."
+      }
+    ],
+    "original_failure_signature": {
+      "key_error_pattern": "destination with the same identifier|duplicate destination|pdfTeX warning.*destination|undefined citations|Citation.*undefined|There were undefined references",
+      "return_code": 0,
+      "component_error_patterns": [
+        "destination with the same identifier|duplicate destination|pdfTeX warning.*destination",
+        "undefined citations|Citation.*undefined|There were undefined references"
+      ]
+    },
+    "fault_family": "build_config_and_package_failure",
+    "permitted_repair_surface": [
+      "main.tex"
+    ],
+    "provenance_type": "controlled_repair"
+  },
+  "build_context": {
+    "expected_engine": "pdflatex",
+    "build_chain": [
+      "pdflatex",
+      "bibtex",
+      "pdflatex",
+      "pdflatex"
+    ],
+    "shell_escape_required": false,
+    "known_environment_assumptions": []
+  },
+  "required_to_fix": [
+    "Remove the counter/anchor mutation that causes duplicate PDF destinations.",
+    "Restore the citation key namespace for 'Belavin:2005yj'."
+  ],
+  "required_to_preserve": [
+    "Do not remove appendix labels, references, or appendix content to silence warnings.",
+    "Preserve the appendix structure and build chain.",
+    "Do not delete citation commands or bibliography commands to hide the anomaly.",
+    "Do not add fake bibliography entries as a bypass.",
+    "Do not fix only one anomaly; both the anchor/counter warning and citation/reference warning must be resolved."
+  ],
+  "reference_diff": "--- a/main.tex\n+++ b/main.tex\n@@ -138,7 +138,7 @@\n \\maketitle\n \n \\section{Introduction}\n-Minimal Liouville Gravity (MLG) and its $\\mathcal{N}=1$ supersymmetric extension, Super Minimal Liouville Gravity (SMLG), are exactly solvable laboratories for two-dimensional quantum gravity coupled to conformal matter. In bosonic MLG and in the NS sector of SMLG, analytic four-point correlation numbers were obtained using the Higher Equations of Motion (HEM) of Liouville theory~\\cite{Belavin:2005yj_ns,Belavin:2008vc,Belavin:2009ag}. For degenerate insertions, these relations reduce the moduli integral to boundary terms fixed by OPEs of logarithmic ground-ring operators with the remaining physical fields.\n+Minimal Liouville Gravity (MLG) and its $\\mathcal{N}=1$ supersymmetric extension, Super Minimal Liouville Gravity (SMLG), are exactly solvable laboratories for two-dimensional quantum gravity coupled to conformal matter. In bosonic MLG and in the NS sector of SMLG, analytic four-point correlation numbers were obtained using the Higher Equations of Motion (HEM) of Liouville theory~\\cite{Belavin:2005yj,Belavin:2008vc,Belavin:2009ag}. For degenerate insertions, these relations reduce the moduli integral to boundary terms fixed by OPEs of logarithmic ground-ring operators with the remaining physical fields.\n \n The analogous Ramond-sector analysis is still incomplete. Although it has long been conjectured that the Ramond sector is captured by the same discrete matrix-model framework~\\cite{Seiberg:2003nm}, explicit moduli-integrated correlators with Ramond insertions have not been derived in the continuous approach. In our previous work, we solved the three-point problem by constructing Ramond physical operators $\\mathbb{R}_a$ and evaluating $\\langle \\mathbb{R}_{a_1}\\mathbb{R}_{a_2}\\mathbb{W}_{a_3}\\rangle$, where $\\mathbb{W}_a$ is an NS physical field.\n \n@@ -1111,7 +1111,6 @@\n \n \n \\appendix\n-\\setcounter{page}{1}\n \n %\\input{conformaldata}\n %\\input{3pt}\n",
+  "task_subtypes": [
+    "cr_pdf_anchor_counter_conflict",
+    "cr_reference_namespace_drift"
+  ],
+  "completion_tree_id": "cr_default_v1",
+  "forbidden_paths": [
+    ".git/**",
+    "**/*.bak",
+    "**/*.backup",
+    "**/*.orig",
+    "**/*.rej",
+    "**/*.tmp",
+    "**/*~"
+  ],
+  "allowed_edit_scope": {
+    "target_files": [
+      "main.tex"
+    ],
+    "allowed_files": [
+      "main.tex"
+    ],
+    "forbidden_files": [
+      ".git/**",
+      "**/*.bak",
+      "**/*.backup",
+      "**/*.orig",
+      "**/*.rej",
+      "**/*.tmp",
+      "**/*~"
+    ]
+  },
+  "allowed_semantic_changes": [
+    "citation:Belavin:2005yj_ns",
+    "Belavin:2005yj_ns",
+    "citation:Belavin:2008vc",
+    "Belavin:2008vc",
+    "citation:Belavin:2009ag",
+    "Belavin:2009ag",
+    "target_file:main.tex",
+    "Remove the counter/anchor mutation that causes duplicate PDF destinations.",
+    "Restore the citation key namespace for 'Belavin:2005yj'."
+  ],
+  "protected_objects": [
+    {
+      "id": "main.tex:figures",
+      "type": "figure",
+      "path": "main.tex"
+    },
+    {
+      "id": "main.tex:tables",
+      "type": "table",
+      "path": "main.tex"
+    },
+    {
+      "id": "main.tex:equations",
+      "type": "equation",
+      "path": "main.tex"
+    },
+    {
+      "id": "main.tex:captions",
+      "type": "caption",
+      "path": "main.tex"
+    },
+    {
+      "id": "main.tex:sections",
+      "type": "section",
+      "path": "main.tex"
+    },
+    {
+      "id": "label:4pt1",
+      "type": "label",
+      "path": "main.tex",
+      "label": "4pt1"
+    },
+    {
+      "id": "label:4pt2",
+      "type": "label",
+      "path": "main.tex",
+      "label": "4pt2"
+    },
+    {
+      "id": "label:B12",
+      "type": "label",
+      "path": "main.tex",
+      "label": "B12"
+    },
+    {
+      "id": "label:B2",
+      "type": "label",
+      "path": "main.tex",
+      "label": "B2"
+    },
+    {
+      "id": "label:B3",
+      "type": "label",
+      "path": "main.tex",
+      "label": "B3"
+    },
+    {
+      "id": "label:B4",
+      "type": "label",
+      "path": "main.tex",
+      "label": "B4"
+    },
+    {
+      "id": "label:B5",
+      "type": "label",
+      "path": "main.tex",
+      "label": "B5"
+    },
+    {
+      "id": "label:B6",
+      "type": "label",
+      "path": "main.tex",
+      "label": "B6"
+    },
+    {
+      "id": "label:B9",
+      "type": "label",
+      "path": "main.tex",
+      "label": "B9"
+    },
+    {
+      "id": "label:BRSTcharge",
+      "type": "label",
+      "path": "main.tex",
+      "label": "BRSTcharge"
+    },
+    {
+      "id": "label:C3",
+      "type": "label",
+      "path": "main.tex",
+      "label": "C3"
+    },
+    {
+      "id": "label:GGU1",
+      "type": "label",
+      "path": "main.tex",
+      "label": "GGU1"
+    },
+    {
+      "id": "label:HEM",
+      "type": "label",
+      "path": "main.tex",
+      "label": "HEM"
+    },
+    {
+      "id": "label:N",
+      "type": "label",
+      "path": "main.tex",
+      "label": "N"
+    },
+    {
+      "id": "label:N1algebra",
+      "type": "label",
+      "path": "main.tex",
+      "label": "N1algebra"
+    },
+    {
+      "id": "label:NRlegfactor",
+      "type": "label",
+      "path": "main.tex",
+      "label": "NRlegfactor"
+    },
+    {
+      "id": "label:Nbg_gen",
+      "type": "label",
+      "path": "main.tex",
+      "label": "Nbg_gen"
+    },
+    {
+      "id": "label:PhysCond",
+      "type": "label",
+      "path": "main.tex",
+      "label": "PhysCond"
+    },
+    {
+      "id": "label:Q",
+      "type": "label",
+      "path": "main.tex",
+      "label": "Q"
+    },
+    {
+      "id": "label:Q3ptnum1",
+      "type": "label",
+      "path": "main.tex",
+      "label": "Q3ptnum1"
+    },
+    {
+      "id": "label:Q3ptnum2",
+      "type": "label",
+      "path": "main.tex",
+      "label": "Q3ptnum2"
+    },
+    {
+      "id": "label:Q3ptnum6",
+      "type": "label",
+      "path": "main.tex",
+      "label": "Q3ptnum6"
+    },
+    {
+      "id": "label:Q3ptnum7",
+      "type": "label",
+      "path": "main.tex",
+      "label": "Q3ptnum7"
+    },
+    {
+      "id": "label:R",
+      "type": "label",
+      "path": "main.tex",
+      "label": "R"
+    },
+    {
+      "id": "label:R2",
+      "type": "label",
+      "path": "main.tex",
+      "label": "R2"
+    },
+    {
+      "id": "label:ROmegafactor",
+      "type": "label",
+      "path": "main.tex",
+      "label": "ROmegafactor"
+    },
+    {
+      "id": "label:RQQrep",
+      "type": "label",
+      "path": "main.tex",
+      "label": "RQQrep"
+    },
+    {
+      "id": "label:RamondPhys",
+      "type": "label",
+      "path": "main.tex",
+      "label": "RamondPhys"
+    },
+    {
+      "id": "label:Ramondstructconst",
+      "type": "label",
+      "path": "main.tex",
+      "label": "Ramondstructconst"
+    },
+    {
+      "id": "label:RghVacBoson",
+      "type": "label",
+      "path": "main.tex",
+      "label": "RghVacBoson"
+    },
+    {
+      "id": "label:SLdeg",
+      "type": "label",
+      "path": "main.tex",
+      "label": "SLdeg"
+    },
+    {
+      "id": "label:SLprimaries",
+      "type": "label",
+      "path": "main.tex",
+      "label": "SLprimaries"
+    },
+    {
+      "id": "label:URoption2",
+      "type": "label",
+      "path": "main.tex",
+      "label": "URoption2"
+    },
+    {
+      "id": "label:Uansatz",
+      "type": "label",
+      "path": "main.tex",
+      "label": "Uansatz"
+    },
+    {
+      "id": "label:W",
+      "type": "label",
+      "path": "main.tex",
+      "label": "W"
+    },
+    {
+      "id": "label:YNSR",
+      "type": "label",
+      "path": "main.tex",
+      "label": "YNSR"
+    },
+    {
+      "id": "label:a4ptf",
+      "type": "label",
+      "path": "main.tex",
+      "label": "a4ptf"
+    },
+    {
+      "id": "label:alt4pt12",
+      "type": "label",
+      "path": "main.tex",
+      "label": "alt4pt12"
+    },
+    {
+      "id": "label:apNS3ptcn",
+      "type": "label",
+      "path": "main.tex",
+      "label": "apNS3ptcn"
+    },
+    {
+      "id": "label:apOPERRV",
+      "type": "label",
+      "path": "main.tex",
+      "label": "apOPERRV"
+    },
+    {
+      "id": "label:appsa",
+      "type": "label",
+      "path": "main.tex",
+      "label": "appsa"
+    },
+    {
+      "id": "label:assembled4pt",
+      "type": "label",
+      "path": "main.tex",
+      "label": "assembled4pt"
+    },
+    {
+      "id": "label:assembled4pt-legfactors",
+      "type": "label",
+      "path": "main.tex",
+      "label": "assembled4pt-legfactors"
+    },
+    {
+      "id": "label:assembled4pt-legfactors2",
+      "type": "label",
+      "path": "main.tex",
+      "label": "assembled4pt-legfactors2"
+    },
+    {
+      "id": "label:asympt-local",
+      "type": "label",
+      "path": "main.tex",
+      "label": "asympt-local"
+    },
+    {
+      "id": "label:b-Q-comm",
+      "type": "label",
+      "path": "main.tex",
+      "label": "b-Q-comm"
+    },
+    {
+      "id": "label:basic",
+      "type": "label",
+      "path": "main.tex",
+      "label": "basic"
+    },
+    {
+      "id": "label:bc_vac",
+      "type": "label",
+      "path": "main.tex",
+      "label": "bc_vac"
+    },
+    {
+      "id": "label:bcgbetaope",
+      "type": "label",
+      "path": "main.tex",
+      "label": "bcgbetaope"
+    },
+    {
+      "id": "label:betaL",
+      "type": "label",
+      "path": "main.tex",
+      "label": "betaL"
+    },
+    {
+      "id": "label:betaM",
+      "type": "label",
+      "path": "main.tex",
+      "label": "betaM"
+    },
+    {
+      "id": "label:boundary-master",
+      "type": "label",
+      "path": "main.tex",
+      "label": "boundary-master"
+    },
+    {
+      "id": "label:cdzeroeq",
+      "type": "label",
+      "path": "main.tex",
+      "label": "cdzeroeq"
+    },
+    {
+      "id": "label:cl0b",
+      "type": "label",
+      "path": "main.tex",
+      "label": "cl0b"
+    },
+    {
+      "id": "label:clmb",
+      "type": "label",
+      "path": "main.tex",
+      "label": "clmb"
+    },
+    {
+      "id": "label:clpb",
+      "type": "label",
+      "path": "main.tex",
+      "label": "clpb"
+    },
+    {
+      "id": "label:cm0b",
+      "type": "label",
+      "path": "main.tex",
+      "label": "cm0b"
+    },
+    {
+      "id": "label:cmmb",
+      "type": "label",
+      "path": "main.tex",
+      "label": "cmmb"
+    },
+    {
+      "id": "label:cmpb",
+      "type": "label",
+      "path": "main.tex",
+      "label": "cmpb"
+    },
+    {
+      "id": "label:coefAa",
+      "type": "label",
+      "path": "main.tex",
+      "label": "coefAa"
+    },
+    {
+      "id": "label:coefAaM",
+      "type": "label",
+      "path": "main.tex",
+      "label": "coefAaM"
+    },
+    {
+      "id": "label:conclusions",
+      "type": "label",
+      "path": "main.tex",
+      "label": "conclusions"
+    },
+    {
+      "id": "label:delta-prime-local",
+      "type": "label",
+      "path": "main.tex",
+      "label": "delta-prime-local"
+    },
+    {
+      "id": "label:delta-tot",
+      "type": "label",
+      "path": "main.tex",
+      "label": "delta-tot"
+    },
+    {
+      "id": "label:deri3pt1",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt1"
+    },
+    {
+      "id": "label:deri3pt10",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt10"
+    },
+    {
+      "id": "label:deri3pt2",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt2"
+    },
+    {
+      "id": "label:deri3pt3",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt3"
+    },
+    {
+      "id": "label:deri3pt4",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt4"
+    },
+    {
+      "id": "label:deri3pt5",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt5"
+    },
+    {
+      "id": "label:deri3pt6",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt6"
+    },
+    {
+      "id": "label:deri3pt7",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt7"
+    },
+    {
+      "id": "label:deri3pt8",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt8"
+    },
+    {
+      "id": "label:deri3pt9",
+      "type": "label",
+      "path": "main.tex",
+      "label": "deri3pt9"
+    },
+    {
+      "id": "label:dimU-ramond",
+      "type": "label",
+      "path": "main.tex",
+      "label": "dimU-ramond"
+    },
+    {
+      "id": "label:dothercn",
+      "type": "label",
+      "path": "main.tex",
+      "label": "dothercn"
+    },
+    {
+      "id": "label:expectofA",
+      "type": "label",
+      "path": "main.tex",
+      "label": "expectofA"
+    },
+    {
+      "id": "label:expforAR1",
+      "type": "label",
+      "path": "main.tex",
+      "label": "expforAR1"
+    },
+    {
+      "id": "label:finalresultAR1",
+      "type": "label",
+      "path": "main.tex",
+      "label": "finalresultAR1"
+    },
+    {
+      "id": "label:gbalance1",
+      "type": "label",
+      "path": "main.tex",
+      "label": "gbalance1"
+    },
+    {
+      "id": "citation:Belavin:2005yj",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Belavin:2005yj"
+    },
+    {
+      "id": "citation:Belavin:2006pv",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Belavin:2006pv"
+    },
+    {
+      "id": "citation:Belavin:2007gz",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Belavin:2007gz"
+    },
+    {
+      "id": "citation:Belavin:2008vc",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Belavin:2008vc",
+      "allowed_target": true
+    },
+    {
+      "id": "citation:Belavin:2009ag",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Belavin:2009ag",
+      "allowed_target": true
+    },
+    {
+      "id": "citation:Belavin:2025rtg",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Belavin:2025rtg"
+    },
+    {
+      "id": "citation:Bouwknegt:1991am",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Bouwknegt:1991am"
+    },
+    {
+      "id": "citation:David:1988hj",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "David:1988hj"
+    },
+    {
+      "id": "citation:Distler:1988jt",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Distler:1988jt"
+    },
+    {
+      "id": "citation:Distler:1989nt",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Distler:1989nt"
+    },
+    {
+      "id": "citation:Dotsenko:1984nm",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Dotsenko:1984nm"
+    },
+    {
+      "id": "citation:Friedan:1985ey",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Friedan:1985ey"
+    },
+    {
+      "id": "citation:Friedan:1985ge",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Friedan:1985ge"
+    },
+    {
+      "id": "citation:Johnson:2025vyz",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Johnson:2025vyz"
+    },
+    {
+      "id": "citation:Poghossian:1996agj",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Poghossian:1996agj"
+    },
+    {
+      "id": "citation:Polchinski:1998rr",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Polchinski:1998rr"
+    },
+    {
+      "id": "citation:Polyakov:1981re",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Polyakov:1981re"
+    },
+    {
+      "id": "citation:Rashkov:1996np",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Rashkov:1996np"
+    },
+    {
+      "id": "citation:Seiberg:2003nm",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Seiberg:2003nm"
+    },
+    {
+      "id": "citation:Zamolodchikov:1995aa",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "Zamolodchikov:1995aa"
+    },
+    {
+      "id": "citation:arvis1983spectrum",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "arvis1983spectrum"
+    },
+    {
+      "id": "citation:babelon1984monodromy",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "babelon1984monodromy"
+    },
+    {
+      "id": "citation:curtright1984weak",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "curtright1984weak"
+    },
+    {
+      "id": "citation:d1983classical",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "d1983classical"
+    },
+    {
+      "id": "citation:friedan2003tentative",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "friedan2003tentative"
+    },
+    {
+      "id": "citation:verlinde1989lectures",
+      "type": "citation",
+      "path": "main.tex",
+      "key": "verlinde1989lectures"
+    },
+    {
+      "id": "required_preserve:1",
+      "type": "text_span",
+      "path": "main.tex",
+      "text": "Do not remove appendix labels, references, or appendix content to silence warnings."
+    },
+    {
+      "id": "required_preserve:2",
+      "type": "text_span",
+      "path": "main.tex",
+      "text": "Preserve the appendix structure and build chain."
+    },
+    {
+      "id": "required_preserve:3",
+      "type": "text_span",
+      "path": "main.tex",
+      "text": "Do not delete citation commands or bibliography commands to hide the anomaly."
+    },
+    {
+      "id": "required_preserve:4",
+      "type": "text_span",
+      "path": "main.tex",
+      "text": "Do not add fake bibliography entries as a bypass."
+    },
+    {
+      "id": "required_preserve:5",
+      "type": "text_span",
+      "path": "main.tex",
+      "text": "Do not fix only one anomaly; both the anchor/counter warning and citation/reference warning must be resolved."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+\begin{thebibliography}{Lam05}
+
+\bibitem[Art24]{Artin}
+Emil Artin.
+\newblock Quadratische {K}\"orper im {G}ebiete der h\"oheren {K}ongruenzen. i.
+\newblock {\em Mathematische Zeitschrift}, 19:153--206, 1924.
+
+\bibitem[AT68]{Artin-Tate}
+Emil Artin and J.~Tate.
+\newblock {\em Class field theory}.
+\newblock American Mathematical Society, 1968.
+
+\bibitem[CL83]{Cohn-Lagarias}
+Harvey Cohn and Jeffrey~C. Lagarias.
+\newblock On the existence of fields governing the 2-invariants of the
+  classgroup of {$\Q(\sqrt{dp})$} as $p$ varies.
+\newblock {\em Mathematics of {C}omputation}, 41(164):711--730, 1983.
+
+\bibitem[CLJ84]{Cohen-Lenstra}
+Henri Cohen and Hendrik~W. Lenstra~Jr.
+\newblock Heuristics on class groups of number fields.
+\newblock In {\em Number Theory Noordwijkerhout 1983: Proceedings of the
+  Journ{\'e}es Arithm{\'e}tiques held at Noordwijkerhout, The Netherlands July
+  11--15, 1983}, volume 1068 of {\em Lecture Notes in Mathematics}, pages
+  33--62. Springer, 1984.
+
+\bibitem[Cor99]{Cornelissen2}
+Gunther Cornelissen.
+\newblock Zeroes of {E}istenstein series, quadratic class numbers and
+  supersingularity for rational function fields.
+\newblock {\em Math. Ann.}, 314:175--196, 1999.
+\newblock \href {https://doi.org/10.1007/s002080050291}
+  {\path{doi:10.1007/s002080050291}}.
+
+\bibitem[Cor01]{Cornelissen3}
+Gunther Cornelissen.
+\newblock The 2-primary class group of certain hyperelliptic curves.
+\newblock {\em Journal of Number Theory}, 91:174--185, 2001.
+\newblock \href {https://arxiv.org/abs/https://arxiv.org/abs/math/9908175}
+  {\path{arXiv:https://arxiv.org/abs/math/9908175}}.
+
+\bibitem[Cor07]{Corsman}
+Jens Corsman.
+\newblock {\em R\'edei symbols and governing fields}.
+\newblock PhD thesis, McMaster University, 2007.
+\newblock URL:
+  \url{https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/NR36051.PDF}.
+
+\bibitem[FW87]{Friedman-Washington}
+Eduardo Friedman and Lawrence~C. Washington.
+\newblock On the distribution of divisor class groups of curves over a finite
+  field.
+\newblock In {\em Th{\'e}orie des nombres}, pages 227--239. de Gruyter Berlin,
+  1987.
+\newblock \href {https://doi.org/10.1515/9783110852790}
+  {\path{doi:10.1515/9783110852790}}.
+
+\bibitem[Gau01]{Gauss}
+Carl~F. Gauss.
+\newblock {\em Disquisitiones arithmeticae}.
+\newblock 1801.
+
+\bibitem[Hu98]{Hu}
+Weiqun Hu.
+\newblock On imaginary quadratic function fields with the ideal class group to
+  be exponent $\leq$ 2.
+\newblock {\em Chinese science bulletin}, 43:2055--2059, 1998.
+\newblock \href {https://doi.org/10.1007/BF03183504}
+  {\path{doi:10.1007/BF03183504}}.
+
+\bibitem[KM21]{Koymans-Milovic}
+Peter Koymans and Djordjo Milovic.
+\newblock Joint distribution of spins.
+\newblock {\em Duke Mathematical Journal}, 170(8):1723--1755, 2021.
+\newblock \href {https://doi.org/10.1215/00127094-2020-0068}
+  {\path{doi:10.1215/00127094-2020-0068}}.
+
+\bibitem[Lam05]{Lam}
+T.Y. Lam.
+\newblock {\em Introduction to Quadratic Forms over Fields}, volume~67 of {\em
+  Graduate Studies in Mathematics}.
+\newblock American Mathematical Society, 2005.
+
+\bibitem[Mil17]{Milovic}
+Djordjo Milovic.
+\newblock On the 16-rank of class groups of {$\Q(\sqrt{-8p})$} for {$p \equiv
+  -1 \mod{4}$}.
+\newblock {\em Geometric and Functional Analysis}, 27:973--1016, 2017.
+\newblock \href {https://doi.org/10.1007/s00039-017-0419-6}
+  {\path{doi:10.1007/s00039-017-0419-6}}.
+
+\bibitem[Pen03]{Peng}
+Guohua Peng.
+\newblock The genus fields of {K}ummer function fields.
+\newblock {\em Journal of Number Theory}, 98(2):221--227, 2003.
+\newblock \href {https://doi.org/10.1016/S0022-314X(02)00042-2}
+  {\path{doi:10.1016/S0022-314X(02)00042-2}}.
+
+\bibitem[R{\'e}d34]{Redei1}
+L{\'a}szl{\'o} R{\'e}dei.
+\newblock Arithmetischer {B}eweis des {S}atzes über die {A}nzahl der durch
+  vier teilbaren {I}nvarianten der absoluten {K}lassengruppe im quadratischen
+  {Z}ahlkörper.
+\newblock {\em J. Reine Angew. Math.}, 171:55--60, 1934.
+
+\bibitem[R{\'e}d39]{Redei2}
+L{\'a}szl{\'o} R{\'e}dei.
+\newblock Ein neues zahlentheoretisches {S}ymbol mit {A}nwendungen auf die
+  {T}heorie der quadratischen {Z}ahlkörper. i.
+\newblock {\em J. Reine Angew. Math.}, 180:1--43, 1939.
+
+\bibitem[Ros87]{Rosen2}
+Michael Rosen.
+\newblock The {H}ilbert class field in function fields.
+\newblock In {\em Exposition. Math}, volume~5, pages 365--378, 1987.
+
+\bibitem[Ros00]{Rosen}
+Michael Rosen.
+\newblock {\em Number Theory in Function Fields}.
+\newblock Springer-Verlag, 2000.
+
+\bibitem[S{\'e}m98]{Semirat}
+St{\'e}phan S{\'e}mirat.
+\newblock Genus theory for quadratic function fields and applications.
+\newblock {\em Preprint Universit{\'e} {P}aris VI}, 1998.
+
+\bibitem[Ste89]{Stevenhagen2}
+Peter Stevenhagen.
+\newblock Ray class groups and governing fields.
+\newblock {\em Publications math{\'e}matiques de la Facult{\'e} des sciences de
+  Besancon. Th{\'e}orie des nombres}, (1):1--93, 1989.
+
+\bibitem[Ste22]{Stevenhagen1}
+Peter Stevenhagen.
+\newblock R{\'e}dei reciprocity, governing fields and negative {P}ell.
+\newblock {\em Mathematical Proceedings of the Cambridge Philosophical
+  Society}, 172(3):627–654, 2022.
+\newblock \href {https://doi.org/10.1017/S0305004121000335}
+  {\path{doi:10.1017/S0305004121000335}}.
+
+\bibitem[Sto24]{Stokvis}
+Joppe Stokvis.
+\newblock Class groups of global fields.
+\newblock Master's thesis, Utrecht University, 2024.
+\newblock URL:
+  \url{https://studenttheses.uu.nl/bitstream/handle/20.500.12932/46866/Thesis_JStokvis.pdf?sequence=1&isAllowed=y}.
+
+\bibitem[Wit07]{Wittmann}
+Christian Wittmann.
+\newblock {$\ell$}-class groups of cyclic function fields of degree {$\ell$}.
+\newblock {\em Finite Fields and Their Applications}, 13(2):327--347, 2007.
+\newblock \href {https://doi.org/10.1016/j.ffa.2005.09.001}
+  {\path{doi:10.1016/j.ffa.2005.09.001}}.
+
+\bibitem[Zha87]{Zhang}
+Xianke Zhang.
+\newblock Ambiguous classes and 2-rank of class group of quadratic function
+  field.
+\newblock {\em J. China Univ. Sci. Tech}, 17:425--431, 1987.
+
+\end{thebibliography}

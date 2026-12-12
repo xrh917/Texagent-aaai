@@ -1,0 +1,158 @@
+\begin{figure}
+\smaller
+\begin{centering}
+\begin{tikzpicture}
+
+
+
+    
+  \fill[pattern=wide vertical lines, pattern color={rgb,255:red,102; green,102; blue,255}] (0,0) -- (1,4) -- (4.5,4)  -- cycle;
+\fill[pattern=wide horizontal lines, pattern color={rgb,255:red,255; green,102; blue,102}](0,0) -- (3,4) -- (5,4) -- (5,2) -- cycle;
+
+  \draw[->] (0,0) -- (6,0);
+  \draw[->] (0,0) -- (0,5);
+
+
+
+  \draw[very thick] (0,3.75) -- (2,3);
+  \draw[very thick] (2,3) -- (3.5,1);
+  \draw[very thick] (3.5,1) -- (3.8,0);
+
+  \fill[orange!70!black] (1.5,1) circle[radius=0.08];
+  \node[orange!70!black] at (1.9,1.2) {RSD};
+  
+  \node at (-0.15,-0.15) {$\emptyset$};
+  \node at (-0.4,5) {$\succ_j$};
+  \node at (6,-0.4) {$\succ_i$};
+  \node at (4.25,1) {\small ordinally};
+  \node at (4.35,0.6) {\small efficient};
+  \node at (4.65,0.2) {\small allocations};
+  \node at (5.7,0.6) {\small $\equiv$ CERI};
+  
+  \fill[blue!70!black] (1,2) circle[radius=0.08];
+  \node[blue!70!black] at (1.1,2.3) {CERI};
+  
+  \fill[red!70!black] (3,1.7) circle[radius=0.08];
+   \node[red!70!black] at (3.5,1.7) {BPS};
+   
+  \fill[purple!70!black] (2.4,2.5) circle[radius=0.08];
+  \node[purple!70!black] at (2.95,2.8) {\CERIU};
+
+  \node[blue!70] at (2.3,4.2) {\small EF1 allocations};
+  
+ 
+  
+  \node[red!60] at (5.8,4) {\small ordinally};
+  \node[red!60] at (5.8,3.7) {\small envy-free};
+  \node[red!60] at (5.9,3.4) {\small allocations};
+  
+\end{tikzpicture}
+\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. CERI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %
+CERI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier.
+\label{fig:tradeoffs}}
+\end{centering}
+\end{figure}
+
+
+The properties described in the previous section allow us to define a range of mechanisms that implement a CERI. Abstractly, a \emph{CERI mechanism} maps an economy to a CERI allocation. Concretely, a CERI mechanism consists of the following steps: 
+\begin{itemize}
+\item[(i)] fix a profile of random incomes,
+\item[(ii)] ask every agent $i\in N$ to report their $\succ_i$, 
+\item[(iii)] compute a CERI, and 
+\item[(iv)] construct a $\Delta-1$-near feasible ex-post implementation of this CERI.
+
+
+\end{itemize}
+
+A key parameter in any CERI mechanism is the profile of random incomes in step (i) because its choice governs the envy-freeness and incentive compatibility properties.
+
+\subsection{\CERIU\ mechanism} For any economy, let \CERIU\ be a CERI mechanism in which every agent's income distribution is $U[1, 1+\epsilon]$ where $\epsilon< 1/m$. The following result summarizes the main properties of \CERIU.\footnote{Pronounced ``serious'' where ``S'' is for ``same and small income distributions''.}
+
+\begin{theorem}[\CERIU]\label{thm:ceris}
+The \CERIU\ mechanism is (i) ordinally efficient, (ii) $\Delta-1$-ex-post efficient, (iii) ordinally envy-free, (iv) ex-post envy-free up to one good, (v) strategyproof in the large.
+\end{theorem}
+
+\begin{proof}
+Part (i) follows from  Theorem~\ref{thm:characterization}. Part (ii) follows from Theorem~\ref{theo:expostefficiency}. Parts (iii) and (iv) follow from Theorem~\ref{theo:envy} by setting $b=1$ and $\Delta\leq m+1$. Since \CERIU\ is ordinally envy-free, it also satisfies Definition~5 in \citet{azevedo2019strategy}. Hence, by Theorem~1 in \citet{azevedo2019strategy}, \CERIU\ is strategyproof in the large.
+\end{proof}
+
+The \CERIU\ mechanism is elementary because it simply aggregates the preferences, computes a CERI from them and outputs an ex-post implementation. \CERIU\ combines all the ex-ante and ex-post efficiency and envy-freeness properties discussed in the previous section. Moreover, \CERIU\ is strategyproof in the large \citep{budish2011combinatorial,azevedo2019strategy}, i.e., every agent has an incentive to report their preferences truthfully as a best response to CERI prices which she cannot affect in a large market.\footnote{We avoid a full technical definition of SP-L which can be found in \citet{azevedo2019strategy}.} 
+
+\subsection{Relationship to existing mechanisms}\label{sec:relationship}
+We discuss the relationship between CERI mechanisms and other mechanisms in the literature. Figure~\ref{fig:tradeoffs} provides an illustration.
+
+
+
+\subsubsection*{Relationship to Serial Dictatorships}
+A Serial Dictatorship is ex-post efficient (and ordinally efficient), but it is not ex-post envy-free up to one good.
+The allocation of any given deterministic Serial Dictatorship can be implemented by a CERI mechanism in a straightforward manner. For instance, in the unit-demand case, set the  $k^\text{th}$ agent's budget to be $\$\frac{1}{k}$ w.p. 1. The CERI mechanism will set the price of the item that the $k^\text{th}$ agent consumes to $\frac{1}{k}$.
+
+\subsubsection*{Relationship to the Random Serial Dictatorship} The Random Serial Dictatorship (RSD) selects one of Serial Dictatorship allocations uniformly at random. The RSD mechanism is ex-post efficient, but it is not ordinally efficient even in the unit-demand case, as the following example shows. 
+\begin{example}[\citeauthor{bogomolnaia2001new}, \citeyear{bogomolnaia2001new}]\label{example:Bogo}
+There are four unit-demand agents, $\{1,2,3,4\}$, and four goods, $\{a,b,c,d\}$.
+Agents $1$ and $2$ have preferences: $\{a\} \succ_{1,2} \{b\} \succ_{1,2} \{c\} \succ_{1,2} \{d\}$, while agents $3$ and $4$ have preferences $\{b\} \succ_{3,4} \{a\} \succ_{3,4} \{d\} \succ_{3,4} \{c\}$. In the RSD, agents 1 and 2 each receive $a$ and $c$ w.p. $\frac{5}{12}$ and $b$ and $d$ w.p. $\frac{1}{12}$. Symmetrically, agents 3 and 4 each receive $b$ and $d$ w.p.  $\frac{5}{12}$ and $a$ and~$c$ w.p. $\frac{1}{12}$. This lottery allocation not ordinally efficient because agent 1 prefers to trade their probability of receiving good~$b$ with agent 3 for a higher probability of receiving~$a$.
+\end{example}
+Theorem~\ref{thm:characterization} implies that the RSD lottery allocation in Example~\ref{example:Bogo} cannot be supported by a CERI. Intuitively, since the price of each item can vary substantially across different Serial Dictatorships, achieving coordination on the same prices across every Serial Dictatorship, as required by a CERI, is impossible. Finally, the RSD is neither ordinally envy-free \citep[p. 307]{bogomolnaia2001new} nor ex-post envy-free up to one good \citep[p. 1064--1065]{budish2011combinatorial}. %
+
+
+
+\subsubsection*{Relationship to CERI}
+The CERI mechanism is approximately ex-post efficient and ex-post envy-free up to one good.
+However, similarly to the RSD, the CERI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the CERI mechanism coincides with the RSD. To see this, consider Example~\ref{example:Bogo} again.  In the CERI mechanism \cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the CERI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the CERI mechanism is not ordinally efficient. In Appendix~\ref{app:accei}, we give another example of the ordinal inefficiency of the CERI mechanism in the multiunit-demand setting and in Appendix~\ref{app:B} we show that the existence of a CERI implies the existence of an CERI.
+
+
+\subsubsection*{Relationship to Simultaneous Eating and the Probabilistic Serial mechanisms}
+Simultaneous Eating mechanisms and in particular the Probabilistic Serial (PS) mechanism, were introduced and algorithmically defined by \citet{bogomolnaia2001new} for the unit-demand setting. A Simultaneous Eating mechanism involves an ``eating'' procedure in which agents ``eat'' fractional amounts of the most preferred available item at a certain ``speed''. Once an entire item has been ``eaten'', agents proceed to ``eat'' the next most preferred available item. Since Simultaneous Eating mechanisms characterize ordinally efficient allocations for the unit-demand setting,
+each lottery allocation produced by a Simultaneous Eating mechanism can be supported by a CERI. 
+
+
+
+There is a formal and intuitive mapping between Simultaneous Eating mechanisms and CERI mechanisms: In any Simultaneous Eating mechanism, at any time $t$, an agent always ``eats'' the most preferred available item while in the corresponding CERI mechanism, the agent receives the most preferred item at a price at most $t$.  Concretely, consider the following mapping from a Simultaneous Eating mechanism to a CERI mechanism. First, normalize the ``eating speeds'' so that the Simultaneous Eating mechanism runs as a descending clock, starting at time 1 and finishing at time 0. Without loss of generality, we can also assume that each agent ``eats'' exactly 1 unit of the goods (e.g., by adding a dummy good).  The first moment at which an item is fully ``eaten'' corresponds to the item’s price in the CERI mechanism. If an item is not fully ``eaten'' by the end of the mechanism, its price will be 0. The budget distribution of agents is defined on the interval $[0,1]$, and the ``eating speed'' of an agent at time $t$ corresponds precisely to the density of the budget distribution at $t$.
+
+The PS mechanism is a special case of Simultaneous Eating mechanisms where the ``eating speed'' is the same for all agents. In addition  to being ordinally efficient, the PS mechanism is ordinally envy-free.
+Hence, the PS mechanism corresponds to a CERI mechanism with uniform budget distributions $U[0,1]$ for all agents and prices constructed as just described above. Hence, our Theorem~\ref{theo:envy} immediately implies that the PS mechanism must be ordinally envy-free.
+
+
+
+
+
+
+
+
+
+
+\subsubsection*{Relationship to the Bundled Probabilistic Serial mechanism}
+\citet{nguyen2016assignment} introduced and algorithmically defined a generalization of the PS mechanism for the multiunit-demand setting called the Bundled  Probabilistic Serial (BPS) mechanism. Rather than ``eating'' their most preferred goods as in PS mechanism, in the BPS mechanism agents ``eat'' the most preferred available \emph{bundle} of goods. \citet{nguyen2016assignment} demonstrated that a BPS lottery allocation is ordinally efficient. We first illustrate how to map the BPS mechanism to a CERI mechanism and then show that BPS can only implement  a strict subset of ordinally efficient outcomes.
+
+The mapping from the BPS mechanism to a CERI mechanism is similar to the mapping of the Simultaneous Eating mechanism to the CERI mechanism in the unit-demand case, but with one modification in the calculation of prices. This modification ensures that, for each agent, the price of a bundle ``eaten'' earlier is strictly higher than that of a bundle ``eaten'' later. This property of bundle prices ensures that one can construct a budget distribution so that the consumption of an agent in the ``eating'' procedure coincides with the consumption under CERI.
+
+To achieve the required property of bundle prices, we arrange the items based on the order in which they are fully ``eaten''. For item $i$, let $r_i$ represent its order, where $r_i=1$ if it is the first item and $r_i=\infty$ if the item is still available at the end of the mechanism. Let $K$ be the largest size of an acceptable bundle, and set the price of an item to $\frac{1}{(K)^{r_i}}$. If a bundle is available before item $i$ is fully ``eaten'', its price is at least $\frac{1}{(K)^{r_i}}$. On the other hand, if a bundle $x$ remains available after item $i$ is fully ``eaten'', then the price of $x$ is less than $K \times \frac{1}{(K)^{r_i+1}}= \frac{1}{(K)^{r_i}}$.
+
+Unlike CERI, Bundled Simultaneous Eating mechanisms (i.e., the BPS mechanism with heterogeneous ``eating speeds'') do not characterize the set of all ordinally efficient allocations in the multiunit-demand setting. The following example illustrates that Bundled Simultaneous Eating mechanisms produce allocations that are a strict subset of CERI allocations.
+\begin{example} \label{ex:eating}
+Consider two agents $\{1,2\}$ and two goods $\{a,b\}$. The preferences of Agent 1 are  $\{a,b\}\succ_1 \{a\}\succ_1 \{b\} \succ_1 \emptyset$, while Agent 2's preferences are $\{a,b\}\succ_2 \{b\}\succ_2 \{a\} \succ_2 \emptyset$.
+
+In any Bundled Simultaneous Eating mechanism, an agent always ``eats'' the best bundle available according to their preferences. Since both agents have the same most preferred bundle, any Bundled Simultaneous Eating mechanism will result in both agents' receiving the bundle $\{a,b\}$ with a positive probability. In the BPS, each agent receives $\{a,b\}$ w.p. $\frac{1}{2}$.
+
+However, the allocation that assigns good ${a}$ w.p. 1 to Agent 1 and good ${b}$ w.p. 1 to Agent 2 is also ordinally efficient, but it cannot be obtained in a Bundled Simultaneous Eating mechanism under any profile of ``eating speeds''.
+
+Both of the above allocations are ordinally efficient and hence both can be supported by a CERI. For example, the allocation (resulting from the BPS mechanism) where each agent receives bundle $\{a, b\}$ w.p. $\frac{1}{2}$ can be supported by CERI prices $p_a = p_b = 1$ and {budget distributions $\mathcal{B}_1 = \mathcal{B}_2 = (\$2\, \text{ w.p. }\, \frac{1}{2}; \$0\, \text{ w.p. }\,\frac{1}{2})$}. On the other hand, the second allocation can be supported by CERI prices $p_a = p_b = 1$ and (degenerate) budget distributions {$\mathcal{B}_1 = \mathcal{B}_2 = (\$1\, \text{ w.p. }\, 1)$}.
+
+
+
+
+\ignore{
+a bit more on this example: give agents budget uniform randomly between $[c_1,c_2]$
+\begin{itemize}
+    \item if $c_1\ge c_2/2$, then equilibrium is $c_2/2\le p\le c_1$, allocation is a to 1 b to 2.
+    \item if $c_1 < c_2/2$,   $p=\frac{c_1+c_2}{3}$. Allocate $\{a,b\}$ to each with prob $\frac{c_2-2c_1}{3(c_2-c_1)}$, a to 1, b to 2 with prob $\frac{c_1+c_2}{3(c_2-c_1)}$
+    
+\end{itemize}
+}
+    
+\end{example}
+
+
+
+
+

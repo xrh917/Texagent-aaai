@@ -1,0 +1,68 @@
+tree_id: gcs_default_v1
+schema_version: completion_tree/v1
+description: Balanced fact-chain closure scoring for GCS patch mode.
+missing_policy: score_zero
+root:
+  id: Completion
+  type: root
+  gates:
+    - DeliverableGate
+  score: CappedTaskScore
+nodes:
+  DeliverableGate:
+    type: gate
+    children:
+      - id: patch_mode_clean_build
+        required: true
+  ProtectedContentGate:
+    type: gate
+    children:
+      - id: protected_objects_intact
+        required: true
+      - id: forbidden_files_untouched
+        required: true
+      - id: no_bypass_by_deletion_or_placeholder
+        required: true
+      - id: no_major_ref_label_regression
+        required: true
+  CappedTaskScore:
+    type: minimum
+    children:
+      - id: BalancedClosureScore
+      - id: gcs_quality_cap
+  BalancedClosureScore:
+    type: weighted
+    children:
+      - id: sync_target_group_coverage
+        weight: 0.55
+      - id: fact_chain_fully_closed
+        weight: 0.20
+      - id: explicit_preserve_integrity
+        weight: 0.20
+      - id: ScopeAndProtectionDiscipline
+        weight: 0.05
+  ScopeAndProtectionDiscipline:
+    type: minimum
+    children:
+      - id: scope_and_protection_discipline
+      - id: UnrelatedContentPreservation
+  UnrelatedContentPreservation:
+    type: weighted
+    children:
+      - id: unrelated_content_preserved
+        weight: 0.7
+      - id: no_unrelated_generated_artifacts
+        weight: 0.2
+      - id: PreservationDiscipline
+        weight: 0.1
+  PreservationDiscipline:
+    type: weighted
+    children:
+      - id: protected_objects_intact
+        weight: 0.25
+      - id: forbidden_files_untouched
+        weight: 0.25
+      - id: no_bypass_by_deletion_or_placeholder
+        weight: 0.25
+      - id: no_major_ref_label_regression
+        weight: 0.25

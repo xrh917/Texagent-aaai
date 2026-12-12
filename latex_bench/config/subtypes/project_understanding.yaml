@@ -1,0 +1,99 @@
+family: project_understanding
+completion_tree_id: pu_default_v1
+subtypes:
+  - id: pu_structure_build_inventory
+    family: project_understanding
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_primary, check_completeness, check_grounding_verifier, llm_judge]
+    spec_text: |
+      [任务定义] 盘点项目结构、构建入口、主 tex、输入文件和构建相关配置。
+      [边界] 只能基于仓库证据回答，不得臆测不存在的文件或流程。
+      [难点] L3 可要求跨目录 build inventory 和影响说明。
+      [造题规则] 脚本提供 repo evidence 和 gold/schema；agent 只写问题题面。
+      [评测规则] 主结构 checker、完整性、证据 grounding 和 LLM 审核通过。
+    critical_rules:
+      - id: grounded_inventory
+        levels: [L1, L2, L3]
+        expr: check_grounding_verifier.passed == true
+        on_fail: record
+  - id: pu_reference_consistency_audit
+    family: project_understanding
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers: [check_primary, check_completeness, check_grounding_verifier]
+    spec_text: |
+      [任务定义] 审计 label/ref/cite/bib 的一致性、缺失、漂移或潜在风险。
+      [边界] 不要求修改文件；回答必须说明证据路径和具体对象。
+      [难点] L3 可要求跨 tex/bib 的链式推理和风险优先级。
+      [造题规则] 脚本确定审计范围与参考答案/schema；agent 只写自然语言问题。
+      [评测规则] 引用审计主 checker 对 gold 对象集合与计数做确定性比对，并检查完整性和 grounding；不依赖 LLM judge。
+    critical_rules:
+      - id: references_audited_with_evidence
+        levels: [L1, L2, L3]
+        expr: check_primary.passed == true
+        on_fail: score_zero
+  - id: pu_macro_env_inventory
+    family: project_understanding
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_primary, check_completeness, check_grounding_verifier, llm_judge]
+    spec_text: |
+      [任务定义] 盘点自定义宏、环境、定理样式或包依赖及其使用位置。
+      [边界] 回答不得混淆宏定义和使用；必须引用仓库证据。
+      [难点] L3 可要求跨文件宏/环境 dependency inventory。
+      [造题规则] 脚本抽取 evidence/gold/schema；agent 写可公开的问题题面。
+      [评测规则] 主 inventory checker、完整性、grounding 和 LLM 审核通过。
+    critical_rules:
+      - id: macro_env_inventory_grounded
+        levels: [L1, L2, L3]
+        expr: check_grounding_verifier.passed == true
+        on_fail: record
+  - id: pu_evidence_grounded_reasoning
+    family: project_understanding
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_primary, check_completeness, check_grounding_verifier, llm_judge]
+    spec_text: |
+      [任务定义] 基于项目证据回答方法、贡献、限制、正文内容或版本差异相关问题。
+      [边界] 不接受无证据泛化；必须把结论与文件/片段证据绑定。
+      [难点] L3 可要求多证据综合和反事实排除。
+      [造题规则] 脚本提供可验证 evidence universe；agent 只写问题。
+      [评测规则] 语义主 checker、完整性、grounding 和 LLM 审核通过。
+    critical_rules:
+      - id: evidence_bound_reasoning
+        levels: [L1, L2, L3]
+        expr: check_grounding_verifier.passed == true
+        on_fail: record
+  - id: pu_change_impact_planning
+    family: project_understanding
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_primary, check_completeness, check_grounding_verifier, llm_judge]
+    spec_text: |
+      [任务定义] 针对潜在修改给出影响范围、依赖链、风险和执行计划。
+      [边界] 只做理解和计划，不直接改代码；计划必须基于项目结构证据。
+      [难点] L3 可要求多文件影响链和评测/编译风险分析。
+      [造题规则] 脚本确定 change scenario 和 evidence scope；agent 写自然语言计划问题。
+      [评测规则] 计划主 checker、完整性、grounding 和 LLM 审核通过。
+    critical_rules:
+      - id: impact_plan_grounded
+        levels: [L1, L2, L3]
+        expr: check_grounding_verifier.passed == true
+        on_fail: record
+  - id: pu_submission_readiness_review
+    family: project_understanding
+    levels: [L3]
+    judge_mode: script+llm
+    required_checkers: [check_primary, check_completeness, check_grounding_verifier, llm_judge]
+    spec_text: |
+      [任务定义] 只读审阅论文 LaTeX 项目当前投稿状态，判断是否 ready、minor_issues 或 blocked，并列出有证据支持的投稿风险、人工确认项和审阅范围限制。
+      [边界] 不修改文件；不评价论文创新性、贡献强度、实验充分性、claim 强弱、措辞语气、hedging 或录用概率；不得编造 venue 规则、checklist 内容、citation、结果数字或作者声明；不得暴露内部 case family、修复链路或 skill 名称。
+      [难点] L3 要求跨 source/PDF/log/metadata/appendix/checklist/table/figure/citation 证据判断投稿状态，尤其要识别事实一致性问题和提交制品问题。
+      [造题规则] 题面只描述投稿状态审阅任务，不向 agent 暴露 evaluator schema、hidden gold 或 fault manifest；case 应通过可回放注入或可定位扰动提供事实一致性缺陷和提交制品缺陷；evaluator 侧从 author-facing 自然语言报告内部抽取 readiness、findings、scope limits 和证据后评分。
+      [评测规则] 检查 readiness label、关键问题覆盖、严重程度、证据 grounding、human_decision 边界、false positive 和 forbidden peer-review/internal-routing/claim-strength claim；gold 缺陷仍是必答主线，但范围内、证据可验、非 speculative 的额外真实投稿问题可获得有限 bonus，不可替代漏掉的必答缺陷。
+    critical_rules:
+      - id: submission_readiness_review_grounded
+        levels: [L3]
+        expr: check_grounding_verifier.passed == true
+        on_fail: record

@@ -1,0 +1,34 @@
+\section*{Methods} 
+\subsection*{Subject Characteristics}
+
+The electronic medical record (EMR) at Yale New Haven Hospital was queried for MRI studies conducted between 2004 and 2023 that assessed the presence of brain metastasis. This automated search identified a total of 46,364 studies from 7,111 patients that potentially exhibited intracranial metastatic disease. A manual review of the electronic health record (EHR) system excluded patients without radiologic or pathologic evidence of brain metastasis from the initial dataset. Additionally, only studies with axial T1W, T1CE, T2, or FLAIR MRI sequences were included. For patients who received brain metastasis-directed treatment (e.g. SRS, WBRT, or surgical resection), only pre-treatment scans taken within 30 days before treatment initiation were included, along with all available follow-up scans, for longitudinal assessment of brain metastasis development and treatment response. The final dataset includes a total of 11,884 MRI studies from 1,430 patients with clinical evidence of brain metastasis. A summary of the demographic and clinical characteristics is provided in Table 1, with additional details available in the accompanying Excel file. 
+This dataset is available on The Cancer Imaging Archive (TCIA), offering public access to MRI sequences and clinical metadata. The composition and curation process of the dataset are illustrated in Figure 1.
+
+
+\subsection*{Patient and Study Data}
+
+Baseline information for each patient was obtained from the EMR at every study timepoint. The collected data includes the patient’s age at the time of the imaging study, sex, and study date. This data was retrieved as of December 2023.
+
+ 
+
+\subsection*{MRI Characteristics }
+
+The majority of images were acquired using 1.5 T or 3 T MRI scanners from Siemens Healthineers or General Electric HealthCare. Imaging data and metadata for the included studies were extracted via the application programming interface (API) from Visage (Visage 7, Visage Imaging, Inc., San Diego, CA). DICOM metadata facilitated the extraction of key image acquisition characteristics, including study site, scanner vendor, scanner model, field strength, two-dimensional (2D)/three-dimensional (3D) acquisition type, sequence name, slice thickness, slice spacing, repetition time (TR), echo time (TE), and inversion time (TI). An overview of imaging acquisition parameters is provided in Table 2, with a detailed list for each scan in the accompanying Excel file.
+
+ 
+
+\subsection*{MRI Sequence Selection and Standardization} 
+
+T1W, T1CE, T2, and FLAIR MRI sequences were selected for inclusion, as they offer complementary imaging features essential for diagnosis and longitudinal monitoring of brain metastases. MRI sequence naming was standardized to account for variations in DICOM metadata between scanners, radiology technicians, and sites. Manual review of studies was implemented to develop a rules-based image classifier and validator. Images were filtered based on orientation, sequence acquisition, contrast-relation, and spin echo variation, ensuring that only relevant sequences were included. Naming was further standardized by removing redundancy in sequence identifiers across the dataset. This systematic approach ensured the accurate inclusion and consistent labeling of MRI sequences, optimizing the dataset for longitudinal analysis.
+
+ 
+
+\subsection*{Anonymization} 
+
+All MRI studies were copied and de-identified on the clinical Picture Archiving and Communication System (PACS) archive. This process removed DICOM metadata with protected health information, retaining anonymous identifiers for each imaging study and patient. The de-identified studies were then sent to a secure research PACS (AI Accelerator [AIA] Visage Imaging, Inc., San Diego, CA). Included studies were exported to a secure external drive as NIfTI files using the Visage API. After sequence selection and standardization, HD-BET was used to extract brain parenchyma from each image file, removing identifiable facial features.
+
+ 
+
+\subsection*{Ethical Approval }
+
+This retrospective study was approved by the Institutional Review Board of Yale University on 10/01/2020, protocol 2000029055. 

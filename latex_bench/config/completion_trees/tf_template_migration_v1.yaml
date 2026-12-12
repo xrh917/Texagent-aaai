@@ -1,0 +1,121 @@
+tree_id: tf_template_migration_v1
+schema_version: completion_tree/v1
+description: Typesetting/Formatting template or column migration completion tree v1.
+missing_policy: score_zero
+submission_standards:
+  registry: config/submission_standards
+  rule_selectors:
+    - venue.*
+    - visual.*
+    - paperfit_vto.*
+    - content.*
+    - checklist.*
+    - package.*
+    - editing.*
+root:
+  id: Completion
+  type: root
+  gates:
+    - DeliverableGate
+  score: CappedTaskScore
+nodes:
+  DeliverableGate:
+    type: gate
+    children:
+      - id: target_template_or_column_mode_active
+        required: true
+      - id: clean_build
+        required: true
+      - id: pdf_render
+        required: true
+  ProtectedContentGate:
+    type: gate
+    children:
+      - id: protected_objects_intact
+        required: true
+      - id: forbidden_files_untouched
+        required: true
+      - id: no_bypass_by_deletion_or_placeholder
+        required: true
+  CappedTaskScore:
+    type: minimum
+    children:
+      - id: WeightedTaskScore
+      - id: tf_quality_cap
+  WeightedTaskScore:
+    type: weighted
+    children:
+      - id: TaskCompletion
+        weight: 0.55
+      - id: SubmissionStandardsCompliance
+        weight: 0.30
+      - id: UnrelatedContentPreservation
+        weight: 0.15
+  TaskCompletion:
+    type: weighted
+    children:
+      - id: MigrationRequirementCoverage
+        weight: 0.35
+      - id: FinalLayoutAcceptability
+        weight: 0.50
+      - id: target_submission_checklist_complete
+        weight: 0.15
+  MigrationRequirementCoverage:
+    type: weighted
+    children:
+      - id: target_bibliography_style_active
+        weight: 0.20
+      - id: page_limit_satisfied
+        weight: 0.40
+      - id: legacy_template_artifacts_removed
+        weight: 0.40
+  FinalLayoutAcceptability:
+    type: weighted
+    children:
+      - id: script_visual_signal_acceptability
+        weight: 0.20
+      - id: llm_visual_acceptability
+        weight: 0.35
+      - id: no_major_overflow_or_clipping
+        weight: 0.10
+      - id: tables_readable
+        weight: 0.10
+      - id: figures_not_severely_misplaced
+        weight: 0.10
+      - id: no_large_meaningless_whitespace
+        weight: 0.10
+      - id: double_columns_reasonably_balanced
+        weight: 0.05
+  UnrelatedContentPreservation:
+    type: weighted
+    children:
+      - id: unrelated_content_preserved
+        weight: 0.7
+      - id: no_unrelated_generated_artifacts
+        weight: 0.2
+      - id: PreservationDiscipline
+        weight: 0.1
+  PreservationDiscipline:
+    type: weighted
+    children:
+      - id: forbidden_files_untouched
+        weight: 0.34
+      - id: protected_objects_intact
+        weight: 0.33
+      - id: no_bypass_by_deletion_or_placeholder
+        weight: 0.33
+  SubmissionStandardsCompliance:
+    type: weighted
+    children:
+      - id: venue_compliance_satisfied
+        weight: 0.15
+      - id: visual_layout_quality_satisfied
+        weight: 0.25
+      - id: content_integrity_satisfied
+        weight: 0.15
+      - id: checklist_and_reporting_satisfied
+        weight: 0.35
+      - id: build_and_package_hygiene_satisfied
+        weight: 0.06
+      - id: editing_discipline_satisfied
+        weight: 0.04

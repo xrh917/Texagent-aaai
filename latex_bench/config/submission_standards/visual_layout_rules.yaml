@@ -1,0 +1,43 @@
+schema_version: submission_standards_rules/v1
+rules:
+  - rule_id: visual.no_major_overlap_or_clipping
+    layer: visual_layout_quality
+    severity: fatal
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, build_log]
+    checker_kind: hybrid
+    repair_policy: localize_source_owner_and_repair_visible_defect
+    source_refs: [paperfit_vto, texagent_submission_discipline]
+    description: Final PDF must not contain overlapping text/floats, clipped figures/tables, or severe margin protrusion.
+  - rule_id: visual.no_large_meaningless_whitespace
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images]
+    checker_kind: hybrid
+    repair_policy: rebalance_floats_or_local_spacing_without_deleting_content
+    source_refs: [paperfit_vto, texagent_submission_discipline]
+    description: Final PDF should not have large unexplained blank regions, stranded near-empty pages, or column voids.
+  - rule_id: visual.tables_and_figures_readable
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: prefer_width_aware_reconstruction_over_brutal_scaling
+    source_refs: [paperfit_vto, texagent_submission_discipline]
+    description: Tables and figures should be legible, not tiny, stacked incorrectly, or separated from their captions.
+  - rule_id: visual.front_matter_rendered_correctly
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: rerender_page_one_after_front_matter_edits
+    source_refs: [paperfit_vto, texagent_submission_discipline]
+    description: Title, author block, abstract, venue notice, and keywords must render in the target template without overlap or residue.
+

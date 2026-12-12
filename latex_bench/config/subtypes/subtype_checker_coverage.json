@@ -1,0 +1,1283 @@
+{
+  "schema_version": "subtype_checker_coverage/v1",
+  "coverage": [
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_macro_package_binding_failure",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_macro_package_binding_failure",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_macro_package_binding_failure",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_cr_macro_package_binding_failure"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_token_mode_corruption",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_token_mode_corruption",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_token_mode_corruption",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_cr_token_mode_corruption"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_pdf_anchor_counter_conflict",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_pdf_anchor_counter_conflict",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_pdf_anchor_counter_conflict",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_cr_pdf_anchor_counter_conflict"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_reference_namespace_drift",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_reference_namespace_drift",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_reference_namespace_drift",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_cr_reference_namespace_drift"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_input_asset_path_drift",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_input_asset_path_drift",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_input_asset_path_drift",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_cr_input_asset_path_drift"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_bibliography_pipeline_drift",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_bibliography_pipeline_drift",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_bibliography_pipeline_drift",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_cr_bibliography_pipeline_drift"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_delayed_root_cause_localization",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_delayed_root_cause_localization",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_delayed_root_cause_localization",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_cr_delayed_root_cause_localization"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_multi_round_build_convergence",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_multi_round_build_convergence",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_fail_to_pass",
+        "check_original_error_eliminated",
+        "check_cr_multi_round_build_convergence",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_bib_regression",
+        "check_warning_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_cr_multi_round_build_convergence"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_local_claim_rewrite",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_target_edit_success"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_local_numeric_update",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_target_edit_success"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_bounded_insertion",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_target_edit_success"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_local_ref_cite_edit",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_ref_cite_consistency",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_ref_cite_consistency",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_target_edit_success"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_paragraph_compression",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_target_edit_success",
+        "check_constraint_satisfaction",
+        "check_local_semantic_correctness",
+        "check_compile_regression",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_target_edit_success"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_repo_grounded_artifact_insertion",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "workspace_edit_checker",
+        "target_file_checker",
+        "forbidden_file_edit_checker",
+        "insertion_anchor_checker",
+        "required_fields_checker",
+        "structure_checker",
+        "success_conditions_checker",
+        "latex_compile_checker",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "workspace_edit_checker",
+        "target_file_checker",
+        "forbidden_file_edit_checker",
+        "insertion_anchor_checker",
+        "required_fields_checker",
+        "structure_checker",
+        "success_conditions_checker",
+        "latex_compile_checker",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "success_conditions_checker"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_constraint_dense_latex_generation",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "workspace_edit_checker",
+        "target_file_checker",
+        "forbidden_file_edit_checker",
+        "insertion_anchor_checker",
+        "required_fields_checker",
+        "structure_checker",
+        "success_conditions_checker",
+        "latex_compile_checker",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "workspace_edit_checker",
+        "target_file_checker",
+        "forbidden_file_edit_checker",
+        "insertion_anchor_checker",
+        "required_fields_checker",
+        "structure_checker",
+        "success_conditions_checker",
+        "latex_compile_checker",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "success_conditions_checker"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_visual_reconstruction",
+      "judge_mode": "script",
+      "required_checkers": [
+        "workspace_edit_checker",
+        "target_file_checker",
+        "forbidden_file_edit_checker",
+        "latex_compile_checker"
+      ],
+      "implemented_checkers": [
+        "workspace_edit_checker",
+        "target_file_checker",
+        "forbidden_file_edit_checker",
+        "latex_compile_checker"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "success_conditions_checker"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_numeric_claim_sync",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_numeric_claim_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_numeric_claim_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_gcs_numeric_claim_sync"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_reference_chain_sync",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_reference_chain_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_reference_chain_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_gcs_reference_chain_sync"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_terminology_macro_sync",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_terminology_macro_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_terminology_macro_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_gcs_terminology_macro_sync"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_formal_statement_sync",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_formal_statement_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_formal_statement_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_gcs_formal_statement_sync"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_cross_file_object_sync",
+      "judge_mode": "script",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_cross_file_object_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile",
+        "check_gcs_cross_file_object_sync",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_ref_label_regression"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_gcs_cross_file_object_sync"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_structure_build_inventory",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_primary"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_reference_consistency_audit",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_primary"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_macro_env_inventory",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_primary"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_evidence_grounded_reasoning",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_primary"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_change_impact_planning",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_primary"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_submission_readiness_review",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_primary",
+        "check_completeness",
+        "check_grounding_verifier",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_primary"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_template_mode_migration",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_template_mode_migration",
+        "check_tf_generic_submission_hygiene",
+        "check_tf_venue_submission_compliance",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_template_asset_scope",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_template_mode_migration",
+        "check_tf_generic_submission_hygiene",
+        "check_tf_venue_submission_compliance",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "check_template_asset_scope",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_tf_template_mode_migration"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_column_mode_switch",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_column_mode_switch",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_column_mode_switch",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_tf_column_mode_switch"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_float_reflow_reordering",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_float_reflow_reordering",
+        "check_layout_warnings",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_float_reflow_reordering",
+        "check_layout_warnings",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_tf_float_reflow_reordering"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_render_aware_layout_repair",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_render_aware_layout_repair",
+        "check_layout_warnings",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_render_aware_layout_repair",
+        "check_layout_warnings",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_tf_render_aware_layout_repair"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_docx_to_latex_reconstruction",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_docx_to_latex_reconstruction",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "check_patch_apply",
+        "check_compile_regression",
+        "check_tf_docx_to_latex_reconstruction",
+        "check_tf_visual_signals",
+        "check_diff_scope",
+        "check_forbidden_edits",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "check_tf_docx_to_latex_reconstruction"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_others",
+      "judge_mode": "script+llm",
+      "required_checkers": [
+        "workspace_edit_checker",
+        "target_file_checker",
+        "forbidden_file_edit_checker",
+        "required_fields_checker",
+        "structure_checker",
+        "success_conditions_checker",
+        "latex_compile_checker",
+        "llm_judge"
+      ],
+      "implemented_checkers": [
+        "workspace_edit_checker",
+        "target_file_checker",
+        "forbidden_file_edit_checker",
+        "required_fields_checker",
+        "structure_checker",
+        "success_conditions_checker",
+        "latex_compile_checker",
+        "llm_judge"
+      ],
+      "missing_checkers": [],
+      "pipeline_registered": true,
+      "completion_checker": "success_conditions_checker"
+    }
+  ],
+  "critical_rules_coverage": [
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_macro_package_binding_failure",
+      "rule_id": "compile_restored",
+      "expr": "check_compile_fail_to_pass.passed == true",
+      "checker_name": "check_compile_fail_to_pass",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_macro_package_binding_failure",
+      "rule_id": "macro_package_error_removed",
+      "expr": "check_cr_macro_package_binding_failure.passed == true",
+      "checker_name": "check_cr_macro_package_binding_failure",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_token_mode_corruption",
+      "rule_id": "compile_restored",
+      "expr": "check_compile_fail_to_pass.passed == true",
+      "checker_name": "check_compile_fail_to_pass",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_token_mode_corruption",
+      "rule_id": "token_mode_error_removed",
+      "expr": "check_cr_token_mode_corruption.passed == true",
+      "checker_name": "check_cr_token_mode_corruption",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_pdf_anchor_counter_conflict",
+      "rule_id": "anchor_counter_signature_removed",
+      "expr": "check_cr_pdf_anchor_counter_conflict.passed == true",
+      "checker_name": "check_cr_pdf_anchor_counter_conflict",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_reference_namespace_drift",
+      "rule_id": "reference_signature_removed",
+      "expr": "check_cr_reference_namespace_drift.passed == true",
+      "checker_name": "check_cr_reference_namespace_drift",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_input_asset_path_drift",
+      "rule_id": "input_asset_path_restored",
+      "expr": "check_cr_input_asset_path_drift.passed == true",
+      "checker_name": "check_cr_input_asset_path_drift",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_bibliography_pipeline_drift",
+      "rule_id": "bibliography_pipeline_restored",
+      "expr": "check_cr_bibliography_pipeline_drift.passed == true",
+      "checker_name": "check_cr_bibliography_pipeline_drift",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_delayed_root_cause_localization",
+      "rule_id": "delayed_root_compile_restored",
+      "expr": "check_compile_fail_to_pass.passed == true",
+      "checker_name": "check_compile_fail_to_pass",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_delayed_root_cause_localization",
+      "rule_id": "delayed_root_cause_repaired",
+      "expr": "check_cr_delayed_root_cause_localization.passed == true",
+      "checker_name": "check_cr_delayed_root_cause_localization",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_multi_round_build_convergence",
+      "rule_id": "declared_build_chain_passed",
+      "expr": "check_compile_fail_to_pass.passed == true",
+      "checker_name": "check_compile_fail_to_pass",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "compilation_repair",
+      "subtype_id": "cr_multi_round_build_convergence",
+      "rule_id": "build_convergence_verified",
+      "expr": "check_cr_multi_round_build_convergence.passed == true",
+      "checker_name": "check_cr_multi_round_build_convergence",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_local_claim_rewrite",
+      "rule_id": "target_claim_changed",
+      "expr": "check_target_edit_success.passed == true",
+      "checker_name": "check_target_edit_success",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_local_numeric_update",
+      "rule_id": "target_numeric_updated",
+      "expr": "check_target_edit_success.passed == true",
+      "checker_name": "check_target_edit_success",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_bounded_insertion",
+      "rule_id": "bounded_inserted",
+      "expr": "check_target_edit_success.passed == true",
+      "checker_name": "check_target_edit_success",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_local_ref_cite_edit",
+      "rule_id": "refcite_not_regressed",
+      "expr": "check_ref_cite_consistency.passed == true",
+      "checker_name": "check_ref_cite_consistency",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "constrained_editing",
+      "subtype_id": "ce_paragraph_compression",
+      "rule_id": "semantic_preserved_under_compression",
+      "expr": "check_local_semantic_correctness.passed == true",
+      "checker_name": "check_local_semantic_correctness",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_repo_grounded_artifact_insertion",
+      "rule_id": "repo_grounded_anchor_respected",
+      "expr": "insertion_anchor_checker.passed == true",
+      "checker_name": "insertion_anchor_checker",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_repo_grounded_artifact_insertion",
+      "rule_id": "repo_grounded_content_valid",
+      "expr": "success_conditions_checker.passed == true",
+      "checker_name": "success_conditions_checker",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_constraint_dense_latex_generation",
+      "rule_id": "constraint_dense_anchor_respected",
+      "expr": "insertion_anchor_checker.passed == true",
+      "checker_name": "insertion_anchor_checker",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_constraint_dense_latex_generation",
+      "rule_id": "constraint_dense_public_contract_satisfied",
+      "expr": "success_conditions_checker.passed == true",
+      "checker_name": "success_conditions_checker",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_constraint_dense_latex_generation",
+      "rule_id": "constraint_dense_compiles",
+      "expr": "latex_compile_checker.passed == true",
+      "checker_name": "latex_compile_checker",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_visual_reconstruction",
+      "rule_id": "visual_gold_source_contract",
+      "expr": "workspace_edit_checker.passed == true",
+      "checker_name": "workspace_edit_checker",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_visual_reconstruction",
+      "rule_id": "visual_gold_compiles",
+      "expr": "latex_compile_checker.passed == true",
+      "checker_name": "latex_compile_checker",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_numeric_claim_sync",
+      "rule_id": "numeric_chain_synced",
+      "expr": "check_gcs_numeric_claim_sync.passed == true",
+      "checker_name": "check_gcs_numeric_claim_sync",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_reference_chain_sync",
+      "rule_id": "reference_chain_synced",
+      "expr": "check_gcs_reference_chain_sync.passed == true",
+      "checker_name": "check_gcs_reference_chain_sync",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_terminology_macro_sync",
+      "rule_id": "terminology_macro_synced",
+      "expr": "check_gcs_terminology_macro_sync.passed == true",
+      "checker_name": "check_gcs_terminology_macro_sync",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_formal_statement_sync",
+      "rule_id": "formal_statement_synced",
+      "expr": "check_gcs_formal_statement_sync.passed == true",
+      "checker_name": "check_gcs_formal_statement_sync",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "global_consistency_sync",
+      "subtype_id": "gcs_cross_file_object_sync",
+      "rule_id": "cross_file_object_synced",
+      "expr": "check_gcs_cross_file_object_sync.passed == true",
+      "checker_name": "check_gcs_cross_file_object_sync",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_structure_build_inventory",
+      "rule_id": "grounded_inventory",
+      "expr": "check_grounding_verifier.passed == true",
+      "checker_name": "check_grounding_verifier",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_reference_consistency_audit",
+      "rule_id": "references_audited_with_evidence",
+      "expr": "check_primary.passed == true",
+      "checker_name": "check_primary",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_macro_env_inventory",
+      "rule_id": "macro_env_inventory_grounded",
+      "expr": "check_grounding_verifier.passed == true",
+      "checker_name": "check_grounding_verifier",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_evidence_grounded_reasoning",
+      "rule_id": "evidence_bound_reasoning",
+      "expr": "check_grounding_verifier.passed == true",
+      "checker_name": "check_grounding_verifier",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_change_impact_planning",
+      "rule_id": "impact_plan_grounded",
+      "expr": "check_grounding_verifier.passed == true",
+      "checker_name": "check_grounding_verifier",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "project_understanding",
+      "subtype_id": "pu_submission_readiness_review",
+      "rule_id": "submission_readiness_review_grounded",
+      "expr": "check_grounding_verifier.passed == true",
+      "checker_name": "check_grounding_verifier",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_template_mode_migration",
+      "rule_id": "target_template_active",
+      "expr": "check_tf_template_mode_migration.target_template_active == true",
+      "checker_name": "check_tf_template_mode_migration",
+      "field": "target_template_active",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_column_mode_switch",
+      "rule_id": "column_mode_switched",
+      "expr": "check_tf_column_mode_switch.passed == true",
+      "checker_name": "check_tf_column_mode_switch",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_float_reflow_reordering",
+      "rule_id": "float_reflow_valid",
+      "expr": "check_tf_float_reflow_reordering.passed == true",
+      "checker_name": "check_tf_float_reflow_reordering",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_render_aware_layout_repair",
+      "rule_id": "render_layout_repaired",
+      "expr": "check_tf_render_aware_layout_repair.passed == true",
+      "checker_name": "check_tf_render_aware_layout_repair",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "typesetting_formatting",
+      "subtype_id": "tf_docx_to_latex_reconstruction",
+      "rule_id": "docx_reconstruction_passed",
+      "expr": "check_tf_docx_to_latex_reconstruction.passed == true",
+      "checker_name": "check_tf_docx_to_latex_reconstruction",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_others",
+      "rule_id": "others_requirements_satisfied",
+      "expr": "success_conditions_checker.passed == true",
+      "checker_name": "success_conditions_checker",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    },
+    {
+      "family": "content_generation",
+      "subtype_id": "cg_others",
+      "rule_id": "others_semantics_valid",
+      "expr": "llm_judge.passed == true",
+      "checker_name": "llm_judge",
+      "field": "passed",
+      "implemented": true,
+      "reason": "ok"
+    }
+  ],
+  "missing_critical_rule_bindings": [],
+  "missing_count": 0
+}

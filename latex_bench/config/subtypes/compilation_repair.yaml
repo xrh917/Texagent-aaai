@@ -1,0 +1,211 @@
+family: compilation_repair
+completion_tree_id: cr_default_v1
+subtypes:
+  - id: cr_macro_package_binding_failure
+    family: compilation_repair
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers:
+      - check_patch_apply
+      - check_compile_fail_to_pass
+      - check_original_error_eliminated
+      - check_cr_macro_package_binding_failure
+      - check_diff_scope
+      - check_forbidden_edits
+      - check_ref_label_bib_regression
+      - check_warning_regression
+    spec_text: |
+      [任务定义] 修复宏、命令或包绑定导致的 LaTeX 构建失败，尤其是命令未定义、包缺失、包选项冲突或宏定义位置错误。
+      [边界] 只能做根因修复，不允许通过删除正文、注释内容、跳过输入文件或禁用构建链来绕过错误。
+      [难点] L3 可把可见报错放在下游文件，而根因在 preamble、宏文件或包加载顺序中，要求跨文件定位但保持最小修复。
+      [造题规则] 脚本只挖掘宏定义与下游消费者事实；casewise agent 设计可观测故障，runner 从干净快照反推 reference_diff 并生成题面。
+      [评测规则] 修复后构建通过，原始错误签名消失，宏/包绑定类检查通过，且 scope、forbidden、ref/cite、warning 保护不回归。
+    critical_rules:
+      - id: compile_restored
+        levels: [L1, L2, L3]
+        expr: check_compile_fail_to_pass.passed == true
+        on_fail: score_zero
+      - id: macro_package_error_removed
+        levels: [L2, L3]
+        expr: check_cr_macro_package_binding_failure.passed == true
+        on_fail: score_zero
+  - id: cr_token_mode_corruption
+    family: compilation_repair
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers:
+      - check_patch_apply
+      - check_compile_fail_to_pass
+      - check_original_error_eliminated
+      - check_cr_token_mode_corruption
+      - check_diff_scope
+      - check_forbidden_edits
+      - check_ref_label_bib_regression
+      - check_warning_regression
+    spec_text: |
+      [任务定义] 修复数学/文本模式、分组、环境边界或 token 序列损坏造成的编译失败。
+      [边界] 不得删掉触发错误的公式、表格、定理或段落；修复应保持原有语义和排版意图。
+      [难点] L3 可要求从日志中的二级症状回溯到非局部 token/mode 污染，例如宏展开、表格列模式或环境嵌套。
+      [造题规则] 脚本只提供 mode-sensitive owner/consumer 证据；casewise agent 设计有界故障，runner 逐 fault 探测并反推 reference_diff。
+      [评测规则] 构建恢复、原错误签名消失、token/mode 最终状态干净，且无范围越界和引用回归；注入片段还原只作诊断，除非公开任务明确要求历史源码恢复。
+    critical_rules:
+      - id: compile_restored
+        levels: [L1, L2, L3]
+        expr: check_compile_fail_to_pass.passed == true
+        on_fail: score_zero
+      - id: token_mode_error_removed
+        levels: [L2, L3]
+        expr: check_cr_token_mode_corruption.passed == true
+        on_fail: score_zero
+  - id: cr_pdf_anchor_counter_conflict
+    family: compilation_repair
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers:
+      - check_patch_apply
+      - check_compile_fail_to_pass
+      - check_original_error_eliminated
+      - check_cr_pdf_anchor_counter_conflict
+      - check_diff_scope
+      - check_forbidden_edits
+      - check_ref_label_bib_regression
+      - check_warning_regression
+    spec_text: |
+      [任务定义] 修复 hyperref/pdf anchor、counter、label 命名或编号冲突导致的构建异常或严重 warning。
+      [边界] 不得删除 label/ref/cite 使用点来消除 warning；应修复命名空间、计数器或 anchor 生成根因。
+      [难点] L3 可涉及多个计数器或跨文件 label 命名空间漂移，症状在 PDF anchor warning 中体现。
+      [造题规则] 脚本只记录 anchor/counter/numbering 关系事实；casewise agent 设计故障，runner 观察真实签名并验证 gold。
+      [评测规则] 构建通过，原 anchor/counter 签名不再出现，引用/标签保护检查无新增回归；source fragment 只作可审计诊断，不作为默认唯一 oracle。
+    critical_rules:
+      - id: anchor_counter_signature_removed
+        levels: [L1, L2, L3]
+        expr: check_cr_pdf_anchor_counter_conflict.passed == true
+        on_fail: score_zero
+  - id: cr_reference_namespace_drift
+    family: compilation_repair
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers:
+      - check_patch_apply
+      - check_compile_fail_to_pass
+      - check_original_error_eliminated
+      - check_cr_reference_namespace_drift
+      - check_diff_scope
+      - check_forbidden_edits
+      - check_ref_label_bib_regression
+      - check_warning_regression
+    spec_text: |
+      [任务定义] 修复引用、citation、bib 或 label namespace 漂移造成的构建失败或 unresolved reference/citation 异常。
+      [边界] 不允许删除引用点或文献项来绕过异常；应同步定义端、使用端或 bibliography 构建链。
+      [难点] L3 可跨 tex/bib/section 文件出现多个相互关联的引用命名空间漂移。
+      [造题规则] 脚本只确定 label/ref/cite owner-consumer 事实；casewise agent 设计故障，runner 派生 scope、reference_diff 与弱症状题面。
+      [评测规则] 构建通过，原引用命名空间异常消失，ref/cite 回归检查通过且 scope 合规。
+    critical_rules:
+      - id: reference_signature_removed
+        levels: [L1, L2, L3]
+        expr: check_cr_reference_namespace_drift.passed == true
+        on_fail: score_zero
+  - id: cr_input_asset_path_drift
+    family: compilation_repair
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers:
+      - check_patch_apply
+      - check_compile_fail_to_pass
+      - check_original_error_eliminated
+      - check_cr_input_asset_path_drift
+      - check_diff_scope
+      - check_forbidden_edits
+      - check_ref_label_bib_regression
+      - check_warning_regression
+    spec_text: |
+      [任务定义] 修复 \input、\include 或 \includegraphics 路径/资源命名漂移导致的 missing file、missing graphic 或 include-chain 构建异常。
+      [边界] 不允许删除输入、图、表或整段内容来绕过异常；应恢复正确路径或资源引用。
+      [难点] L3 可包含多个正交资源路径漂移，例如上游 TeX include 加下游 figure asset 同时损坏，要求全部恢复；优先使用自然但错误的同目录/同语义资源名，避免 `_missing` 这类一眼可逆的后缀。
+      [造题规则] 脚本只记录 input/asset 路由事实；casewise agent 设计每个可观测故障，runner 逐 fault 探测并反推 reference_diff。仅交换两个现有 section/input 的顺序而不改变任何路径或资源解析，不属于 cr_input_asset_path_drift。
+      [评测规则] 构建通过，原 missing-file/asset 签名消失，当前输入/资源路径解析到可用项目资源，且 scope、forbidden、ref/cite、warning 保护不回归；历史路径片段恢复只作诊断，除非公开任务明确要求。
+    critical_rules:
+      - id: input_asset_path_restored
+        levels: [L1, L2, L3]
+        expr: check_cr_input_asset_path_drift.passed == true
+        on_fail: score_zero
+  - id: cr_bibliography_pipeline_drift
+    family: compilation_repair
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers:
+      - check_patch_apply
+      - check_compile_fail_to_pass
+      - check_original_error_eliminated
+      - check_cr_bibliography_pipeline_drift
+      - check_diff_scope
+      - check_forbidden_edits
+      - check_ref_label_bib_regression
+      - check_warning_regression
+    spec_text: |
+      [任务定义] 修复 bibliography database/style/build-chain 资源漂移导致的 BibTeX/Biber 或 citation pipeline 构建异常。
+      [边界] 不允许删除 citation、bibliography 命令、bib 文件或禁用 bibliography 步骤来绕过异常；应恢复正确数据库/样式/构建链引用。
+      [难点] L3 可同时损坏 bibliography database 和 style，或多个 bib database entry，要求全部恢复且引用链保持完整；authoring preflight 必须按声明的 pdflatex/bibtex build_chain 观察 BibTeX/Biber 签名。
+      [造题规则] 脚本只记录 bibliography/style/database/citation 角色事实；casewise agent 设计故障，runner 观察 BibTeX/Biber 签名并反推 reference_diff；若同一 repo 存在多个有效本地 style/database，case 应声明功能性接受标准而不是要求 agent 猜隐藏历史配置。
+      [评测规则] 构建通过，原 bibliography pipeline 签名消失，破损的注入 bibliography/style selector 不再出现，当前 bibliography style/database 均解析到存在的资源，且无 ref/cite 回归。
+    critical_rules:
+      - id: bibliography_pipeline_restored
+        levels: [L1, L2, L3]
+        expr: check_cr_bibliography_pipeline_drift.passed == true
+        on_fail: score_zero
+  - id: cr_delayed_root_cause_localization
+    family: compilation_repair
+    levels: [L2, L3]
+    judge_mode: script
+    required_checkers:
+      - check_patch_apply
+      - check_compile_fail_to_pass
+      - check_original_error_eliminated
+      - check_cr_delayed_root_cause_localization
+      - check_diff_scope
+      - check_forbidden_edits
+      - check_ref_label_bib_regression
+      - check_warning_regression
+    spec_text: |
+      [任务定义] 修复最终报错位置晚于真实根因的 LaTeX 构建失败，要求根据日志传播链、include 顺序、宏展开或环境状态回溯到上游根因。
+      [边界] 不允许删除、注释或跳过最终报错附近的章节、公式、图表、input 文件或浮动体来消除症状；修复必须保留原论文结构和内容语义。
+      [难点] L3 应把显式 fatal error 放在下游文件或后续构建阶段，而根因位于 preamble、宏文件、上游 section、bib/build 配置或较早的 token/mode 污染中。
+      [造题规则] 脚本只记录 owner/consumer 与传播路径事实；casewise agent 设计 delayed-root 故障，runner 观察 failure site、派生 scope/reference_diff，并生成不泄露 root path 的题面。
+      [评测规则] 构建恢复，原错误签名消失，declared final-state evidence 证明不是删除/跳过下游内容的症状绕过，并通过 scope、forbidden、ref/cite 和 warning 保护；隐藏 root fragment 不作为默认唯一 oracle。
+    critical_rules:
+      - id: delayed_root_compile_restored
+        levels: [L2, L3]
+        expr: check_compile_fail_to_pass.passed == true
+        on_fail: score_zero
+      - id: delayed_root_cause_repaired
+        levels: [L2, L3]
+        expr: check_cr_delayed_root_cause_localization.passed == true
+        on_fail: score_zero
+  - id: cr_multi_round_build_convergence
+    family: compilation_repair
+    levels: [L2, L3]
+    judge_mode: script
+    required_checkers:
+      - check_patch_apply
+      - check_compile_fail_to_pass
+      - check_original_error_eliminated
+      - check_cr_multi_round_build_convergence
+      - check_diff_scope
+      - check_forbidden_edits
+      - check_ref_label_bib_regression
+      - check_warning_regression
+    spec_text: |
+      [任务定义] 修复只有在 latexmk、BibTeX、Biber 或多轮 LaTeX 构建收敛后才能判定成功的编译/引用链故障。
+      [边界] 不允许删除 citation、bibliography、toc/ref/label 或禁用 bibliography/multi-pass 步骤；不得把任务降级为单次生成 PDF。
+      [难点] L3 可要求修复 build config、bib database/style、aux 状态、cross-reference 或 numbering 收敛问题，并验证最终 refs、toc、bbl、numbering 和 PDF 生成状态。
+      [造题规则] 脚本只记录 build-stage 与引用链事实；casewise agent 设计收敛故障，runner 声明 build_context、观察收敛证据、反推 reference_diff，并生成公平题面。静默顺序或最终状态 fault 必须有 repo-visible correctness invariant；“与历史 clean repo 顺序不同”或“日志中顺序反转”本身不能证明正确方向，也不能作为隐藏评分 oracle。
+      [评测规则] 声明的构建链完整执行并通过，原错误签名消失，multi-round checker 确认有足够的 LaTeX/BibTeX/Biber/latexmk 收敛步骤，且引用和 warning 保护无回归。
+    critical_rules:
+      - id: declared_build_chain_passed
+        levels: [L2, L3]
+        expr: check_compile_fail_to_pass.passed == true
+        on_fail: score_zero
+      - id: build_convergence_verified
+        levels: [L2, L3]
+        expr: check_cr_multi_round_build_convergence.passed == true
+        on_fail: score_zero

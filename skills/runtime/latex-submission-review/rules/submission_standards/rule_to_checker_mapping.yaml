@@ -1,0 +1,10 @@
+schema_version: submission_standards_checker_mapping/v1
+mappings:
+  venue.*: submission_venue_compliance
+  package.*: submission_package_hygiene
+  visual.*: tf_visual_preflight
+  paperfit_vto.*: tf_visual_preflight
+  content.*: preservation_checks
+  checklist.*: submission_checklist_completeness
+  artifact.*: artifact_readiness_review
+  editing.*: submission_editing_discipline

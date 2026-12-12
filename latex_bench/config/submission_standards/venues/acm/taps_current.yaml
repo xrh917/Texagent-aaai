@@ -1,0 +1,42 @@
+schema_version: submission_standard_pack/v1
+pack_id: acm/taps_current
+venue: acm
+year: taps_current
+version_label: ACM TAPS current production workflow
+rule_status: current
+update_policy: refresh_current_with_retrieval_record_or_pin_on_benchmark_use
+retrieved_at: "2026-07-05"
+source_refs:
+  - acm_taps_workflow
+rules:
+  - rule_id: venue.acm.taps_current.source_zip_processes
+    layer: build_and_package_hygiene
+    severity: fatal
+    scope: [submission_review]
+    mode: [publisher_production]
+    evidence: [package_tree, source_text]
+    checker_kind: script
+    repair_policy: make_source_package_processable_by_taps_without_extra_generated_files
+    source_refs: [acm_taps_workflow]
+    description: ACM TAPS production requires a source package structure that can be processed and validated by TAPS.
+  - rule_id: venue.acm.taps_current.acmart_source_consistency
+    layer: venue_compliance
+    severity: fatal
+    scope: [submission_review, template_migration]
+    mode: [publisher_production, camera_ready]
+    evidence: [source_text, venue_assets, rendered_pdf]
+    checker_kind: script
+    repair_policy: use_acmart_compatible_source_and_required_rights_metadata_when_applicable
+    source_refs: [acm_taps_workflow]
+    description: ACM production submissions should use compatible ACM source conventions and required proceedings metadata when applicable.
+  - rule_id: venue.acm.taps_current.remove_build_intermediates
+    layer: build_and_package_hygiene
+    severity: major
+    scope: [submission_review]
+    mode: [publisher_production]
+    evidence: [package_tree]
+    checker_kind: script
+    repair_policy: exclude_latex_intermediate_and_debug_artifacts_from_final_package
+    source_refs: [acm_taps_workflow]
+    description: Source package should exclude build intermediates and local debugging artifacts that are not submission inputs.
+

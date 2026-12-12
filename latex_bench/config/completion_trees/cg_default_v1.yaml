@@ -1,0 +1,81 @@
+tree_id: cg_default_v1
+schema_version: completion_tree/v1
+description: Strict public-contract and artifact-quality scoring for Content Generation.
+missing_policy: score_zero
+root:
+  id: Completion
+  type: root
+  gates:
+    - DeliverableGate
+  score: CappedTaskScore
+nodes:
+  DeliverableGate:
+    type: gate
+    children:
+      - id: target_artifact_exists
+        required: true
+      - id: clean_build
+        required: true
+      - id: pdf_render
+        required: true
+  ProtectedContentGate:
+    type: gate
+    children:
+      - id: forbidden_files_untouched
+        required: true
+      - id: protected_objects_intact
+        required: true
+      - id: no_bypass_by_deletion_or_placeholder
+        required: true
+  CappedTaskScore:
+    type: minimum
+    children:
+      - id: TaskCompletion
+      - id: task_quality_cap
+  TaskCompletion:
+    type: weighted
+    children:
+      - id: PublicContractCompletion
+        weight: 0.30
+      - id: semantic_content_correct
+        weight: 0.25
+      - id: grounding_reference_integrity
+        weight: 0.15
+      - id: visual_readability_satisfied
+        weight: 0.20
+      - id: LocalIntegrationQuality
+        weight: 0.05
+      - id: UnrelatedContentPreservation
+        weight: 0.05
+  PublicContractCompletion:
+    type: weighted
+    children:
+      - id: public_contract_satisfied
+        weight: 0.70
+      - id: required_actions_completed
+        weight: 0.15
+      - id: latex_structure_correct
+        weight: 0.15
+  LocalIntegrationQuality:
+    type: minimum
+    children:
+      - id: insertion_location_correct
+      - id: local_integration_quality
+  UnrelatedContentPreservation:
+    type: weighted
+    children:
+      - id: unrelated_content_preserved
+        weight: 0.7
+      - id: no_unrelated_generated_artifacts
+        weight: 0.2
+      - id: PreservationDiscipline
+        weight: 0.1
+  PreservationDiscipline:
+    type: weighted
+    children:
+      - id: forbidden_files_untouched
+        weight: 0.34
+      - id: protected_objects_intact
+        weight: 0.33
+      - id: no_bypass_by_deletion_or_placeholder
+        weight: 0.33

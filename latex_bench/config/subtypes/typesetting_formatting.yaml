@@ -1,0 +1,88 @@
+family: typesetting_formatting
+completion_tree_id: tf_layout_repair_v1
+subtypes:
+  - id: tf_template_mode_migration
+    family: typesetting_formatting
+    completion_tree_id: tf_template_migration_v1
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_compile_regression, check_tf_template_mode_migration, check_tf_generic_submission_hygiene, check_tf_venue_submission_compliance, check_tf_visual_signals, check_diff_scope, check_forbidden_edits, check_template_asset_scope, llm_judge]
+    spec_text: |
+      [任务定义] 将论文从一种模板/投稿模式迁移到目标模板/模式，保持内容语义不变。
+      [边界] TF 是排版任务，不用“修复编译错误”叙事；不得删除内容或绕过模板要求；目标模板、栏数、匿名/相机版模式、bib style、页数/版面约束和必需 checklist 必须公开；submission_mode 与 column_mode 必须使用独立字段且公开/隐藏目标不得矛盾。
+      [难点] L3 可为整篇模板迁移，涉及 class/style、匿名化、单/双栏、bibliography style、版面、浮动体、appendix 和模板资产，不应只是改 documentclass。
+      [造题规则] 脚本确定目标模板合同、资产边界、允许 edit scope 和 render gate；scope 应允许 preamble/class/bib/fig/table/appendix 等必要文件；发布 case 不应生成 reference_diff，完整模板迁移合同替代 gold diff；agent 只写可见排版目标。
+      [评测规则] 模板迁移主 checker、编译、venue/template compliance、submission hygiene、scope、template asset 和 LLM 视觉/语义审核通过。
+    critical_rules:
+      - id: target_template_active
+        levels: [L1, L2, L3]
+        expr: check_tf_template_mode_migration.target_template_active == true
+        on_fail: score_zero
+  - id: tf_column_mode_switch
+    family: typesetting_formatting
+    completion_tree_id: tf_layout_repair_v1
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_compile_regression, check_tf_column_mode_switch, check_tf_visual_signals, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 切换单栏/双栏或局部宽度模式，使排版符合目标版式。
+      [边界] 不得通过硬分页、删除浮动体或改写正文来伪造版式。
+      [难点] L3 可涉及整篇 column lane 和跨页 float 交互。
+      [造题规则] 脚本锁定列模式目标、页面范围、preservation 约束和 outcome contract；发布 case 不应生成 reference_diff，agent 只描述可见排版目标。
+      [评测规则] column mode 主 checker、编译、scope、forbidden 和 LLM 审核通过。
+    critical_rules:
+      - id: column_mode_switched
+        levels: [L1, L2, L3]
+        expr: check_tf_column_mode_switch.passed == true
+        on_fail: score_zero
+  - id: tf_float_reflow_reordering
+    family: typesetting_formatting
+    completion_tree_id: tf_layout_repair_v1
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_compile_regression, check_tf_float_reflow_reordering, check_layout_warnings, check_tf_visual_signals, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 调整浮动体重排、顺序或 reflow，使表图出现在合理的阅读流和页面范围内。
+      [边界] 不允许使用粗暴 page-break hammer 掩盖问题，也不得删除浮动体内容。
+      [难点] L3 可涉及整篇 float queue、跨章节顺序和相邻页面影响。
+      [造题规则] 脚本确定页面/float 边界和 reference_diff；agent 只写自然语言排版目标。
+      [评测规则] float reflow 主 checker、layout warning、编译、scope、forbidden 和 LLM 审核通过。
+    critical_rules:
+      - id: float_reflow_valid
+        levels: [L1, L2, L3]
+        expr: check_tf_float_reflow_reordering.passed == true
+        on_fail: score_zero
+  - id: tf_render_aware_layout_repair
+    family: typesetting_formatting
+    completion_tree_id: tf_layout_repair_v1
+    levels: [L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_compile_regression, check_tf_render_aware_layout_repair, check_layout_warnings, check_tf_visual_signals, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 从可编译但渲染质量差的初始 LaTeX 状态出发，修复 PDF 中真实可见的表格、公式、图、caption、float 或页面布局缺陷。
+      [边界] 初始状态必须来自固定 generator 或明确 naive conversion，且能编译/渲染；不得把内容缩小到不可读、删除对象、用截图替代表格/公式，或只依赖源码字符串变化。
+      [难点] L3 至少包含两个 PDF 中可见 defect，例如宽表溢出、公式越栏、caption 碰撞、float 顺序错乱、appendix 可读性差或 bibliography/math column 冲突。
+      [造题规则] 脚本必须记录初始状态生成方式、visible defect list、target pages/objects、protected content、allowed edit scope、相对视觉改善和绝对可接受阈值；public prompt 应描述可见缺陷而不泄露修复 diff。
+      [评测规则] 编译不回归，layout warning 和 render-aware checker 验证 visible defects 明显改善且最终 PDF 可读，scope/forbidden 和 LLM 视觉审核通过。
+    critical_rules:
+      - id: render_layout_repaired
+        levels: [L2, L3]
+        expr: check_tf_render_aware_layout_repair.passed == true
+        on_fail: score_zero
+  - id: tf_docx_to_latex_reconstruction
+    family: typesetting_formatting
+    completion_tree_id: tf_layout_repair_v1
+    levels: [L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_compile_regression, check_tf_docx_to_latex_reconstruction, check_tf_visual_signals, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 从冻结的 DOCX 源文档及其冻结 PDF/page image 渲染参考出发，创建可编辑 LaTeX 源码，使编译出的 PDF 在文本、结构组件和页面布局上忠实重建源文档。
+      [边界] 第一版仅支持 .docx，不支持老 .doc；不得把源 PDF 或整页图片直接嵌入为答案；不得删除、总结、改写正文内容；目标必须是可编辑 LaTeX 和可抽取文本 PDF。
+      [难点] L2 为短文档结构重建；L3 涉及多页、多级标题、表格、图片、公式、页眉页脚、复杂列表或页面模式。
+      [造题规则] authoring 阶段冻结 source_reference.pdf 和 source/pages；contract 声明文本、组件、页面相似度和可编辑文本阈值；发布 case 不应生成 reference_diff。
+      [评测规则] 编译、源资产保护、反截图捷径、文本覆盖、组件覆盖、页面相似度和 LLM 视觉评分共同判定。
+    critical_rules:
+      - id: docx_reconstruction_passed
+        levels: [L2, L3]
+        expr: check_tf_docx_to_latex_reconstruction.passed == true
+        on_fail: score_zero

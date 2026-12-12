@@ -1,0 +1,329 @@
+{
+  "schema_version": "runtime_case/v1",
+  "case_id": "cg_2512.08496v1_bjps_sample_260446_visual_algorithm_fixedcrop_001",
+  "case_slot_id": "2512.08496v1:L3:visual_algorithm:260446:1",
+  "source_candidate_id": "2512.08496v1:algorithm:260446:1",
+  "source_repo": "2512.08496v1",
+  "source_version_or_snapshot": "arxiv:2512.08496v1",
+  "task_family": "Content Generation",
+  "task_subtype": "cg_visual_reconstruction",
+  "instruction": "Inspect `input.png` and reconstruct the visible algorithm as editable LaTeX in `bjps-sample.tex`, subsection `Generation of Fractional Brownian Motion`, between the following\nanchors:\n\nBefore: \\subsection{Generation of Fractional Brownian Motion}\nAfter: \\subsection{Computation of Young Integrals}",
+  "target_files": [
+    "bjps-sample.tex"
+  ],
+  "allowed_files": [
+    "bjps-sample.tex"
+  ],
+  "forbidden_files": [
+    "input.png"
+  ],
+  "reference_diff": "--- a/bjps-sample.tex\n+++ b/bjps-sample.tex\n@@ -990,8 +990,16 @@\n \n \\subsection{Generation of Fractional Brownian Motion}\n \n-% CG_VISUAL_RECONSTRUCTION_PLACEHOLDER\n-\n+\\begin{algorithm}[H]\n+\\caption{Cholesky method for fBm generation}\n+\\begin{algorithmic}[1]\n+\\State Define grid: $t_i = i\\Delta t$, $i = 0,\\ldots,N$\n+\\State Compute covariance matrix: $\\Sigma_{ij} = \\frac{1}{2}(t_i^{2H} + t_j^{2H} - |t_i-t_j|^{2H})$\n+\\State Compute Cholesky decomposition: $\\Sigma = LL^T$\n+\\State Generate i.i.d. Gaussians: $Z \\sim \\mathcal{N}(0,I)$\n+\\State Set: $W^H = LZ$\n+\\end{algorithmic}\n+\\end{algorithm}\n \n \\subsection{Computation of Young Integrals}\n \n",
+  "difficulty": "L3",
+  "slot_target_difficulty": "L3",
+  "final_difficulty": "L3",
+  "source_mode": "canonical_unit_derived",
+  "case_family": "structured_reverse_reconstruction",
+  "primary_metatask": "visual_algorithm_to_latex_reconstruction",
+  "secondary_constraints": [
+    "repo_style_preservation",
+    "anchor_bounded_editing",
+    "minimal_edit_discipline"
+  ],
+  "generation_targets": [
+    "visual_reconstruction",
+    "latex_structure_generation"
+  ],
+  "artifact_forms": [
+    "algorithm"
+  ],
+  "public_task_state": "faulted",
+  "reference_diff_base_state": "faulted",
+  "fault_edit_spec": {
+    "mode": "replace_match",
+    "match_text": "\\begin{algorithm}[H]\n\\caption{Cholesky method for fBm generation}\n\\begin{algorithmic}[1]\n\\State Define grid: $t_i = i\\Delta t$, $i = 0,\\ldots,N$\n\\State Compute covariance matrix: $\\Sigma_{ij} = \\frac{1}{2}(t_i^{2H} + t_j^{2H} - |t_i-t_j|^{2H})$\n\\State Compute Cholesky decomposition: $\\Sigma = LL^T$\n\\State Generate i.i.d. Gaussians: $Z \\sim \\mathcal{N}(0,I)$\n\\State Set: $W^H = LZ$\n\\end{algorithmic}\n\\end{algorithm}",
+    "replacement_lines": [
+      "% CG_VISUAL_RECONSTRUCTION_PLACEHOLDER"
+    ]
+  },
+  "expected_output_format": {
+    "type": "workspace_edit"
+  },
+  "input": {
+    "task_type": "G2",
+    "repo_snapshot": {
+      "root_dir": "dataset/examples/fixtures/cg_2512.08496v1_bjps_sample_260446_visual_algorithm_fixedcrop_001/repo",
+      "main_tex": "bjps-sample.tex",
+      "build_entry": "bjps-sample.tex"
+    },
+    "payload": {
+      "target_file": "bjps-sample.tex",
+      "artifact_type": "algorithm",
+      "data": {
+        "subsection": "Generation of Fractional Brownian Motion",
+        "before_anchor": "\\subsection{Generation of Fractional Brownian Motion}",
+        "after_anchor": "\\subsection{Computation of Young Integrals}",
+        "visual_source_asset": "input.png"
+      },
+      "constraints": {
+        "environment": "algorithm",
+        "forbidden_tokens": [
+          "\\includegraphics"
+        ],
+        "generation_targets": [
+          "visual_reconstruction",
+          "latex_structure_generation"
+        ],
+        "artifact_forms": [
+          "algorithm"
+        ]
+      },
+      "generation_targets": [
+        "visual_reconstruction",
+        "latex_structure_generation"
+      ],
+      "artifact_forms": [
+        "algorithm"
+      ],
+      "solver_visible_assets": [
+        "input.png"
+      ],
+      "insertion_anchor": "\\subsection{Generation of Fractional Brownian Motion}",
+      "insertion_anchor_direction": "after"
+    }
+  },
+  "build_context": {
+    "expected_engine": "pdflatex",
+    "build_chain": [
+      "latexmk -pdf"
+    ],
+    "shell_escape_required": false
+  },
+  "success_conditions": [
+    "An editable algorithm environment is present in bjps-sample.tex",
+    "Document compiles without error",
+    "NO \\includegraphics"
+  ],
+  "validator_hint": [
+    "patch_applies_cleanly",
+    "algorithm_environment_present",
+    "compile_success",
+    "fixed_crop_pixel_similarity"
+  ],
+  "required_to_fix": [
+    "reconstruct the visible algorithm between the two public anchors"
+  ],
+  "required_to_preserve": [
+    "preserve both public anchors",
+    "do not modify files other than bjps-sample.tex"
+  ],
+  "notes": "",
+  "difficulty_rationale": "",
+  "gold_edit_spec": {
+    "mode": "replace_match",
+    "match_text": "% CG_VISUAL_RECONSTRUCTION_PLACEHOLDER\n",
+    "replacement_lines": [
+      "\\begin{algorithm}[H]",
+      "\\caption{Cholesky method for fBm generation}",
+      "\\begin{algorithmic}[1]",
+      "\\State Define grid: $t_i = i\\Delta t$, $i = 0,\\ldots,N$",
+      "\\State Compute covariance matrix: $\\Sigma_{ij} = \\frac{1}{2}(t_i^{2H} + t_j^{2H} - |t_i-t_j|^{2H})$",
+      "\\State Compute Cholesky decomposition: $\\Sigma = LL^T$",
+      "\\State Generate i.i.d. Gaussians: $Z \\sim \\mathcal{N}(0,I)$",
+      "\\State Set: $W^H = LZ$",
+      "\\end{algorithmic}",
+      "\\end{algorithm}"
+    ]
+  },
+  "needs_llm_judge": false,
+  "evaluation": {
+    "official_score": "visual_pixel_similarity",
+    "description": "Compilation is a hard gate. The candidate PDF is rendered at the reference DPI and compared to input.png at the same fixed page crop.",
+    "compile_hard_gate": true,
+    "editable_latex_hard_gate": {
+      "forbidden_pattern": "\\\\includegraphics"
+    },
+    "pdf_page": 17,
+    "dpi": 200,
+    "crop_box": [
+      249,
+      335,
+      839,
+      643
+    ],
+    "reference_image": "input.png",
+    "pixel_metric": "foreground_pixel_similarity",
+    "pixel_tolerance": 5,
+    "alignment_search_px": 0
+  },
+  "prompt": {
+    "public_instruction": "Inspect `input.png` and reconstruct the visible algorithm as editable LaTeX in `bjps-sample.tex`, subsection `Generation of Fractional Brownian Motion`, between the following\nanchors:\n\nBefore: \\subsection{Generation of Fractional Brownian Motion}\nAfter: \\subsection{Computation of Young Integrals}"
+  },
+  "repo_snapshot": {
+    "root_dir": "dataset/examples/fixtures/cg_2512.08496v1_bjps_sample_260446_visual_algorithm_fixedcrop_001/repo",
+    "main_tex": "bjps-sample.tex",
+    "build_entry": "bjps-sample.tex"
+  },
+  "scope": {
+    "target_files": [
+      "bjps-sample.tex"
+    ],
+    "allowed_files": [
+      "bjps-sample.tex"
+    ],
+    "forbidden_files": [
+      "input.png"
+    ]
+  },
+  "family_payload": {
+    "task_type": "G2",
+    "payload": {
+      "target_file": "bjps-sample.tex",
+      "artifact_type": "algorithm",
+      "data": {
+        "subsection": "Generation of Fractional Brownian Motion",
+        "before_anchor": "\\subsection{Generation of Fractional Brownian Motion}",
+        "after_anchor": "\\subsection{Computation of Young Integrals}",
+        "visual_source_asset": "input.png"
+      },
+      "constraints": {
+        "environment": "algorithm",
+        "forbidden_tokens": [
+          "\\includegraphics"
+        ],
+        "generation_targets": [
+          "visual_reconstruction",
+          "latex_structure_generation"
+        ],
+        "artifact_forms": [
+          "algorithm"
+        ]
+      },
+      "generation_targets": [
+        "visual_reconstruction",
+        "latex_structure_generation"
+      ],
+      "artifact_forms": [
+        "algorithm"
+      ],
+      "solver_visible_assets": [
+        "input.png"
+      ],
+      "insertion_anchor": "\\subsection{Generation of Fractional Brownian Motion}",
+      "insertion_anchor_direction": "after"
+    },
+    "constraints": {
+      "environment": "algorithm",
+      "forbidden_tokens": [
+        "\\includegraphics"
+      ],
+      "generation_targets": [
+        "visual_reconstruction",
+        "latex_structure_generation"
+      ],
+      "artifact_forms": [
+        "algorithm"
+      ]
+    }
+  },
+  "solver_visible_assets": [
+    "input.png"
+  ],
+  "visual_asset": {
+    "output_path": "input.png",
+    "source": "gold_pdf_fixed_crop",
+    "source_pdf_page": 17,
+    "dpi": 200,
+    "crop_box": [
+      249,
+      335,
+      839,
+      643
+    ],
+    "width": 590,
+    "height": 308
+  },
+  "visual_authoring_receipt": {
+    "route": "visual_reconstruction",
+    "baseline_compile": {
+      "passed": true
+    },
+    "gold_compile": {
+      "passed": true
+    },
+    "reference_image": "input.png",
+    "crop": {
+      "path": "input.png",
+      "width": 590,
+      "height": 308
+    }
+  },
+  "completion_tree_id": "cg_default_v1",
+  "forbidden_paths": [
+    ".git/**",
+    "**/*.bak",
+    "**/*.backup",
+    "**/*.orig",
+    "**/*.rej",
+    "**/*.tmp",
+    "**/*~"
+  ],
+  "allowed_edit_scope": {
+    "target_files": [
+      "bjps-sample.tex"
+    ],
+    "allowed_files": [
+      "bjps-sample.tex"
+    ],
+    "forbidden_files": [
+      ".git/**",
+      "**/*.bak",
+      "**/*.backup",
+      "**/*.orig",
+      "**/*.rej",
+      "**/*.tmp",
+      "**/*~"
+    ]
+  },
+  "allowed_semantic_changes": [
+    "cg_visual_reconstruction",
+    "visual_algorithm_to_latex_reconstruction",
+    "target_file:bjps-sample.tex"
+  ],
+  "protected_objects": [
+    {
+      "id": "bjps-sample.tex:figure",
+      "type": "figure",
+      "path": "bjps-sample.tex"
+    },
+    {
+      "id": "bjps-sample.tex:table",
+      "type": "table",
+      "path": "bjps-sample.tex"
+    },
+    {
+      "id": "bjps-sample.tex:equation",
+      "type": "equation",
+      "path": "bjps-sample.tex"
+    },
+    {
+      "id": "bjps-sample.tex:caption",
+      "type": "caption",
+      "path": "bjps-sample.tex"
+    },
+    {
+      "id": "bjps-sample.tex:label",
+      "type": "label",
+      "path": "bjps-sample.tex"
+    },
+    {
+      "id": "bjps-sample.tex:citation",
+      "type": "citation",
+      "path": "bjps-sample.tex"
+    },
+    {
+      "id": "bjps-sample.tex:bibliography_entry",
+      "type": "bibliography_entry",
+      "path": "bjps-sample.tex"
+    }
+  ]
+}

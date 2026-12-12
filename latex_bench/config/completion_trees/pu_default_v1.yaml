@@ -1,0 +1,29 @@
+tree_id: pu_default_v1
+schema_version: completion_tree/v1
+description: Project Understanding read-only completion tree v1.
+missing_policy: score_zero
+root:
+  id: Completion
+  type: root
+  gates:
+    - AnswerValidGate
+  score: UnderstandingQuality
+nodes:
+  AnswerValidGate:
+    type: gate
+    children:
+      - id: answer_present
+        required: true
+      - id: output_schema_valid
+        required: true
+      - id: repo_unchanged
+        required: true
+  UnderstandingQuality:
+    type: weighted
+    children:
+      - id: core_answer_correct
+        weight: 0.40
+      - id: answer_complete
+        weight: 0.30
+      - id: evidence_grounded
+        weight: 0.30

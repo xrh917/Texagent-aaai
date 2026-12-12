@@ -1,0 +1,52 @@
+schema_version: submission_standard_pack/v1
+pack_id: arxiv/tex_current
+venue: arxiv
+year: tex_current
+version_label: arXiv current TeX submission help
+rule_status: current
+update_policy: refresh_current_with_retrieval_record_or_pin_on_benchmark_use
+retrieved_at: "2026-07-05"
+source_refs:
+  - arxiv_submit_tex
+rules:
+  - rule_id: venue.arxiv.tex_current.generated_pdf_checked
+    layer: build_and_package_hygiene
+    severity: fatal
+    scope: [submission_review]
+    mode: [arxiv]
+    evidence: [rendered_pdf, build_log]
+    checker_kind: hybrid
+    repair_policy: compile_and_check_generated_pdf_before_claiming_submission_readiness
+    source_refs: [arxiv_submit_tex]
+    description: The generated PDF must be checked before submission readiness is claimed.
+  - rule_id: venue.arxiv.tex_current.include_required_source_inputs
+    layer: build_and_package_hygiene
+    severity: fatal
+    scope: [submission_review]
+    mode: [arxiv]
+    evidence: [package_tree, source_text]
+    checker_kind: script
+    repair_policy: include_tex_bib_bbl_images_and_required_inputs_without_intermediates
+    source_refs: [arxiv_submit_tex]
+    description: arXiv TeX submissions must include required source inputs such as TeX, bibliography data or bbl, and figures needed to build.
+  - rule_id: venue.arxiv.tex_current.exclude_unrelated_or_intermediate_files
+    layer: build_and_package_hygiene
+    severity: major
+    scope: [submission_review]
+    mode: [arxiv]
+    evidence: [package_tree]
+    checker_kind: script
+    repair_policy: remove_auxiliary_logs_debug_files_and_unrelated_material_from_submission_package
+    source_refs: [arxiv_submit_tex]
+    description: arXiv source submissions should avoid unrelated files, build intermediates, logs, and local debug artifacts.
+  - rule_id: venue.arxiv.tex_current.no_referee_or_double_spaced_mode
+    layer: venue_compliance
+    severity: major
+    scope: [submission_review, template_migration]
+    mode: [arxiv]
+    evidence: [source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: remove_review_only_or_referee_spacing_modes_for_public_arxiv_version
+    source_refs: [arxiv_submit_tex]
+    description: Public arXiv submissions should not use referee-only or double-spaced review modes unless explicitly intended and justified.
+

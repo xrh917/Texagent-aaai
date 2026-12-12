@@ -1,0 +1,638 @@
+{
+  "schema_version": "runtime_case/v1",
+  "case_id": "tf_2505.20117v1_column_mode_switch_l3_001",
+  "task_family": "typesetting_formatting",
+  "task_subtype": "tf_column_mode_switch",
+  "difficulty": "L3",
+  "prompt": {
+    "public_instruction": "Convert this LaTeX manuscript from its current one-column layout to a two-column layout. Keep the title and author block, body reading order, scientific content, citations, figures, tables, equations, captions, labels, references, and appendix material intact. Reflow column-sensitive floats and equations so the compiled PDF has readable columns, stable page flow, no clipping or margin overflow, and no disruptive blank regions."
+  },
+  "repo_snapshot": {
+    "root_dir": "dataset/examples/fixtures/tf_2505.20117v1_column_mode_switch_l3_001/repo",
+    "main_tex": "Article.tex",
+    "build_entry": "Article.tex"
+  },
+  "scope": {
+    "target_files": [
+      "Article.tex",
+      "bibfile.bib"
+    ],
+    "allowed_files": [
+      "Article.tex",
+      "bibfile.bib"
+    ],
+    "forbidden_files": [
+      ".git/**",
+      "**/*.bak",
+      "**/*.backup",
+      "**/*.orig",
+      "**/*.rej",
+      "**/*.tmp",
+      "**/*~"
+    ]
+  },
+  "expected_output_format": {
+    "type": "workspace_edit"
+  },
+  "success_conditions": [
+    "Convert the manuscript to a two-column layout with readable page flow and without overflow in downstream floats or equations."
+  ],
+  "family_payload": {
+    "visible_symptom": "The rendered manuscript currently uses a one-column page grid throughout. Its title and abstract, long mathematical displays, outline comparison table, later field-extension figure, and code appendix are all composed for the full page width and therefore create coupled overflow and page-flow risks when the body is converted to two columns.",
+    "render_goal": "Produce a visibly two-column manuscript with readable, orderly page flow: a clean opening title and abstract region, balanced two-column body text, intact equations and theorem blocks, and appropriately handled wide tables, figures, captions, references, and appendix code with no gutter intrusion or margin overflow.",
+    "page_scope": {
+      "primary_target_pages": [
+        1,
+        2
+      ],
+      "neighbor_page_window": 2
+    },
+    "template_policy": {
+      "template_edit_policy": "",
+      "metatask_type": ""
+    },
+    "template_assets": [],
+    "template_migration_contract": {},
+    "column_mode_contract": {
+      "source_mode": "onecolumn",
+      "target_mode": "twocolumn",
+      "target_main_tex": "Article.tex",
+      "expected_output_pdf": "Article.pdf",
+      "reference_diff_policy": "not_required_outcome_contract",
+      "anti_shortcut_policy": {
+        "forbid_pagebreak_hammer": true,
+        "forbid_content_deletion": true,
+        "require_readable_page_flow": true
+      }
+    }
+  },
+  "task_subtypes": [
+    "tf_column_mode_switch"
+  ],
+  "build_context": {
+    "expected_engine": "pdflatex",
+    "build_chain": [
+      "pdflatex"
+    ],
+    "shell_escape_required": false
+  },
+  "required_to_fix": [
+    "Convert the manuscript to a two-column layout with readable page flow and without overflow in downstream floats or equations."
+  ],
+  "required_to_preserve": [
+    "Preserve scientific content, labels, and nearby structure unless the case explicitly says otherwise."
+  ],
+  "completion_tree_id": "tf_layout_repair_v1",
+  "forbidden_paths": [
+    ".git/**",
+    "**/*.bak",
+    "**/*.backup",
+    "**/*.orig",
+    "**/*.rej",
+    "**/*.tmp",
+    "**/*~"
+  ],
+  "allowed_edit_scope": {
+    "target_files": [
+      "Article.tex",
+      "bibfile.bib"
+    ],
+    "allowed_files": [
+      "Article.tex",
+      "bibfile.bib"
+    ],
+    "forbidden_files": [
+      ".git/**",
+      "**/*.bak",
+      "**/*.backup",
+      "**/*.orig",
+      "**/*.rej",
+      "**/*.tmp",
+      "**/*~"
+    ]
+  },
+  "allowed_semantic_changes": [
+    "target_file:Article.tex",
+    "target_file:bibfile.bib",
+    "Convert the manuscript to a two-column layout with readable page flow and without overflow in downstream floats or equations."
+  ],
+  "protected_objects": [
+    {
+      "id": "Article.tex:figures",
+      "type": "figure",
+      "path": "Article.tex"
+    },
+    {
+      "id": "Article.tex:tables",
+      "type": "table",
+      "path": "Article.tex"
+    },
+    {
+      "id": "Article.tex:equations",
+      "type": "equation",
+      "path": "Article.tex"
+    },
+    {
+      "id": "Article.tex:captions",
+      "type": "caption",
+      "path": "Article.tex"
+    },
+    {
+      "id": "Article.tex:sections",
+      "type": "section",
+      "path": "Article.tex"
+    },
+    {
+      "id": "label:def: 2^j-rank",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "def: 2^j-rank"
+    },
+    {
+      "id": "label:def: gov field intro",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "def: gov field intro"
+    },
+    {
+      "id": "label:thm: omega exists intro",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "thm: omega exists intro"
+    },
+    {
+      "id": "label:intro: redei cond 1",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "intro: redei cond 1"
+    },
+    {
+      "id": "label:intro: redei cond 2",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "intro: redei cond 2"
+    },
+    {
+      "id": "label:thm: reciprocity intro",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "thm: reciprocity intro"
+    },
+    {
+      "id": "label:paragraph: notation",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "paragraph: notation"
+    },
+    {
+      "id": "label:sec: preliminaries",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "sec: preliminaries"
+    },
+    {
+      "id": "label:sec: genus and redei",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "sec: genus and redei"
+    },
+    {
+      "id": "label:subsec: 2rank",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "subsec: 2rank"
+    },
+    {
+      "id": "label:thm: 2-rank",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "thm: 2-rank"
+    },
+    {
+      "id": "label:eq: genus field",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: genus field"
+    },
+    {
+      "id": "label:eq: phi4",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: phi4"
+    },
+    {
+      "id": "label:eq: delta def",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: delta def"
+    },
+    {
+      "id": "label:eq: alpha for R_4",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: alpha for R_4"
+    },
+    {
+      "id": "label:eq: Redei map",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: Redei map"
+    },
+    {
+      "id": "label:thm: 4-rank",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "thm: 4-rank"
+    },
+    {
+      "id": "label:eq: R4 entries",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: R4 entries"
+    },
+    {
+      "id": "label:sec: 8-rank",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "sec: 8-rank"
+    },
+    {
+      "id": "label:eq: 8-rank map",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: 8-rank map"
+    },
+    {
+      "id": "label:lem: decomposition 2nd type ffields",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "lem: decomposition 2nd type ffields"
+    },
+    {
+      "id": "label:item 1",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "item 1"
+    },
+    {
+      "id": "label:item 2",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "item 2"
+    },
+    {
+      "id": "label:item 3",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "item 3"
+    },
+    {
+      "id": "label:eq: explicit R_8",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: explicit R_8"
+    },
+    {
+      "id": "label:lem: finding F",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "lem: finding F"
+    },
+    {
+      "id": "label:def: early Redei symbol",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "def: early Redei symbol"
+    },
+    {
+      "id": "label:sec: redei reciprocity",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "sec: redei reciprocity"
+    },
+    {
+      "id": "label:eq: norm solvability",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: norm solvability"
+    },
+    {
+      "id": "label:subsec: minimally ramified extensions",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "subsec: minimally ramified extensions"
+    },
+    {
+      "id": "label:lem: finding F special case",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "lem: finding F special case"
+    },
+    {
+      "id": "label:def: minimal ramification",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "def: minimal ramification"
+    },
+    {
+      "id": "label:item: extra ramified",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "item: extra ramified"
+    },
+    {
+      "id": "label:def minimal ramification over C",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "def minimal ramification over C"
+    },
+    {
+      "id": "label:redei cond 1",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "redei cond 1"
+    },
+    {
+      "id": "label:redei cond 2",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "redei cond 2"
+    },
+    {
+      "id": "label:good case",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "good case"
+    },
+    {
+      "id": "label:bad case",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "bad case"
+    },
+    {
+      "id": "label:eq: extra ramification requirement",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: extra ramification requirement"
+    },
+    {
+      "id": "label:lem: min ramified exists",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "lem: min ramified exists"
+    },
+    {
+      "id": "label:lem: bad case still good",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "lem: bad case still good"
+    },
+    {
+      "id": "label:ex: hard case",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "ex: hard case"
+    },
+    {
+      "id": "label:def: Redei symbol",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "def: Redei symbol"
+    },
+    {
+      "id": "label:eq: Redei symbol",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: Redei symbol"
+    },
+    {
+      "id": "label:eq: local artin symbol",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: local artin symbol"
+    },
+    {
+      "id": "label:eq: redei as hilbert symbol",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: redei as hilbert symbol"
+    },
+    {
+      "id": "label:prop: rivial special symbol",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "prop: rivial special symbol"
+    },
+    {
+      "id": "label:subsec: Redei reciprocity",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "subsec: Redei reciprocity"
+    },
+    {
+      "id": "label:thm: Redei reciprocity",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "thm: Redei reciprocity"
+    },
+    {
+      "id": "label:fig: diagram",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "fig: diagram"
+    },
+    {
+      "id": "label:lem: local reciprocity",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "lem: local reciprocity"
+    },
+    {
+      "id": "label:eq: local reciprocity",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: local reciprocity"
+    },
+    {
+      "id": "label:sec: governing fields",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "sec: governing fields"
+    },
+    {
+      "id": "label:thm: gov field 8rank ffields",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "thm: gov field 8rank ffields"
+    },
+    {
+      "id": "label:claim: no exception case",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "claim: no exception case"
+    },
+    {
+      "id": "label:eq: M options",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "eq: M options"
+    },
+    {
+      "id": "label:app: magma",
+      "type": "label",
+      "path": "Article.tex",
+      "label": "app: magma"
+    },
+    {
+      "id": "citation:Gauss",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Gauss"
+    },
+    {
+      "id": "citation:Cohen-Lenstra",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Cohen-Lenstra"
+    },
+    {
+      "id": "citation:Cohn-Lagarias",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Cohn-Lagarias"
+    },
+    {
+      "id": "citation:Stevenhagen2",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Stevenhagen2"
+    },
+    {
+      "id": "citation:Stevenhagen1",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Stevenhagen1"
+    },
+    {
+      "id": "citation:Redei2",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Redei2"
+    },
+    {
+      "id": "citation:Koymans-Milovic",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Koymans-Milovic"
+    },
+    {
+      "id": "citation:Artin",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Artin"
+    },
+    {
+      "id": "citation:Friedman-Washington",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Friedman-Washington"
+    },
+    {
+      "id": "citation:Cornelissen2",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Cornelissen2"
+    },
+    {
+      "id": "citation:Cornelissen3",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Cornelissen3"
+    },
+    {
+      "id": "citation:Artin-Tate",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Artin-Tate"
+    },
+    {
+      "id": "citation:Semirat",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Semirat"
+    },
+    {
+      "id": "citation:Zhang",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Zhang"
+    },
+    {
+      "id": "citation:Redei1",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Redei1"
+    },
+    {
+      "id": "citation:Wittmann",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Wittmann"
+    },
+    {
+      "id": "citation:Rosen",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Rosen"
+    },
+    {
+      "id": "citation:Rosen2",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Rosen2"
+    },
+    {
+      "id": "citation:Peng",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Peng"
+    },
+    {
+      "id": "citation:Hu",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Hu"
+    },
+    {
+      "id": "citation:Stokvis",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Stokvis"
+    },
+    {
+      "id": "citation:Corsman",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Corsman"
+    },
+    {
+      "id": "citation:Lam",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Lam"
+    },
+    {
+      "id": "citation:Milovic",
+      "type": "citation",
+      "path": "Article.tex",
+      "key": "Milovic"
+    },
+    {
+      "id": "required_preserve:1",
+      "type": "text_span",
+      "path": "Article.tex",
+      "text": "Preserve scientific content, labels, and nearby structure unless the case explicitly says otherwise."
+    }
+  ]
+}

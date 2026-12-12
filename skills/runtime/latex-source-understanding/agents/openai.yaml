@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX Source Understanding"
+  short_description: "Read LaTeX repos with scoped evidence"
+  default_prompt: "Use $latex-source-understanding to answer a read-only LaTeX repository question with source evidence."

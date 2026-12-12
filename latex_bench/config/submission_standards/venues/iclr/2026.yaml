@@ -1,0 +1,52 @@
+schema_version: submission_standard_pack/v1
+pack_id: iclr/2026
+venue: iclr
+year: 2026
+version_label: ICLR 2026 Author Guide
+rule_status: pinned
+update_policy: add_new_year_pack
+retrieved_at: "2026-07-05"
+source_refs:
+  - iclr_2026_author_guide
+rules:
+  - rule_id: venue.iclr.2026.page_limit.main_body
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission]
+    evidence: [rendered_pdf, source_text]
+    checker_kind: hybrid
+    repair_policy: preserve_content_and_report_if_page_budget_cannot_be_met
+    source_refs: [iclr_2026_author_guide]
+    description: ICLR 2026 submissions must satisfy the official main-paper page limit for the selected submission mode.
+  - rule_id: venue.iclr.2026.double_blind_anonymity
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission]
+    evidence: [source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: remove_identity_revealing_front_matter_and_acknowledgments_without_deleting_scientific_content
+    source_refs: [iclr_2026_author_guide]
+    description: Review submissions must preserve double-blind anonymity in front matter, acknowledgments, metadata, and obvious self-identifying content.
+  - rule_id: venue.iclr.2026.llm_usage_disclosure
+    layer: checklist_and_reporting
+    severity: major
+    scope: [submission_review]
+    mode: [submission, camera_ready]
+    evidence: [source_text, rendered_pdf, checklist_file]
+    checker_kind: llm
+    repair_policy: add_required_disclosure_from_available_user_or_repo_evidence
+    source_refs: [iclr_2026_author_guide]
+    description: ICLR 2026 includes LLM usage disclosure requirements that must be handled according to the official author guide.
+  - rule_id: venue.iclr.2026.official_formatting_instructions
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [source_text, venue_assets, rendered_pdf]
+    checker_kind: script
+    repair_policy: use_iclr_formatting_assets_and_remove_conflicting_source_template_controls
+    source_refs: [iclr_2026_author_guide]
+    description: The source and PDF must follow ICLR 2026 formatting instructions instead of carrying source-template formatting residue.
+

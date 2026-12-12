@@ -1,0 +1,73 @@
+tree_id: e2e_submission_readiness_v1
+schema_version: completion_tree/v1
+description: Four-branch E2E submission-readiness Completion tree from the paper.
+missing_policy: score_zero
+root:
+  id: Completion
+  type: root
+  gates:
+    - AnswerValidGate
+  score: E2ECompletion
+nodes:
+  AnswerValidGate:
+    type: gate
+    children:
+      - id: answer_present
+        required: true
+      - id: output_schema_valid
+        required: true
+  E2ECompletion:
+    type: weighted
+    children:
+      - id: RunClosure
+        weight: 0.25
+      - id: SynchronizationClosure
+        weight: 0.20
+      - id: DeliveryClosure
+        weight: 0.40
+      - id: Preservation
+        weight: 0.15
+  RunClosure:
+    type: weighted
+    children:
+      - id: run_expected_artifact
+        weight: 1.0
+      - id: run_diagnostics_resolved
+        weight: 1.0
+      - id: run_stable_build
+        weight: 1.0
+  SynchronizationClosure:
+    type: weighted
+    children:
+      - id: sync_source_render_agree
+        weight: 1.0
+        optional: true
+      - id: sync_references_metadata
+        weight: 1.0
+      - id: sync_stale_carriers_cleared
+        weight: 1.0
+  DeliveryClosure:
+    type: weighted
+    children:
+      - id: delivery_venue_footer
+        weight: 1.0
+      - id: delivery_sections_keywords
+        weight: 1.0
+      - id: delivery_anonymity_privacy
+        weight: 1.0
+      - id: delivery_pdf_integrity_layout
+        weight: 1.0
+        optional: true
+      - id: delivery_local_artifacts
+        weight: 1.0
+  Preservation:
+    type: weighted
+    children:
+      - id: preservation_protected_units
+        weight: 1.0
+      - id: preservation_unrelated_structure
+        weight: 1.0
+      - id: preservation_authorized_scope
+        weight: 1.0
+      - id: preservation_no_generated_artifacts
+        weight: 1.0

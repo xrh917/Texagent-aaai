@@ -1,0 +1,62 @@
+schema_version: submission_standards_rules/v1
+rules:
+  - rule_id: package.no_generated_intermediates_in_final_submission
+    layer: build_and_package_hygiene
+    severity: major
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [package_tree, source_text]
+    checker_kind: script
+    repair_policy: exclude_build_logs_aux_files_debug_outputs_and_agent_artifacts
+    source_refs: [arxiv_submit_tex, acm_taps_workflow, texagent_submission_discipline]
+    description: Final submission package or benchmark diff should not include LaTeX intermediates, debug reports, or local agent work products unless explicitly requested.
+  - rule_id: package.required_source_inputs_present
+    layer: build_and_package_hygiene
+    severity: fatal
+    scope: [submission_review]
+    mode: [arxiv, publisher_production]
+    evidence: [package_tree, source_text, build_log]
+    checker_kind: script
+    repair_policy: include_all_required_tex_bib_bbl_image_style_and_input_files
+    source_refs: [arxiv_submit_tex, acm_taps_workflow]
+    description: Submission packages must include all source inputs required by the target system to rebuild or process the paper.
+  - rule_id: checklist.required_checklist_complete
+    layer: checklist_and_reporting
+    severity: major
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [checklist_file, source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: fill_from_paper_evidence_only_and_flag_unknowns
+    source_refs: [neurips_2025_cfp, iclr_2026_author_guide, icml_2026_cfp, texagent_submission_discipline]
+    description: Required venue checklists and disclosures must be present and not left as TODO, placeholder, or template instruction text.
+  - rule_id: checklist.llm_usage_disclosed_when_required
+    layer: checklist_and_reporting
+    severity: major
+    scope: [submission_review]
+    mode: [submission, camera_ready]
+    evidence: [source_text, checklist_file, rendered_pdf]
+    checker_kind: llm
+    repair_policy: add_disclosure_only_when_required_by_venue_and_supported_by_user_context
+    source_refs: [iclr_2026_author_guide]
+    description: LLM usage disclosures must follow venue policy when the venue requires them.
+  - rule_id: artifact.reproducibility_statement_supported
+    layer: artifact_reproducibility
+    severity: major
+    scope: [submission_review]
+    mode: [submission, camera_ready, publisher_production]
+    evidence: [artifact_files, source_text]
+    checker_kind: hybrid
+    repair_policy: align_artifact_claims_with_available_code_data_and_documentation
+    source_refs: [acm_artifact_badging, equator_reporting_guidelines]
+    description: Claims about code, data, model, or artifact availability must be supported by actual project files or explicitly marked unavailable.
+  - rule_id: artifact.readme_and_execution_path_present
+    layer: artifact_reproducibility
+    severity: major
+    scope: [submission_review]
+    mode: [submission, camera_ready, publisher_production]
+    evidence: [artifact_files]
+    checker_kind: script
+    repair_policy: create_or_repair_documentation_without_fabricating_missing_artifacts
+    source_refs: [acm_artifact_badging]
+    description: Artifact packages should include documentation sufficient to identify contents and exercise the artifact when code/data are submitted.

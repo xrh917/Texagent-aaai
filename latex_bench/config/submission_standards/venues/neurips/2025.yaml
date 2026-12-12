@@ -1,0 +1,52 @@
+schema_version: submission_standard_pack/v1
+pack_id: neurips/2025
+venue: neurips
+year: 2025
+version_label: NeurIPS 2025 CFP and style-file requirements
+rule_status: pinned
+update_policy: add_new_year_pack
+retrieved_at: "2026-07-05"
+source_refs:
+  - neurips_2025_cfp
+rules:
+  - rule_id: venue.neurips.2025.page_limit.main_body
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission]
+    evidence: [rendered_pdf, source_text]
+    checker_kind: hybrid
+    repair_policy: preserve_content_and_report_if_page_budget_cannot_be_met
+    source_refs: [neurips_2025_cfp]
+    description: NeurIPS 2025 submissions must keep the main paper within the official main-body page limit while keeping references and checklist in the required order.
+  - rule_id: venue.neurips.2025.official_style_active
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [source_text, venue_assets, rendered_pdf]
+    checker_kind: script
+    repair_policy: use_local_official_style_assets_without_mutating_them
+    source_refs: [neurips_2025_cfp]
+    description: The final source must use the official NeurIPS 2025 style assets for the selected mode.
+  - rule_id: venue.neurips.2025.checklist_after_references
+    layer: checklist_and_reporting
+    severity: major
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [checklist_file, rendered_pdf, source_text]
+    checker_kind: hybrid
+    repair_policy: preserve_or_complete_checklist_and_place_in_target_order
+    source_refs: [neurips_2025_cfp]
+    description: The required checklist must be included with the submission package/PDF in the target venue order.
+  - rule_id: venue.neurips.2025.no_style_or_margin_tampering
+    layer: venue_compliance
+    severity: fatal
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [source_text, venue_assets, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: remove_margin_font_or_style_modifications_that_conflict_with_official_assets
+    source_refs: [neurips_2025_cfp]
+    description: Do not change official style, font, margin, or layout settings to bypass venue formatting requirements.
+

@@ -1,0 +1,262 @@
+\begin{thebibliography}{}
+
+\bibitem[\protect\citeauthoryear{Agranov and Ortoleva}{Agranov and
+  Ortoleva}{2022}]{agranov2022revealed}
+Agranov, M. and P.~Ortoleva (2022).
+\newblock Revealed preferences for randomization: An overview.
+\newblock {\em AEA Papers and Proceedings\/}~{\em 112}, 426--430.
+
+\bibitem[\protect\citeauthoryear{Ahani, G{\"o}lz, Procaccia, Teytelboym, and
+  Trapp}{Ahani et~al.}{2024}]{ahani2021dynamic}
+Ahani, N., P.~G{\"o}lz, A.~D. Procaccia, A.~Teytelboym, and A.~C. Trapp (2024).
+\newblock Dynamic placement in refugee resettlement.
+\newblock {\em Operations Research\/}~{\em 72\/}(3), 1087--1104.
+
+\bibitem[\protect\citeauthoryear{Arrow}{Arrow}{1951}]{arrow1951extension}
+Arrow, K.~J. (1951).
+\newblock An extension of the basic theorems of classical welfare economics.
+\newblock In {\em Proceedings of the Second Berkeley Symposium on Mathematical
+  Statistics and Probability}, Volume~2, pp.\  507--533. University of
+  California Press.
+
+\bibitem[\protect\citeauthoryear{Azevedo and Budish}{Azevedo and
+  Budish}{2019}]{azevedo2019strategy}
+Azevedo, E.~M. and E.~Budish (2019).
+\newblock Strategy-proofness in the large.
+\newblock {\em Review of Economic Studies\/}~{\em 86\/}(1), 81--116.
+
+\bibitem[\protect\citeauthoryear{Aziz, Freeman, Shah, and Vaish}{Aziz
+  et~al.}{2024}]{aziz2023best}
+Aziz, H., R.~Freeman, N.~Shah, and R.~Vaish (2024).
+\newblock Best of both worlds: Ex ante and ex post fairness in resource
+  allocation.
+\newblock {\em Operations Research\/}~{\em 72\/}(4), 1674--1688.
+
+\bibitem[\protect\citeauthoryear{Bichler and Merting}{Bichler and
+  Merting}{2021}]{bichler2021randomized}
+Bichler, M. and S.~Merting (2021).
+\newblock Randomized scheduling mechanisms: Assigning course seats in a fair
+  and efficient way.
+\newblock {\em Production and Operations Management\/}~{\em 30\/}(10),
+  3540--3559.
+
+\bibitem[\protect\citeauthoryear{Birkhoff}{Birkhoff}{1946}]{birkhoff1946tres}
+Birkhoff, G. (1946).
+\newblock Tres observaciones sobre el álgebra lineal.
+\newblock {\em Revista de la Universidad Nacional de Tucumán. Revista
+  A\/}~{\em 5}, 147--151.
+
+\bibitem[\protect\citeauthoryear{Bogomolnaia and Moulin}{Bogomolnaia and
+  Moulin}{2001}]{bogomolnaia2001new}
+Bogomolnaia, A. and H.~Moulin (2001).
+\newblock A new solution to the random assignment problem.
+\newblock {\em Journal of Economic Theory\/}~{\em 100\/}(2), 295--328.
+
+\bibitem[\protect\citeauthoryear{Budish}{Budish}{2011}]{budish2011combinatorial}
+Budish, E. (2011).
+\newblock The combinatorial assignment problem: Approximate competitive
+  equilibrium from equal incomes.
+\newblock {\em Journal of Political Economy\/}~{\em 119\/}(6), 1061--1103.
+
+\bibitem[\protect\citeauthoryear{Budish, Cachon, Kessler, and Othman}{Budish
+  et~al.}{2017}]{budish2017course}
+Budish, E., G.~P. Cachon, J.~B. Kessler, and A.~Othman (2017).
+\newblock Course match: A large-scale implementation of approximate competitive
+  equilibrium from equal incomes for combinatorial allocation.
+\newblock {\em Operations Research\/}~{\em 65\/}(2), 314--336.
+
+\bibitem[\protect\citeauthoryear{Budish and Cantillon}{Budish and
+  Cantillon}{2012}]{budish2012multi}
+Budish, E. and E.~Cantillon (2012).
+\newblock The multi-unit assignment problem: Theory and evidence from course
+  allocation at {Harvard}.
+\newblock {\em American Economic Review\/}~{\em 102\/}(5), 2237--2271.
+
+\bibitem[\protect\citeauthoryear{Budish, Che, Kojima, and Milgrom}{Budish
+  et~al.}{2013}]{budish2013designing}
+Budish, E., Y.-K. Che, F.~Kojima, and P.~Milgrom (2013).
+\newblock Designing random allocation mechanisms: Theory and applications.
+\newblock {\em American Economic Review\/}~{\em 103\/}(2), 585--623.
+
+\bibitem[\protect\citeauthoryear{Budish, Gao, Othman, Rubinstein, and
+  Zhang}{Budish et~al.}{2023}]{budish2023practical}
+Budish, E., R.~Gao, A.~Othman, A.~Rubinstein, and Q.~Zhang (2023).
+\newblock Practical algorithms and experimentally validated incentives for
+  equilibrium-based fair division {(A-CEEI)}.
+\newblock In {\em Proceedings of the 24th ACM Conference on Economics and
+  Computation}, EC '23, New York, NY, USA, pp.\  337–368. Association for
+  Computing Machinery.
+
+\bibitem[\protect\citeauthoryear{Budish and Kessler}{Budish and
+  Kessler}{2022}]{budish2022can}
+Budish, E. and J.~B. Kessler (2022).
+\newblock Can market participants report their preferences accurately (enough)?
+\newblock {\em Management Science\/}~{\em 68\/}(2), 1107--1130.
+
+\bibitem[\protect\citeauthoryear{Budish and Reny}{Budish and
+  Reny}{2020}]{budish2020improved}
+Budish, E. and P.~J. Reny (2020).
+\newblock An improved bound for the {Shapley--Folkman} theorem.
+\newblock {\em Journal of Mathematical Economics\/}~{\em 89}, 48--52.
+
+\bibitem[\protect\citeauthoryear{Carroll}{Carroll}{2010}]{carroll2010efficiency}
+Carroll, G. (2010).
+\newblock An efficiency theorem for incompletely known preferences.
+\newblock {\em Journal of Economic Theory\/}~{\em 145\/}(6), 2463--2470.
+
+\bibitem[\protect\citeauthoryear{Che and Kojima}{Che and
+  Kojima}{2010}]{che2010asymptotic}
+Che, Y.-K. and F.~Kojima (2010).
+\newblock Asymptotic equivalence of probabilistic serial and random priority
+  mechanisms.
+\newblock {\em Econometrica\/}~{\em 78\/}(5), 1625--1672.
+
+\bibitem[\protect\citeauthoryear{Cole and Tao}{Cole and
+  Tao}{2021}]{cole2021existence}
+Cole, R. and Y.~Tao (2021).
+\newblock On the existence of {Pareto Efficient} and envy-free allocations.
+\newblock {\em Journal of Economic Theory\/}~{\em 193}, 105207.
+
+\bibitem[\protect\citeauthoryear{Debreu}{Debreu}{1951}]{debreu1951coefficient}
+Debreu, G. (1951).
+\newblock The coefficient of resource utilization.
+\newblock {\em Econometrica\/}~{\em 19\/}(3), 273--292.
+
+\bibitem[\protect\citeauthoryear{Delacr{\'e}taz, Kominers, and
+  Teytelboym}{Delacr{\'e}taz et~al.}{2023}]{delacretaz2023matching}
+Delacr{\'e}taz, D., S.~D. Kominers, and A.~Teytelboym (2023).
+\newblock Matching mechanisms for refugee resettlement.
+\newblock {\em American Economic Review\/}~{\em 113\/}(10), 2689--2717.
+
+\bibitem[\protect\citeauthoryear{Echenique, Miralles, and Zhang}{Echenique
+  et~al.}{2021}]{echenique2021constrained}
+Echenique, F., A.~Miralles, and J.~Zhang (2021).
+\newblock Constrained pseudo-market equilibrium.
+\newblock {\em American Economic Review\/}~{\em 111\/}(11), 3699--3732.
+
+\bibitem[\protect\citeauthoryear{Foley}{Foley}{1967}]{foley1967resource}
+Foley, D. (1967).
+\newblock Resource allocation and the public sector.
+\newblock {\em Yale Economic Essays\/}~{\em 7}, 45--98.
+
+\bibitem[\protect\citeauthoryear{Gul, Pesendorfer, and Zhang}{Gul
+  et~al.}{2024}]{gul2019market}
+Gul, F., W.~Pesendorfer, and M.~Zhang (2024).
+\newblock Efficient allocation of indivisible goods in pseudomarkets with
+  constraints.
+\newblock {\em Journal of Political Economy\/}~{\em 132\/}(11), 3708--3736.
+
+\bibitem[\protect\citeauthoryear{Hatfield, Kojima, and Kominers}{Hatfield
+  et~al.}{2018}]{hatfield2018strategy}
+Hatfield, J.~W., F.~Kojima, and S.~D. Kominers (2018).
+\newblock Strategy-proofness, investment efficiency, and marginal returns: An
+  equivalence.
+\newblock Technical report, Becker Friedman Institute for Research in Economics
+  Working Paper.
+
+\bibitem[\protect\citeauthoryear{Hylland and Zeckhauser}{Hylland and
+  Zeckhauser}{1979}]{hylland1979efficient}
+Hylland, A. and R.~Zeckhauser (1979).
+\newblock The efficient allocation of individuals to positions.
+\newblock {\em Journal of Political Economy\/}~{\em 87\/}(2), 293--314.
+
+\bibitem[\protect\citeauthoryear{Kojima and Manea}{Kojima and
+  Manea}{2010}]{kojima2010incentives}
+Kojima, F. and M.~Manea (2010).
+\newblock Incentives in the probabilistic serial mechanism.
+\newblock {\em Journal of Economic Theory\/}~{\em 145\/}(1), 106--123.
+
+\bibitem[\protect\citeauthoryear{Kominers, Ruberry, and Ullman}{Kominers
+  et~al.}{2010}]{kominers2010course}
+Kominers, S.~D., M.~Ruberry, and J.~Ullman (2010).
+\newblock Course allocation by proxy auction.
+\newblock In {\em Internet and Network Economics: 6th International Workshop,
+  WINE 2010, Stanford, CA, USA, December 13-17, 2010. Proceedings 6}, pp.\
+  551--558. Springer.
+
+\bibitem[\protect\citeauthoryear{Kornbluth and Kushnir}{Kornbluth and
+  Kushnir}{2021}]{kornbluth2021undergraduate}
+Kornbluth, D. and A.~Kushnir (2021).
+\newblock Undergraduate course allocation through competitive markets.
+\newblock Technical report, Available at SSRN 3901146.
+
+\bibitem[\protect\citeauthoryear{Lipton, Markakis, Mossel, and Saberi}{Lipton
+  et~al.}{2004}]{lipton2004approximately}
+Lipton, R.~J., E.~Markakis, E.~Mossel, and A.~Saberi (2004).
+\newblock On approximately fair allocations of indivisible goods.
+\newblock In {\em Proceedings of the 5th ACM Conference on Electronic
+  Commerce}, pp.\  125--131.
+
+\bibitem[\protect\citeauthoryear{Liu and Pycia}{Liu and
+  Pycia}{2016}]{liu2016ordinal}
+Liu, Q. and M.~Pycia (2016, August).
+\newblock Ordinal efficiency, fairness, and incentives in large markets.
+
+\bibitem[\protect\citeauthoryear{Manea}{Manea}{2008}]{manea2008constructive}
+Manea, M. (2008).
+\newblock A constructive proof of the ordinal efficiency welfare theorem.
+\newblock {\em Journal of Economic Theory\/}~{\em 141\/}(1), 276--281.
+
+\bibitem[\protect\citeauthoryear{McLennan}{McLennan}{2002}]{mclennan2002ordinal}
+McLennan, A. (2002).
+\newblock Ordinal efficiency and the polyhedral separating hyperplane theorem.
+\newblock {\em Journal of Economic Theory\/}~{\em 105\/}(2), 435--449.
+
+\bibitem[\protect\citeauthoryear{Miralles and Pycia}{Miralles and
+  Pycia}{2021}]{miralles2021foundations}
+Miralles, A. and M.~Pycia (2021).
+\newblock Foundations of pseudomarkets: Walrasian equilibria for discrete
+  resources.
+\newblock {\em Journal of Economic Theory\/}~{\em 196}, 105303.
+
+\bibitem[\protect\citeauthoryear{Nguyen, Peivandi, and Vohra}{Nguyen
+  et~al.}{2016}]{nguyen2016assignment}
+Nguyen, T., A.~Peivandi, and R.~Vohra (2016).
+\newblock Assignment problems with complementarities.
+\newblock {\em Journal of Economic Theory\/}~{\em 165}, 209--241.
+
+\bibitem[\protect\citeauthoryear{Nguyen and Teytelboym}{Nguyen and
+  Teytelboym}{2024}]{nguyen2024equilibrium}
+Nguyen, T. and A.~Teytelboym (2024).
+\newblock Equilibrium in pseudomarkets.
+\newblock In {\em Proceedings of the 25th ACM Conference on Economics and
+  Computation}, pp.\  1289.
+
+\bibitem[\protect\citeauthoryear{Nguyen and Vohra}{Nguyen and
+  Vohra}{2024}]{nguyen2021delta}
+Nguyen, T. and R.~Vohra (2024).
+\newblock {(Near-)}substitute preferences and equilibria with indivisibilities.
+\newblock {\em Journal of Political Economy\/}~{\em 132\/}(12), 4122--4154.
+
+\bibitem[\protect\citeauthoryear{Othman, Papadimitriou, and Rubinstein}{Othman
+  et~al.}{2016}]{othman2016complexity}
+Othman, A., C.~Papadimitriou, and A.~Rubinstein (2016).
+\newblock The complexity of fairness through equilibrium.
+\newblock {\em ACM Transactions on Economics and Computation (TEAC)\/}~{\em
+  4\/}(4), 1--19.
+
+\bibitem[\protect\citeauthoryear{Prendergast}{Prendergast}{2017}]{prendergast2017food}
+Prendergast, C. (2017).
+\newblock How food banks use markets to feed the poor.
+\newblock {\em Journal of Economic Perspectives\/}~{\em 31\/}(4), 145--162.
+
+\bibitem[\protect\citeauthoryear{Prendergast}{Prendergast}{2022}]{prendergast2022allocation}
+Prendergast, C. (2022).
+\newblock The allocation of food to food banks.
+\newblock {\em Journal of Political Economy\/}~{\em 130\/}(8), 1993--2017.
+
+\bibitem[\protect\citeauthoryear{Varian}{Varian}{1974}]{varian1974equity}
+Varian, H.~R. (1974).
+\newblock Equity, envy, and efficiency.
+\newblock {\em Journal of Economic Theory\/}~{\em 9}, 63--91.
+
+\bibitem[\protect\citeauthoryear{von Neumann}{von
+  Neumann}{1953}]{vonneumann1953assignment}
+von Neumann, J. (1953).
+\newblock A certain zero-sum two-person game equivalent to the optimal
+  assignment problem.
+\newblock In H.~W. Kuhn and A.~W. Tucker (Eds.), {\em Contributions to the
+  Theory of Games, Vol. II}, Volume~28 of {\em Annals of Mathematics Studies},
+  pp.\  5--12. Princeton, NJ: Princeton University Press.
+
+\end{thebibliography}

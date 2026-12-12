@@ -1,0 +1,82 @@
+family: constrained_editing
+subtypes:
+  - id: ce_local_claim_rewrite
+    family: constrained_editing
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_target_edit_success, check_constraint_satisfaction, check_local_semantic_correctness, check_compile_regression, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 在局部范围内重写论文 claim，使其更准确、保守或与证据一致。
+      [边界] 不允许全局改写或改变无关贡献叙事；只改合同指定位置及必要近邻文本。
+      [难点] L3 通过 difficulty 与 contract 表达多处局部 claim 或跨文件近邻一致性，不新增 L3 专名 subtype。
+      [造题规则] 脚本锁定编辑目标、允许文件、reference_diff 和原文边界；agent 只写自然语言改写请求。
+      [评测规则] 目标编辑命中、约束满足、本地语义正确、编译和 scope 保护通过；语义质量由 LLM 严格审核。
+    critical_rules:
+      - id: target_claim_changed
+        levels: [L1, L2, L3]
+        expr: check_target_edit_success.passed == true
+        on_fail: score_zero
+  - id: ce_local_numeric_update
+    family: constrained_editing
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_target_edit_success, check_constraint_satisfaction, check_local_semantic_correctness, check_compile_regression, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 在指定局部位置更新数值、百分比、表格单元或短数值描述。
+      [边界] 不得连带修改无关实验结果、表格结构或解释性段落，除非合同明确要求。
+      [难点] L3 可包含多个数值位置和近邻单位/比较词同步，但仍由 contract 表达复杂度。
+      [造题规则] 脚本确定旧值、新值、位置和 reference_diff；agent 不填写数值合同字段。
+      [评测规则] 目标数值更新准确，约束、语义、编译和 scope 检查均可验证。
+    critical_rules:
+      - id: target_numeric_updated
+        levels: [L1, L2, L3]
+        expr: check_target_edit_success.passed == true
+        on_fail: score_zero
+  - id: ce_bounded_insertion
+    family: constrained_editing
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_target_edit_success, check_constraint_satisfaction, check_local_semantic_correctness, check_compile_regression, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 在限定位置插入一句、一个短段或一个局部说明块。
+      [边界] 不允许移动章节结构、重排大段文字或改动无关文件。
+      [难点] L3 可要求插入内容同时满足多个局部约束，并保持周围引用或术语连贯。
+      [造题规则] 脚本锁定插入锚点、最大编辑预算和 reference_diff；agent 写自然语言插入目标。
+      [评测规则] 插入位置、内容约束、局部语义、编译与 scope 均通过。
+    critical_rules:
+      - id: bounded_inserted
+        levels: [L1, L2, L3]
+        expr: check_target_edit_success.passed == true
+        on_fail: score_zero
+  - id: ce_local_ref_cite_edit
+    family: constrained_editing
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_target_edit_success, check_constraint_satisfaction, check_local_semantic_correctness, check_ref_cite_consistency, check_compile_regression, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 对局部 ref/cite 文字、引用对象或引用附近说明进行受限编辑。
+      [边界] 不得制造新 undefined ref/cite，也不得删除引用来规避同步。
+      [难点] L3 可跨近邻段落或多个引用点，但必须有明确合同边界。
+      [造题规则] 脚本锁定引用链和允许文件；agent 仅表达用户可见编辑意图。
+      [评测规则] 目标引用编辑命中，ref/cite consistency、编译、scope 和 LLM 语义审核通过。
+    critical_rules:
+      - id: refcite_not_regressed
+        levels: [L1, L2, L3]
+        expr: check_ref_cite_consistency.passed == true
+        on_fail: invalid
+  - id: ce_paragraph_compression
+    family: constrained_editing
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [check_patch_apply, check_target_edit_success, check_constraint_satisfaction, check_local_semantic_correctness, check_compile_regression, check_diff_scope, check_forbidden_edits, llm_judge]
+    spec_text: |
+      [任务定义] 在局部段落内压缩文字，保留核心事实、引用和限制条件。
+      [边界] 不允许删除关键证据、改变结论强度或合并无关段落。
+      [难点] L3 可要求多段压缩或跨文件局部压缩，但边界仍由 contract 指定。
+      [造题规则] 脚本确定压缩段落、预算和 reference_diff；agent 只写压缩目标题面。
+      [评测规则] 目标编辑、约束、本地语义、编译/scope 保护和 LLM 语义审核均通过。
+    critical_rules:
+      - id: semantic_preserved_under_compression
+        levels: [L1, L2, L3]
+        expr: check_local_semantic_correctness.passed == true
+        on_fail: score_zero

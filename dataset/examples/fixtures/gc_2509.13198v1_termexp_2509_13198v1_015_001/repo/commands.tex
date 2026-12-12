@@ -1,0 +1,312 @@
+\theoremstyle{definition}
+\newtheorem{example}{\sc Example}
+
+\theoremstyle{definition}
+\newtheorem{definition}{\sc Definition}
+
+\newtheorem{lemma}{\sc Lemma}
+\newtheorem{theorem}{\sc Theorem}
+\newtheorem*{theorem*}{\sc Theorem}
+\newtheorem{corollary}{\sc Corollary}
+\newtheorem{proposition}{\sc Proposition}
+
+
+\newtheorem{remark}{\sc Remark}
+
+
+
+
+
+
+
+
+\iftoggle{comments}{
+\newcommand{\at}[1]{{\color{orange} AT: #1}}
+\newcommand{\sv}[1]{{\color{red}  SV: #1}}
+\newcommand{\tn}[1]{{\color{purple} TN:  #1}}
+\newcommand{\thanh}[1]{{\color{red}  #1}}
+\newcommand{\shai}[1]{{\color{OliveGreen}  #1}}
+\newcommand{\jh}[1]{{\color{cyan} JH: #1}}
+
+\newcommand{\svdel}[1]{{\color{RawSienna} \sout{#1}}}
+
+
+
+
+}{
+\newcommand{\at}[1]{}
+\newcommand{\sv}[1]{}
+\newcommand{\tn}[1]{}
+\newcommand{\jh}[1]{}
+
+}
+
+\newcommand{\svremove}{\sout}
+
+
+\newcommand{\proofst}{\proof{Proof. } }
+\newcommand{\proofen}{\hfill\Halmos\endproof}
+
+
+\newcommand{\sample}{\mathcal{S}}
+\newcommand{\supply}[1]{c^{#1}}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\epsmain}{\epsilon}
+\newcommand{\epss}{\epsilon_s}
+\newcommand{\epsf}{\epsilon_f}
+\newcommand{\epsmod}{\epsilon_m}
+\newcommand{\epsforlem}{\delta}
+\newcommand{\epssqrt}{\delta}
+\newcommand{\numberof}{z}
+\newcommand{\numberrv}{Z}
+\newcommand{\expect}[1]{\mathbb{E}\left[#1\right]}
+\newcommand{\Xset}{\mathcal{X}}
+\newcommand{\Yset}{\mathcal{Y}}
+
+\newcommand{\filt}{\mathcal{F}}
+
+\newcommand{\pref}{z} %
+\newcommand{\prefset}{\mathcal{Z}} %
+\newcommand{\prefrand}{Z}
+
+\newcommand{\hoef}{x} %
+\newcommand{\hoefset}{\mathcal{X}} %
+\newcommand{\hoefrand}{X}
+
+
+
+\newcommand{\mar}{X}
+\newcommand{\marij}{\mar_{\agent}^{\good}}
+\newcommand{\aux}{Z}
+\newcommand{\auxrev}{Z^*}
+\newcommand{\sel}{Y}
+\newcommand{\ag}{y}
+\newcommand{\avg}{\mu}
+\newcommand{\avgpref}{\mu}
+\newcommand{\numtypes}{\tau}
+\newcommand{\ntypes}{\numtypes}
+\newcommand{\agent}{i} %
+\newcommand{\agentalt}{\agent'}
+\newcommand{\altagent}{\ell} %
+\newcommand{\good}{j}
+\newcommand{\ngoods}{m} %
+\newcommand{\agentset}{N}
+\newcommand{\agentsset}{\agentset}
+\newcommand{\nagents}{n}
+\newcommand{\goodsset}{M}
+\newcommand{\goodset}{\goodsset}
+\newcommand{\Nn}{\nagents}
+\newcommand{\knum}{k}
+\newcommand{\type}[1]{\textsc{type}(#1)}
+\newcommand{\typeset}{\Theta}
+\newcommand{\sampletypeset}{\typeset_{\sample}}
+\newcommand{\priceset}{\mathcal{P}}
+\newcommand{\iter}{i}
+
+\newcommand{\samplespace}{\Omega}
+\newcommand{\outcome}{\omega}
+
+
+\newcommand{\optsub}[2]{{#1}_{#2}}
+\newcommand{\optsup}[2]{{#1}^{#2}}
+\newcommand{\optboth}[3]{{#1}_{#2}^{#3}}
+
+
+
+
+\newcommand{\lottery}[2]{\widetilde{{\mathbf #1}}_{#2}}
+
+
+\newcommand{\nsample}{s}
+\newcommand{\nn}{\nsample}
+\newcommand{\prices}{{\bf p}}
+\newcommand{\price}[1]{p^{#1}} %
+\newcommand{\galloc}[2]{x_{#2}^{#1}} %
+\newcommand{\alloc}[2]{x_{#2}^{#1}} %
+\newcommand{\allocs}{\mathbf{X}}
+\newcommand{\rvalloc}[2]{{\mathcal X}_{#2}^{#1}} %
+\newcommand{\ralloct}{{\bf y}}
+\newcommand{\alloct}{{\bf x}}
+\newcommand{\ralloc}[2]{y_{#2}^{#1}} %
+\newcommand{\rallocv}[1]{{\bf y}_{#1}} %
+\newcommand{\rvralloc}[2]{{\mathcal Y}_{#2}^{#1}} %
+\newcommand{\rvrallocv}[1]{{\mathcal Y}_{#1}} %
+\newcommand{\allocv}[1]{{\bf x}_{#1}}
+\newcommand{\rvallocv}[1]{{\mathcal X}_{#1}}
+\newcommand{\gallocv}[1]{{\bf x}_{#1}}
+\newcommand{\optprice}[1]{\hat{p}^{#1}}
+\newcommand{\optprices}{\hat{\prices}}
+\newcommand{\optbudget}[1]{\optsub{b}{#1}}
+\newcommand{\optbudgets}{\optsub{\budgets}{}}
+\newcommand{\optsupply}[1]{\optsup{c}{#1}}
+\newcommand{\optsupplyvector}{\optsup{\supplyvector}{}}
+\newcommand{\optallocs}{\optsub{\allocs}{}}
+\newcommand{\optgallocv}[1]{\optsub{\alloct}{#1}}
+\newcommand{\optgalloc}[2]{\optboth{x}{#2}{#1}}
+\newcommand{\avgx}[1]{\mu_x^{#1}}
+\newcommand{\avgy}[1]{\mu_y^{#1}}
+\newcommand{\kn}{k}
+\newcommand{\sumkn}{\sum_{\agent=1}^{\kn} \alloc{\good}{\agent}}
+\newcommand{\perm}[1]{\pi(#1)}
+\newcommand{\ballocv}[1]{{\bf w}_{#1}}
+\newcommand{\balloc}[2]{w_{#1}^{#2}} %
+\newcommand{\bundle}{{\bf x}}
+
+
+\newcommand{\optsymb}{\star}
+
+\newcommand{\ignore}[1]{}
+\newcommand{\Xomit}[1]{}
+
+\newcommand{\epsnn}{\sampleeps \nagents}
+\newcommand{\budgeteps}{\epsilon_{\budget{}}}
+\newcommand{\approxeps}{\epsf}
+\newcommand{\sampleeps}{\epsilon_{\nagents}}
+\newcommand{\epsn}{\sampleeps}
+\newcommand{\epsHoef}{\epsilon}
+\newcommand{\epsBern}{\epsilon}
+\newcommand{\maineps}{\epsmain}
+\newcommand{\choices}{\Psi}
+\newcommand{\budget}[1]{b_{#1}}
+\newcommand{\budgettype}{b_\ttype}
+\newcommand{\balloctype}{{\bf w}^\ttype}
+\newcommand{\ttype}{\theta}
+\newcommand{\tempy}[1]{\eta^\good_{#1}(\triple)}
+\newcommand{\bundletypes}{\left[2^{\ngoods}\right]}
+
+\newcommand{\typeinagents}{\gamma_\ttype}
+\newcommand{\typeinsample}{\sample_\ttype}
+\newcommand{\mech}{DACEEI}
+\newcommand{\alg}{\mathcal{A}}
+
+\newcommand{\outputtypeset}{\Lambda}
+\newcommand{\outputbudgets}{\mathcal{B}}
+\newcommand{\triple}{q}
+\newcommand{\mechanism}{\Phi}
+\newcommand{\epsilons}{\alleps>0}
+
+\newcommand{\epschernoff}{\epsilon}
+\newcommand{\rallocprob}{2 \epsf}
+\newcommand{\allocprob}{ \frac{\epsf}{2}}
+\newcommand{\epsft}{ \frac{\epsf}{4}}
+\newcommand{\epsfx}{ \frac{\epsf}{4}}
+\newcommand{\epsfy}{ \frac{\epsf}{8}}
+\newcommand{\epsfirst}{ \frac{\epsf}{6}}
+\newcommand{\epsfa}{ \frac{\epsf}{4}}
+\newcommand{\epsfb}{ \frac{\epsf}{2}}
+\newcommand{\epsfc}{ \frac{3\epsf}{4}}
+\newcommand{\epsfd}{ \epsf}
+\newcommand{\repsa}{\frac{1}{2\nagents}}
+\newcommand{\repsb}{\frac{1}{3\nagents}}
+\newcommand{\repsc}{\frac{1}{6\nagents}}
+
+\newcommand{\eventone}{\mathbb{I}_k(\triple, \good)}
+\newcommand{\eventtwo}{\mathbb{I}_n(\triple, \good)}
+\newcommand{\eventthree}{E(\triple,\good)}
+\newcommand{\eventy}{\mathbb{I}_y(\triple,\good)}
+
+\newcommand{\breal}{b}
+\newcommand{\randombudget}[1]{\mathcal{B}_{#1}}
+\newcommand{\optrandombudget}[1]{\optsub{\mathcal{B}}{#1}}
+\newcommand{\optbudgetv}{\optsub{\mathcal{B}}{}}
+\newcommand{\optbundle}[1]{\optsub{\mathcal{X}}{#1}}
+\newcommand{\optbundlev}{\optsub{\mathcal{X}}{}}
+\newcommand{\optbundley}{\optsub{\mathcal{Y}}{}}
+\newcommand{\budgetfunc}{f}
+
+\newcommand{\bundlev}{\mathcal{X}}
+\newcommand{\bundley}{\mathcal{Y}}
+
+
+
+\newcommand{\probbudget}{q_{\agent, \budget{}}}
+\newcommand{\bundlebudget}{\bundle_{\agent, \budget{}}}
+\newcommand{\budgets}{\mathbf{b}}
+\newcommand{\emptybundle}{{\bf 0}}
+\newcommand{\util}{u}
+\newcommand{\typenotinsample}[1]{\mathbb{I}_{#1}}
+\newcommand{\noneinsample}[1]{\mathbb{I}_{#1}}
+\newcommand{\bigset}{\Theta'}
+\newcommand{\unlikely}{ 2 \sqrt{\nagents}/\sampleeps}
+
+\newcommand{\z}{{\bf z}}
+\newcommand{\y}{{\bf y}}
+\newcommand{\x}{{\bf x}}
+\newcommand{\e}{{\bf e}}
+\newcommand{\ooo}{{\bf 0}}
+
+\newcommand{\supplyvector}{\mathbf{\supply{}}}
+
+\newcommand{\econ}{E}
+\newcommand{\ceei}{CEEI}
+\newcommand{\eceei}{ECEEI}
+\newcommand{\aceei}{CERI}
+
+\newcommand{\alleps}{\budgeteps, \sampleeps,\approxeps}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\epsb}{\budgeteps}
+\newcommand{\gsset}{G}
+\newcommand{\daisyeps}{(\alleps)}
+
+\newcommand{\agentdef}{k}
+\newcommand{\iden}{\pi^I}
+\newcommand{\ocam}{OCAM}
+\newcommand{\OCAM}{OCAM}
+
+
+\newcommand{\badepsdef}{\epsilon}
+\newcommand{\baseyepsdef}{(1-3\badepsdef)}
+\newcommand{\upyepsdef}{(1-2\badepsdef)}
+\newcommand{\lowyepsdef}{(1-4\badepsdef)}
+
+\newcommand{\badeps}{\epsf}
+\newcommand{\baseyeps}{(1-3\badeps)}
+\newcommand{\upyeps}{(1-2\badeps)}
+\newcommand{\lowyeps}{(1-4\badeps)}
+
+
+\newcommand{\upxkeps}{}
+\newcommand{\upxneps}{(1-\badeps)}
+\newcommand{\lowxkeps}{(1-6\badeps)}
+\newcommand{\lowxneps}{(1-5\badeps)}
+
+\newcommand{\from} {\overset{\text{all}}{\sim}}
+
+\newcommand{\R}{\big{R}}
+
+\newcommand{\realsample}{\epss \nagents}
+
+\newcommand{\ocamlong}{online combinatorial assignment mechanism}
+
+\newcommand{\nx}{n}
+
+\newcommand{\CERIinstance}{\left( \optrandombudget{},\optprices, \optbundlev \right)}
+\newcommand{\CERIinstancemi}{\left( \optrandombudget{i},\optprices_{i}, {\optbundlev{}}_{i} \right)}
+
+\newcommand{\gridjump}{\lambda}
+\newcommand{\gridjumplong}{\numtypes \sqrt{n}}
+\newcommand{\grid}[1]{\mathbf{G}(#1)}
+
+\newcommand{\Mtwo}{CERI-SP}
+\newcommand{\Mone}{CERI-L}
+\newcommand{\CERIU}{CERI-S}
+\newcommand{\nagtype}{\psi}
+\newcommand{\nagtypevec}{\boldsymbol{\nagtype}}
+\newcommand{\nagtypevecbig}{\boldsymbol{\Psi}}
+\newcommand{\typemin}{\delta}
+\newcommand{\typedist}{\mathcal{D}}
+\newcommand{\capacities}{\mathbf{c}}
+\newcommand{\economy}{(\capacities, \succ)}
+\newcommand{\zeconomy}{(\capacities, \typeapprox)}
+\newcommand{\pseconomy}{(\capacities,\nagtypevec)}
+\newcommand{\alteconomy}{(\capacities', \succ)}
+\newcommand{\prob}{\mathbb{P}}
+\newcommand{\support}{\text{supp}}
+\newcommand{\expectation}{\mathbb{E}}
+\newcommand{\const}{\beta}
+\newcommand{\minp}{p_{\min}(\typedist)}
+\newcommand{\eventa}{A}
+\newcommand{\eventb}{B}
+\newcommand{\nthresh}{\bar{n}}
+\newcommand{\typeapprox}{\overline{\nagtypevec}}
+\newcommand{\typeapproxq}{\overline{\psi}}

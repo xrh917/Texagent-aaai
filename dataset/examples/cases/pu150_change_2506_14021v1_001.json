@@ -1,0 +1,547 @@
+{
+  "schema_version": "runtime_case/v1",
+  "case_id": "pu150_change_2506_14021v1_001",
+  "task_family": "project_understanding",
+  "task_subtype": "pu_change_impact_planning",
+  "difficulty": "L3",
+  "source_repo": "2506.14021v1",
+  "prompt": {
+    "render_mode": "public_instruction_only",
+    "public_instruction": "Hypothetically rename the included section source file from methods.tex to study_methods.tex while preserving its contents and its position in the document include topology. Do not edit files.\n\nPreservation requirement: Preserve every source constraint identified in the declared scope and avoid unrelated edits.\n\nSCOPE CONTRACT: Read and cite only `main.tex`, `abstract.tex`, `background_summary.tex`, `methods.tex`, `data_records.tex`, `technical_validation.tex`, `usage_notes.tex`, `code_availability.tex`, `acknowledgements.tex`, `author_contributions.tex`, `competing_interests.tex`, `references.tex`. Treat the 12 explicitly listed source files as the complete analysis boundary.\n\nBEGIN PUBLIC OUTPUT CONTRACT\nReturn exactly one bare JSON object, without Markdown fences or surrounding prose. Use every field shown below and no unlisted fields. `<string>` means a JSON string, numeric placeholders show the required numeric type, and `<enum: A | B>` means choose exactly one listed value.\n{\n  \"change_summary\": \"<string>\",\n  \"impact_map\": [\n    {\n      \"id\": \"<string>\",\n      \"location\": \"<string>\",\n      \"impact\": \"<string>\",\n      \"evidence_span_ids\": [\n        \"<string>\"\n      ]\n    }\n  ],\n  \"ordered_plan\": [\n    {\n      \"step\": 0,\n      \"action\": \"<string>\",\n      \"evidence_span_ids\": [\n        \"<string>\"\n      ]\n    }\n  ],\n  \"risks\": [\n    {\n      \"id\": \"<string>\",\n      \"risk\": \"<string>\",\n      \"mitigation\": \"<string>\",\n      \"evidence_span_ids\": [\n        \"<string>\"\n      ]\n    }\n  ],\n  \"preserved_constraints\": [\n    {\n      \"id\": \"<string>\",\n      \"constraint\": \"<string>\",\n      \"evidence_span_ids\": [\n        \"<string>\"\n      ]\n    }\n  ],\n  \"verification_checklist\": [\n    {\n      \"id\": \"<string>\",\n      \"check\": \"<string>\"\n    }\n  ],\n  \"evidence_spans\": [\n    {\n      \"span_id\": \"<string>\",\n      \"file\": \"<string>\",\n      \"start_line\": 0,\n      \"end_line\": 0,\n      \"exact_snippet\": \"<string>\"\n    }\n  ]\n}\nEND PUBLIC OUTPUT CONTRACT\nGround every impact, plan step, risk, and preserved constraint through the displayed evidence_span_ids and evidence_spans fields."
+  },
+  "repo_snapshot": {
+    "root_dir": "dataset/examples/fixtures/pu150_change_2506_14021v1_001/repo",
+    "main_tex": "main.tex",
+    "build_entry": "main.tex"
+  },
+  "scope": {
+    "target_files": [
+      "main.tex",
+      "abstract.tex",
+      "background_summary.tex",
+      "methods.tex",
+      "data_records.tex",
+      "technical_validation.tex",
+      "usage_notes.tex",
+      "code_availability.tex",
+      "acknowledgements.tex",
+      "author_contributions.tex",
+      "competing_interests.tex",
+      "references.tex"
+    ],
+    "allowed_files": [
+      "main.tex",
+      "abstract.tex",
+      "background_summary.tex",
+      "methods.tex",
+      "data_records.tex",
+      "technical_validation.tex",
+      "usage_notes.tex",
+      "code_availability.tex",
+      "acknowledgements.tex",
+      "author_contributions.tex",
+      "competing_interests.tex",
+      "references.tex"
+    ],
+    "forbidden_files": []
+  },
+  "expected_output_format": {
+    "type": "structured_answer",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "change_summary": {
+          "type": "string"
+        },
+        "impact_map": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "impact": {
+                "type": "string"
+              },
+              "evidence_span_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "location",
+              "impact",
+              "evidence_span_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ordered_plan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "integer"
+              },
+              "action": {
+                "type": "string"
+              },
+              "evidence_span_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "step",
+              "action",
+              "evidence_span_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "risk": {
+                "type": "string"
+              },
+              "mitigation": {
+                "type": "string"
+              },
+              "evidence_span_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "risk",
+              "mitigation",
+              "evidence_span_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "preserved_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "constraint": {
+                "type": "string"
+              },
+              "evidence_span_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "constraint",
+              "evidence_span_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "verification_checklist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "check": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "check"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "evidence_spans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "span_id": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "start_line": {
+                "type": "integer"
+              },
+              "end_line": {
+                "type": "integer"
+              },
+              "exact_snippet": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "span_id",
+              "file",
+              "start_line",
+              "end_line",
+              "exact_snippet"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "change_summary",
+        "impact_map",
+        "ordered_plan",
+        "risks",
+        "preserved_constraints",
+        "verification_checklist",
+        "evidence_spans"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "completion_tree_id": "pu_default_v1",
+  "provenance": {
+    "authoring_pipeline": "pu_packetized/v2",
+    "public_output_contract_version": "pu_json_contract/v1",
+    "candidate_id": "pu150_change_2506_14021v1_001",
+    "candidate_sha256": "1cf3f1df465dc1d629d55a966d0d43f480dbe6732adc5fc935d92bae0d6e358a",
+    "author_packet_sha256": "e4ede6495e205e76f504eb8ac708f1257804f67b2253d2c3ed0e9582ee692a3b"
+  },
+  "success_conditions": [
+    "The plan covers the complete source-verified impact surface inside scope.",
+    "The ordered plan preserves all declared invariants and avoids unrelated changes.",
+    "Risks, mitigations, and verification checks close the dependency chain."
+  ],
+  "family_payload": {
+    "question_type": "planning",
+    "strict_output_schema": true,
+    "required_to_answer": [
+      "impact map",
+      "ordered plan",
+      "risks",
+      "preserved constraints",
+      "verification checklist",
+      "evidence spans"
+    ],
+    "validator_hint": [
+      "Require independent blind-review recovery of every source evidence span."
+    ]
+  },
+  "reference_answer": {
+    "answer_schema": {
+      "type": "object",
+      "properties": {
+        "change_summary": {
+          "type": "string"
+        },
+        "impact_map": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "impact": {
+                "type": "string"
+              },
+              "evidence_span_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "location",
+              "impact",
+              "evidence_span_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ordered_plan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "integer"
+              },
+              "action": {
+                "type": "string"
+              },
+              "evidence_span_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "step",
+              "action",
+              "evidence_span_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "risk": {
+                "type": "string"
+              },
+              "mitigation": {
+                "type": "string"
+              },
+              "evidence_span_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "risk",
+              "mitigation",
+              "evidence_span_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "preserved_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "constraint": {
+                "type": "string"
+              },
+              "evidence_span_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "constraint",
+              "evidence_span_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "verification_checklist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "check": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "check"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "evidence_spans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "span_id": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "start_line": {
+                "type": "integer"
+              },
+              "end_line": {
+                "type": "integer"
+              },
+              "exact_snippet": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "span_id",
+              "file",
+              "start_line",
+              "end_line",
+              "exact_snippet"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "change_summary",
+        "impact_map",
+        "ordered_plan",
+        "risks",
+        "preserved_constraints",
+        "verification_checklist",
+        "evidence_spans"
+      ],
+      "additionalProperties": false
+    },
+    "gold_answer": {
+      "change_summary": "Hypothetically rename the included section source file from methods.tex to study_methods.tex while preserving its contents and its position in the document include topology.",
+      "impact_map": [
+        {
+          "id": "impact-1",
+          "location": "main.tex:69",
+          "impact": "Update the include target from \\input{methods.tex} to \\input{study_methods.tex}; this is the sole listed source reference to the current filename.",
+          "evidence_span_ids": [
+            "ev-main-inputs"
+          ]
+        },
+        {
+          "id": "impact-2",
+          "location": "methods.tex",
+          "impact": "Rename the source file to study_methods.tex without changing its Methods section content.",
+          "evidence_span_ids": [
+            "ev-methods-opening"
+          ]
+        }
+      ],
+      "ordered_plan": [
+        {
+          "step": 1,
+          "action": "Rename methods.tex to study_methods.tex while preserving the section heading and body exactly.",
+          "evidence_span_ids": [
+            "ev-methods-opening"
+          ]
+        },
+        {
+          "step": 2,
+          "action": "Change the corresponding include in main.tex to \\input{study_methods.tex}, retaining its position between background_summary.tex and data_records.tex.",
+          "evidence_span_ids": [
+            "ev-main-inputs"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "id": "risk-1",
+          "risk": "Renaming the file without updating main.tex would leave the build entry pointing at the absent methods.tex source.",
+          "mitigation": "Apply the file rename and include-target update as one coordinated change, then verify that main.tex resolves study_methods.tex.",
+          "evidence_span_ids": [
+            "ev-main-inputs",
+            "ev-methods-opening"
+          ]
+        },
+        {
+          "id": "risk-2",
+          "risk": "Moving the replacement include relative to adjacent inputs could change the manuscript's section order.",
+          "mitigation": "Keep the updated include on the same topology edge, after background_summary.tex and before data_records.tex.",
+          "evidence_span_ids": [
+            "ev-main-inputs"
+          ]
+        }
+      ],
+      "preserved_constraints": [
+        {
+          "id": "constraint-1",
+          "constraint": "The Methods content, including the unnumbered Methods and Subject Characteristics headings, remains unchanged.",
+          "evidence_span_ids": [
+            "ev-methods-opening"
+          ]
+        },
+        {
+          "id": "constraint-2",
+          "constraint": "The ordered inclusion of abstract, background summary, Methods, data records, technical validation, usage notes, and disclosure sections remains unchanged.",
+          "evidence_span_ids": [
+            "ev-main-inputs"
+          ]
+        }
+      ],
+      "verification_checklist": [
+        {
+          "id": "check-1",
+          "check": "Confirm study_methods.tex exists and methods.tex no longer exists after the hypothetical rename."
+        },
+        {
+          "id": "check-2",
+          "check": "Confirm main.tex contains \\input{study_methods.tex} between the background_summary.tex and data_records.tex inputs."
+        },
+        {
+          "id": "check-3",
+          "check": "Build main.tex and confirm that no missing-file error references methods.tex or study_methods.tex."
+        },
+        {
+          "id": "check-4",
+          "check": "Confirm the rendered Methods section and its placement are unchanged."
+        }
+      ],
+      "evidence_spans": [
+        {
+          "span_id": "ev-main-inputs",
+          "file": "main.tex",
+          "start_line": 67,
+          "end_line": 76,
+          "exact_snippet": "\\input{abstract.tex}\n\\input{background_summary.tex}\n\\input{methods.tex}\n\\input{data_records.tex}\n\\input{technical_validation.tex}\n\\input{usage_notes.tex}\n\\input{code_availability.tex}\n\\input{acknowledgements.tex}\n\\input{author_contributions.tex}\n\\input{competing_interests.tex}"
+        },
+        {
+          "span_id": "ev-methods-opening",
+          "file": "methods.tex",
+          "start_line": 1,
+          "end_line": 5,
+          "exact_snippet": "\\section*{Methods} \n\\subsection*{Subject Characteristics}\n\nThe electronic medical record (EMR) at Yale New Haven Hospital was queried for MRI studies conducted between 2004 and 2023 that assessed the presence of brain metastasis. This automated search identified a total of 46,364 studies from 7,111 patients that potentially exhibited intracranial metastatic disease. A manual review of the electronic health record (EHR) system excluded patients without radiologic or pathologic evidence of brain metastasis from the initial dataset. Additionally, only studies with axial T1W, T1CE, T2, or FLAIR MRI sequences were included. For patients who received brain metastasis-directed treatment (e.g. SRS, WBRT, or surgical resection), only pre-treatment scans taken within 30 days before treatment initiation were included, along with all available follow-up scans, for longitudinal assessment of brain metastasis development and treatment response. The final dataset includes a total of 11,884 MRI studies from 1,430 patients with clinical evidence of brain metastasis. A summary of the demographic and clinical characteristics is provided in Table 1, with additional details available in the accompanying Excel file. \nThis dataset is available on The Cancer Imaging Archive (TCIA), offering public access to MRI sequences and clinical metadata. The composition and curation process of the dataset are illustrated in Figure 1."
+        }
+      ]
+    }
+  }
+}

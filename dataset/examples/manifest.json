@@ -1,0 +1,74 @@
+{
+  "schema_version": "texagentbench-example-subset/v1",
+  "description": "One complete worked case per task family, each with its fixture.",
+  "total_cases": 6,
+  "cases": [
+    {
+      "family": "compilation_repair",
+      "case_id": "cr_2603.24354v1_compound_001",
+      "path": "dataset/examples/cases/cr_2603.24354v1_compound_001.json",
+      "fixture": "dataset/examples/fixtures/cr_2603.24354v1_compound_001/repo"
+    },
+    {
+      "family": "content_generation",
+      "case_id": "cg_2512.08496v1_bjps_sample_260446_visual_algorithm_fixedcrop_001",
+      "path": "dataset/examples/cases/cg_2512.08496v1_bjps_sample_260446_visual_algorithm_fixedcrop_001.json",
+      "fixture": "dataset/examples/fixtures/cg_2512.08496v1_bjps_sample_260446_visual_algorithm_fixedcrop_001/repo"
+    },
+    {
+      "family": "end_to_end_repository_closure",
+      "case_id": "pu150_submission_2506_07555v1_NeurIPS_2025_001",
+      "path": "dataset/examples/cases/pu150_submission_2506_07555v1_NeurIPS_2025_001.json",
+      "fixture": "dataset/examples/fixtures/pu150_submission_2506_07555v1_NeurIPS_2025_001/repo"
+    },
+    {
+      "family": "global_consistency_sync",
+      "case_id": "gc_2509.13198v1_termexp_2509_13198v1_015_001",
+      "path": "dataset/examples/cases/gc_2509.13198v1_termexp_2509_13198v1_015_001.json",
+      "fixture": "dataset/examples/fixtures/gc_2509.13198v1_termexp_2509_13198v1_015_001/repo"
+    },
+    {
+      "family": "project_understanding",
+      "case_id": "pu150_change_2506_14021v1_001",
+      "path": "dataset/examples/cases/pu150_change_2506_14021v1_001.json",
+      "fixture": "dataset/examples/fixtures/pu150_change_2506_14021v1_001/repo"
+    },
+    {
+      "family": "typesetting_formatting",
+      "case_id": "tf_2505.20117v1_column_mode_switch_l3_001",
+      "path": "dataset/examples/cases/tf_2505.20117v1_column_mode_switch_l3_001.json",
+      "fixture": "dataset/examples/fixtures/tf_2505.20117v1_column_mode_switch_l3_001/repo"
+    }
+  ],
+  "worked_example": {
+    "case_id": "cr_2603.24354v1_compound_001",
+    "skill": "latex-build-repair",
+    "source": {
+      "arxiv_id": "2603.24354v1",
+      "title": "Four-point correlation numbers in super Minimal Liouville Gravity in the Ramond sector",
+      "authors": [
+        "Vladimir Belavin",
+        "Juan Ramos Cabezas",
+        "Boris Runov"
+      ],
+      "paper_url": "https://arxiv.org/abs/2603.24354v1",
+      "source_url": "https://arxiv.org/src/2603.24354v1",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "source_sha256": {
+      "00README.json": "d1f6b1a71c9accb812ec5121d1fff7910c025ca7bb201948bacdb40941bc14e5",
+      "JHEP.bst": "94dfa7c3401d1ecc4caa0d35a64b057eb461e042e9d4b2a032ac3c68b2610522",
+      "bib.bib": "026cfe3cba09b5984eae86556e6b86e3151d59fbc6d6e754fb910355e466aa27",
+      "jheppub.sty": "b50ab3e2e982e14eb3e350f2adbdc474dfa13cf88118bf15d5ca302ae688e2db",
+      "main.tex": "ff8a267b58b2b8c8559ba215eb4bb1a752a856f2040ce71e074c7806d79fc64b"
+    },
+    "initial_sha256": {
+      "00README.json": "d1f6b1a71c9accb812ec5121d1fff7910c025ca7bb201948bacdb40941bc14e5",
+      "JHEP.bst": "94dfa7c3401d1ecc4caa0d35a64b057eb461e042e9d4b2a032ac3c68b2610522",
+      "bib.bib": "026cfe3cba09b5984eae86556e6b86e3151d59fbc6d6e754fb910355e466aa27",
+      "jheppub.sty": "b50ab3e2e982e14eb3e350f2adbdc474dfa13cf88118bf15d5ca302ae688e2db",
+      "main.tex": "24fedffd4d8cb77888dd7c30ed5304179e150ee84330916b249ba18456ed2489"
+    }
+  }
+}

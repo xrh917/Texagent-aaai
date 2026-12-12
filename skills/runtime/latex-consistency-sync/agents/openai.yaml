@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX Consistency Sync"
+  short_description: "Synchronize LaTeX facts through identity graphs"
+  default_prompt: "Use $latex-consistency-sync to build a bounded fact-carrier graph, decide ambiguous identities, and apply only verified LaTeX synchronization edits."

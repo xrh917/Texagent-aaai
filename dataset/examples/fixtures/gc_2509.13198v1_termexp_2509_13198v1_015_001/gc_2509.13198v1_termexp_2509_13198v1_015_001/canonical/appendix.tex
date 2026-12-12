@@ -1,0 +1,497 @@
+
+
+
+
+
+
+\section{Omitted proofs}
+\subsection{Proof of Theorem~\ref{theo:exist}}\label{app:exist}
+We use a standard fixed-point argument.
+First, note that since the cumulative distribution functions of budgets are continuous, the expected consumption $\expect{\optbundle{\agent}(\prices,\randombudget{\agent})}$ is continuous with respect to $\prices$ for each agent $j$.
+
+Second, as the price of a good approaches infinity, the probability of demanding a bundle containing that good tends to $0$. Therefore, there exists a positive constant $P$ such that if the price of good $j$, denoted as $\price{j}$, exceeds $P$, then the expected demand for good $i$ from every agent is less than $\supply{j}/n$. %
+This implies that the aggregate consumption of good $j$ will be strictly less than the supply when the price exceeds $P$.
+
+
+Recall that  $\choices_\agent$ is the set of acceptable bundles available to agent $i$, and   $\mathcal{L}(\choices_\agent)$ is  the set of lotteries over $\choices_\agent$.
+In the proof, we will construct a mapping 
+ $$f:[0,P]^m\times \mathcal{L}(\choices_1)\times \ldots \times \mathcal{L}(\choices_n)\rightarrow [0,P]^m\times \mathcal{L}(\choices_1)\times \ldots \times \mathcal{L}(\choices_n)$$
+and use Brouwer's Fixed-Point Theorem to conclude that it has  a fixed point. We will then show that this fixed point corresponds to a CERI.
+
+To begin, given a lottery allocation $\{\lottery{x}{i}\in \mathcal{L}(\choices_i) \}_{i=1}^n$,   let $\overline{\bf{x}}=\expect{\sum_{i=1}^n \lottery{x}{i}}$ be the aggregate expected consumption. The excess demand vector is $\overline{\bf{x}}-\supplyvector$.
+Let 
+
+$$
+z_j(\prices, \lottery{x}{1},..,\lottery{x}{n}):= \min\{(\price{j}+ \overline{x}^j-\supply{j})^+,P\} \text{ for all } j\in M,
+$$
+and denote $\z:= (z_1,..,z_m)$.
+Define the following  mapping
+$$
+f(\prices,\lottery{x}{1},..,\lottery{x}{n}):=(\z, \optbundle{1}(\prices,\randombudget{1}), ...,\optbundle{n}(\prices,\randombudget{n})).
+$$
+It is easy to see that $f$ satisfies all the conditions (continuity and boundedness) of Brouwer's Fixed-Point Theorem. Let $(\prices,\lottery{x}{1},..,\lottery{x}{n})$ be a fixed point of the mapping.  
+
+First, at this fixed point $\lottery{x}{i}= \optbundle{i}(\prices,\randombudget{i})$ for all $i \in [n]$. It remains to check the market-clearing condition (ii) in Definition~\ref{def:ceri} of CERI.
+
+Since the mapping is defined on the set of prices between $0$ and $P$, we have $\price{j}\le P$. We will show that the strict inequality holds, that is,  $ \price{j}<P$ for all goods $j \in M$. If this is the case then the fixed-point condition implies that $ \price{j}=z_j=(\price{j}+\overline{x}^j-\supply{j})^+$. And therefore if $\price{j}>0$, then $\overline{{x}}^j= \supply{j}$ and if $\price{j}=0$, then $\overline{{x}}^j \le \supply{j}$ which is the market-clearing condition (ii) in Definition~\ref{def:ceri}.
+
+Finally, assume towards a contradiction that $\price{j} = P$ for a good $j$, then by the way $P$ is selected, 
+the aggregate expected demand for good $j$, $\overline{x}^j$, will be strictly less than $\supply{j}$. Therefore, 
+$$
+z_j(\prices, \lottery{x}{1},..,\lottery{x}{n})=\min\{(\price{j}+ \overline{x}^j-\supply{j})^+,P\}= \min\{(P+ \overline{x}^j-\supply{j})^+,P\}<P = \price{j},
+$$
+which contradicts the fixed-point condition and completes the proof.
+\qed
+
+\subsection{Proof of Theorem~\ref{theo:feasibility}} 
+Let $(\prices, \lottery{X}{})$ be a CERI. To construct a near-feasible ex-post implementation of CERI, it suffices to express the lottery allocation $\lottery{X}{}$ as the marginal distributions of a lottery over near-feasible ex-post allocations.   
+
+Consider an agent $i$. Let $x_i$ be a realization of the random demand $\optbundle{\agent}(\prices, \randombudget{\agent})$. Define $\randombudget{\agent}|_{x_i}$ as the conditional income distribution such that the optimal consumption is $x_i$. This distribution has the density function  
+
+\[
+f_{\randombudget{\agent}|_{x_i}}(b) := \frac{f_{\randombudget{\agent}}(b)}{\prob(\optbundle{\agent}(\prices, \randombudget{\agent}) = x_i)}
+\]
+if agent $i$ consumes $x_i$ under income $b$, and $0$ otherwise.  
+
+We use the following result from \citet[Theorem 2.1]{nguyen2016assignment}:  
+
+\begin{quote}
+Any feasible random allocation with respect to $\supplyvector$ can be realized through deterministic allocations that are feasible with respect to $\supplyvector + (\Delta - 1) \cdot {\bf 1}$.
+\end{quote}
+
+As a consequence, there exists a lottery $\Tilde{A}$  over $\Delta - 1$-near-feasible deterministic allocations such that its $i$-th marginal distribution is $\lottery{X}{i}$. The joint distribution of income is then constructed as follows: for each $(x_1, \dots, x_n)$ drawn from $\Tilde{A}$, we generate $(\randombudget{\agent}|_{x_1}, \dots, \randombudget{\agent}|_{x_n})$, where the coordinates are independent distributions.  
+This construction of the joint income distribution, together with $\Tilde{A}$, provides a $\Delta - 1$-near-feasible ex-post implementation of the CERI. \qed
+
+
+
+
+
+\subsection{Proof of Theorem~\ref{thm:characterization}.}\label{app:maintheorem}
+
+
+ If a feasible allocation $\lottery{X}{}=(\lottery{x}{1},\ldots,\lottery{x}{n})$ is CERI, then there exists a price vector $\prices$ that satisfies the following two conditions. 
+ 
+The first condition is the market-clearing condition:
+\begin{equation}\label{eq:c1}
+    p_j \ge 0; \quad p_j = 0 \text{ if  good $j$ is not fully allocated, i.e., } (\sum_i \expect{\lottery{x}{i}})_j < c_j. 
+\end{equation}
+
+The second condition is that, for every agent $i$ and a pair of deterministic bundles $\y'\succ_i \y$, where $\y$ is assigned with positive probability in $\lottery{x}{i}$, we have 
+\begin{equation} \label{eq:c2}
+    \prices\cdot (\y'-\y) \ge 1.
+\end{equation}
+
+The second condition holds because if an agent consumes a bundle with a positive probability, it implies that there exists a realization of the budget such that it is the optimal bundle within that budget constraint. Consequently, the cost of any more preferred bundle must be strictly higher. By scaling prices, we can assume that it is at least 1.
+
+
+Conversely, if there exists a set of prices, denoted as $\prices$, satisfying Eqs. \eqref{eq:c1} and \eqref{eq:c2}, then $((\lottery{x}{1},\ldots,\lottery{x}{n}),\prices)$ forms a CERI under the budget distribution $\randombudget{i}:= \prices \cdot \x$ with a probability distribution of $\mathbb{P}(\lottery{x}{i}=\x)$ for each agent $i$.
+
+Thus, when provided with a feasible allocation $\lottery{X}{} =(\lottery{x}{1},\ldots,\lottery{x}{n})$, we can determine whether it is a CERI by using a linear program that identifies prices $\prices$ satisfying both Eqs. \eqref{eq:c1} and \eqref{eq:c2}.
+
+
+Let $\{\mathcal{A}\prices \ge \bf{1}, \prices \ge 0\}$ be the description of this linear program. By   Farkas' lemma, such $\prices$ exists if and only if $\{\mathcal{A}^T \lambda \le 0,  \lambda \ge 0; {\bf 1}^T \lambda >0\}$ does not have a solution. 
+
+
+We will show that  the dual has a solution if and only if  $\lottery{X}{} =(\lottery{x}{1},\ldots,\lottery{x}{n})$ is not ordinally efficient. 
+To show it, we first observe that an equivalent expression for stochastic dominance  $\lottery{y}{} \succeq^{sd}_i \lottery{x}{}$
+is that if $\lottery{y}{}$ can be derived from $\lottery{x}{}$  through a sequence of moves involving the reallocation of probabilities from less preferred to more preferred bundles. 
+
+
+
+
+The dual variable $\lambda$ has a clear interpretation. Each coordinate corresponds to a tuple $i,\y',\y$, where $\y'\succ \y$ and 
+$\mathbb{P}(\lottery{x}{i}=\y)>0$.   $\mathcal{A}^T \lambda \le 0$ implies that   for every good $j$  that is fully allocated,
+\begin{equation}\label{eq:dual}
+    \sum_{i,\y',\y} \lambda_{i,\y',\y}\cdot y'_j  -  \sum_{i,\y',\y} \lambda_{i,\y',\y} \cdot y_j \le 0
+\end{equation}
+
+Due to the positive probability $\mathbb{P}(\lottery{x}{i}=\y)$, we can normalize $\lambda$ such that each $\lambda_{i,\y',\y}$ is at most $\mathbb{P}(\lottery{x}{i}=\y)$.
+
+Interpret $\lambda_{i,\y',\y}$ as the probability mass indicating the extent to which agent $i$ shifts from bundle $\y$ to a superior bundle $\y'$. Eq.~\eqref{eq:dual} asserts that agents can make such shifts without violating the resource constraint of goods that are fully allocated.
+
+
+For goods that are under-allocated in the allocation $\lottery{X}{}$, Eq.~\eqref{eq:dual} may not hold. However, it is possible to additionally scale down $\lambda$ by a constant factor, ensuring that the difference is within the limits of the remaining resources for that particular good:
+
+\begin{equation} \label{eq:dual1}
+\sum_{i,\y',\y} \lambda_{i,\y',\y}\cdot y'_j  -  \sum_{i,\y',\y} \lambda_{i,\y',\y} \cdot y_j \le c_j- (\sum_i \expect{\lottery{x}{i}})_j.
+\end{equation}
+
+
+Let $\lottery{z}{i}$ represent the resulting lottery for agent $i$ after the probability shift according to $\lambda$. Because all agents have shifted probability to more preferred bundles,  $\lottery{z}{i}\succeq_i^{sd}\lottery{x}{i}$. Moreover, ${\bf 1}^T \lambda >0$ indicates that there is at least one move of probability that is strictly positive, thereby implying that at least one agent is strictly better off.
+
+Eqs.~\eqref{eq:dual} and \eqref{eq:dual1} together imply that the allocation $({\lottery{z}{1}},\ldots,{\lottery{z}{n}})$ is feasible with respect to $\supplyvector$. This means that the allocation $\lottery{X}{}$ is not ordinally efficient.
+      \qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ignore{
+\section{Strategy-proof in the large and asymptotically strategy-proof}
+We show in this section that our definition of asymptotically strategy-proof is stronger than strategy-proof in the large \cite{azevedo2019strategy} is impli
+Let $\tau\in \Delta(T)$ a distribution on type space.
+$$\Phi(t_i,\tau)=\sum\Phi_i(t_i,t_{-i}) \cdot \mathbb{P}(t_{-i} \sim iid(\tau))$$
+
+lottery  outcome  for agent $i$, playing $t_i$ when other agents idd from $\tau$.
+
+\begin{definition}
+    Strategy proof in the large if for every utility consistent with preference, for any $\tau\in \Delta(T)$, any $\delta>0$  there exists $n_0$ such that for all $n\ge n_0$ and all $t_i,t'_i$
+$$
+u_{t_i}(\Phi(t_i,\tau))\ge u_{t_i}(\Phi(t'_i,\tau))-\delta
+$$
+
+Our definition of almost stratergyproof is different, stronger.  
+\begin{itemize}
+    \item we work directly with ordinal pref. So it is true for all cardinal utilities consistent with ordinal pref. The bound not on utility but on prob that mechanism is fully strarergy proof. 
+    \item we do not  require other agents to play idd. Only that number of agents have to be large.
+\end{itemize}
+    
+\end{definition}
+
+    \begin{theorem}
+        Asymptotically strategy-proofness implies strategy-proofness in the large.
+    \end{theorem}
+    \begin{proof}
+    Assuming utility consistent with ordinal preferences, where $U$ is the maximum utility any agent can achieve, we set $\epsilon = \frac{\delta}{U}$. Since the mechanism is truthful with a probability of at least $1-\epsilon$, deviating can only result in a payoff gain with a probability of $\epsilon$. Consequently, the maximum gain from deviation is $\epsilon \cdot U = \delta$.
+      
+    \end{proof}
+
+ }   
+
+\subsection{Proof of Theorem~\ref{theo:envy}}
+\paragraph{Part (i)} Let $\mathbf{p}^*$ denote the equilibrium price. Consider the random bundles $(\lottery{x}{i}, \lottery{x}{i'}$) consumed by individuals $i$ and $i'$ when they share a common income distribution $\mathcal{B}$. Let $u_i$ represent a cardinal valuation consistent with the preference relation $\succ_i$.
+
+
+For a given budget $b$, let $\x_{(\mathbf{p}, b, \succ_i)}$ denote  the best affordable bundle at price $\mathbf{p}$ under the preference relation $\succ_i$. Clearly,
+$
+\x_{(\mathbf{p}^*, b, \succ_i)} \succeq_i \x_{(\mathbf{p}^*, b, \succ_{i'})}.
+$
+Since the budget distributions $\mathcal{B}$ are identical, it must hold that for any bundle $z \in \Psi_i$
+\[
+\sum_{\x \succeq_i \z} \mathbb{P}_{\x}(\lottery{x}{i}) \;\;\ge\;\; 
+\sum_{\y \succeq_i \z} \mathbb{P}_{\x}(\lottery{x}{i'}).
+\]
+Hence,  $\lottery{x}{i} \succeq_i^{sd} \lottery{x}{i'}$ as required.
+\paragraph{Part (ii)}
+We omit the proof of the second part of the theorem as it  follows directly from Theorem 3 in~\citet{budish2011combinatorial}. \qed
+ \subsection{Proof of Theorem~\ref{thm:m1}}\label{proof:thm1}
+
+ We  need an additional definition for the proofs.  Let $\typedist$ be a discrete type distribution. Define $\tau = | \support (\typedist) |$.  For every $t \in \support(\typedist)$, denote by  $p_t$ the probability that $t$ is sampled from $\typedist$; $p_t = \prob_{\succ \sim \typedist}(\succ = t)$, and set $\minp = \min_{t \in \support(\typedist)}\{p_t\}$. 
+For simplicity, we assume that $\tau \sqrt{n}$ is an integer. 
+
+The following three lemmata will be used to derive the efficiency and incentive properties of \Mone. Lemma~\ref{m1:2} and Lemma~\ref{lem:usingchernoff} derive statistical properties of the random grid. 
+Lemma~\ref{lem:typediscrepancy} shows that an allocation that is efficient with respect to one type vector is almost  efficient with respect to another type vector, assuming they are sufficiently close.
+
+\begin{lemma} \label{m1:2} Let $\nagtypevec = (\nagtype^1, \nagtype^2, \ldots, \nagtype^{\numtypes })$ be a vector of $\numtypes$ types, and let $\grid{\gridjump = \numtypes \sqrt{n},\numtypes }$ be a random grid. Let $\epsilon>0$, and assume that $n \geq \nthresh$, where $\nthresh =  \frac{36}{\epsilon^2}$.  Then with probability at least $1-\frac{\epsilon}{2}$,   for every $\mathbf{u} = (u^1, \ldots, u^\numtypes) \in \mathbf{G}$, it holds that for every $t \in [\numtypes]$, $|\nagtype^t - u^t|>1$.
+\end{lemma}
+\begin{proof}
+    For every $t \in [\numtypes]$, let $u^t$ denote the coordinate of $\mathbf{G}^t$ that is closest to $\nagtype^t$. As the grid is chosen at random, the probability that  for any $t \in [\numtypes]$, 
+    \begin{equation}
+        \prob\left(|\nagtype^t - u^t|\leq 1\right) = \frac{3}{\numtypes\sqrt{n}} \leq \frac{3}{\numtypes\sqrt{\nthresh }}  = \frac{\epsilon}{2\numtypes},
+    \end{equation}
+    as there are three possible values of $u^t$ for which $|\nagtype^t - u^t|\leq 1$. 
+    Taking a union bound over the types completes the proof. 
+\end{proof}
+
+\begin{lemma}\label{lem:usingchernoff}
+    Let $\epsilon>0$, and let $\typedist$ be a discrete type distribution. Let $\grid{\gridjump,\numtypes }$ be a grid  with  $\numtypes = |\support(\typedist)|$.   Assume that $n \geq \nthresh$, where $\nthresh =  \frac{(8\numtypes )^2}{\epsilon^2\minp^2}$. Let  $\mathcal{E} = (\nagtypevec, \capacities)$ be  a random economy where $\nagtypevec~\sim \typedist^n$. Let  $\typeapprox$ be the smallest grid point that is at least as large as $\nagtypevec$, coordinate-wise. Then with probability at least $1-\frac{\epsilon}{2}$,  $ \nagtypevec \geq \left(1-\frac{\gridjump}{0.5\minp n}\right) \typeapprox$.
+\end{lemma}
+\begin{proof}
+ 
+Recall that $\nagtype^t$ denotes the number of agents of type $t$; let $\mu_t$ denote the expectation of $\nagtype^t$; that is $\mu_t = \expectation_{\nagtypevec\sim \typedist^n} (\nagtype^t) = np_t$.
+
+Using a standard Chernoff bound, we have that for any $\delta \in (0,1)$, 
+$\prob\left(\nagtype^t  \leq (1-\delta)\mu_t\right)\leq e^{-\delta^2\mu_t/2}. $
+Setting $\delta = \sqrt{\frac{2\log{n}}{\minp n}}$ , let $\eventb_t$ denote that event $\nagtype^t \geq (1-\delta)\mu_t$, and let $\eventb$ denote the event that $\eventb_t$ holds for all $t \in \support(\typedist)$. 
+We have  that for any $t \in \support(\typedist)$, 
+\begin{equation}\prob\left(\neg \eventb_t \right) \leq e^{-\log{n}} = \frac{1}{n}. 
+\end{equation}
+Therefore, using the union bound, $\prob\left(\neg \eventb \right) \leq \frac{\numtypes }{n}<\frac{\epsilon}{2}$. Therefore $\eventb$ occurs  with probability at least $1 -\frac{\epsilon}{2}$. Note that as $n \geq \frac{64}{\minp^2}$, 
+\begin{align*}
+\delta = \sqrt{\frac{2\log{n}}{\minp n}} \leq  \sqrt{\frac{2}{\minp \sqrt{n}}} \leq \sqrt{\frac{2}{8}} = \frac{1}{2}.
+\end{align*}
+The first inequality is because $\frac{\log{n}}{n} \leq \frac{1}{\sqrt{n}}$.
+Therefore as long as  $\eventb$ occurs then $t \in \support(\typedist)$, $\nagtype^t \geq 0.5\minp n$. We bound the ratio of $\typeapprox$ and $\nagtypevec$, assuming that $\eventb$ indeed occurs:
+
+\begin{align*}
+    \frac{\nagtypevec}{\typeapprox} \geq \frac{\nagtypevec}{\nagtypevec + \gridjump} %
+    = 1-\frac{\gridjump}{0.5\minp n+\gridjump} \geq 1-\frac{\gridjump}{0.5\minp n}. %
+\end{align*}
+
+\end{proof}
+
+
+
+\begin{lemma}\label{lem:typediscrepancy}
+    Let $\epsilon>0$, and let $\nagtypevec \in \mathbb{R}^\numtypes $ be the the vector of the number of agents of each type. Let $\typeapprox \in \mathbb{R}^\numtypes $ be a vector such that $(1-\epsilon) \typeapprox \leq \nagtypevec \leq  \typeapprox$ and let $\lottery{X}{}$ be an allocation that is efficient with respect to the economy $\mathcal{E}' = \zeconomy$. Then $\lottery{X}{}$ is $\epsilon$-efficient with respect to $\mathcal{E} = \pseconomy$.  
+\end{lemma}
+
+\begin{proof}
+    Let $x^t_j$ denote the (expected) amount of good $j$ allocated to an agent of type $t$ in the allocation $\lottery{X}{}$. As $\lottery{X}{}$ is efficient with respect to $\mathcal{E}' = \zeconomy$, by Theorem~\ref{thm:characterization}, there must be prices $\prices$ 
+    such that 
+    $$\sum_{t \in \numtypes } \typeapproxq^t x^t_j \leq c_j, $$
+    with equality for each good $\good$ such that for $\price{\good}>0$.
+    The (actual) expected {according to true types} amount of good $j$ allocated is $\sum_{t \in \numtypes } \nagtype^t x^t_j$. Then %
+    for every $\good$ such that $\price{\good}>0$, \begin{align*}
+      \sum_{t \in \numtypes } \nagtype^t x^t_j &\geq \sum_{t \in \numtypes } (1-\epsilon)\typeapproxq^t x^t_j
+         =(1-\epsilon) \sum_{t \in \numtypes } \typeapproxq^t x^t_j = (1-\epsilon) c_j.
+    \end{align*}
+    Similarly, $\sum_{t \in \numtypes } \nagtype^t x^t_j \leq  c_j$. 
+    For every $\good$ such that  $\price{\good}=0$, $\sum_{t \in \numtypes } \nagtype^t x^t_j < c_j$. Therefore, $\lottery{X}{}$ is $\epsilon$-efficient with respect to $\mathcal{E}$.
+\end{proof}
+
+
+To complete the proof of Theorem~\ref{thm:m1},
+for any $\epsilon>0$, set $\nthresh = \frac{(8\numtypes )^2}{\epsilon^2\minp^2}$. 
+\paragraph{Part (i): uniform strategyproofness}:
+From Lemma~\ref{m1:2}, the coordinate-wise distance between the vector $\typeapprox$ generated by Mechanism \Mone\  and $\nagtypevec$ is   at least $1$, with probability at least $1-\epsilon$.  If this is the case, no agent can affect the choice of the grid point used for the generation of the prices. 
+\paragraph{Part (ii): asymptotic ordinal efficiency}
+Plugging  $\gridjump = \gridjumplong$ into Lemma~\ref{lem:usingchernoff}, gives that   $ \nagtypevec \geq \left(1-\epsilon\right) \typeapprox$ with probability at least $1-\frac{\epsilon}{2}$. Lemma~\ref{lem:typediscrepancy} shows that when this is the case, the allocation is asymptotically ordinally efficient.    Note that Lemma~\ref{lem:usingchernoff} does not require that the grid be random. As the only source of randomness in Mechanism \Mone\ is the choice of the random grid, we have that the allocation is asymptotically efficient for every realization of the mechanism; hence it is  asymptotically efficient. 
+\paragraph{Part (iii): asymptotic ex-post efficiency} This property follows directly from the asymptotic ordinal efficiency of the mechanism and from applying Theorem~\ref{theo:feasibility} to \Mone\ allocation. Specifically, \Mone\ implements a CERI as a lottery that deviates from the expected aggregate allocation of the CERI by at most $\Delta-1$ units for each good.
+\paragraph{Parts (iv) and (v): Ordinal envy-freeness and ex-post EF1}
+Since the allocation is a CERI with respect to the economy $\mathcal{E}' = (\typeapprox, \mathbf{c})$, then using Theorem~\ref{theo:envy} we can conclude that it is {ordinally }envy-free and ex-post EF1.
+
+\qed
+
+
+
+
+
+
+
+
+
+\Xomit{
+
+\section{A strategyproof implementation}\label{app:mtwo}  
+
+
+Since Mechanism \Mone\ allocated using one price vector computed from one CERI for all agents, each agent had some probability of affecting the price and consequently their allocation. As a result \Mone\ was not strategyproof. To attain strategyproofness, Mechanism \Mtwo\ uses CERI-based personalized pricing, where each agent's price vector used for their allocation depends only on the other agents' reported types rather than their own.
+
+{After instantiating a random grid, mechanism \Mtwo, (step 2) elicits agent types $\nagtypevec = (\nagtype^1, \nagtype^2, \ldots, \nagtype^{\numtypes })$.  However, subsequently in step 3, for every agent $i$, \Mtwo\ (a) computes the number $\nagtypevec_i$ of agents of type $t$ absent agent $i$; (b) approximates the vector $\nagtypevec_i$ of types by a grid point $\typeapprox_i$; (c) computes a personalized CERI for the economy defined by a vector $\mathbf{z_i}$ of types, identical budget distributions with a small support, and true capacities; and (step 5) allocates to agent $i$ according to their personalized CERI prices.}  
+
+
+
+Formally, the mechanism is the following.
+
+\begin{definition}[Mechanism \Mtwo] Let $\typeset$ denote the set of possible agent types, and let  $\numtypes  = |\typeset|$.
+
+\begin{enumerate}
+
+\item Let $\grid{\gridjump,\numtypes }$ be a random grid. 
+\item Elicit the agents' types, $\succ$. 
+\item For each agent $i$, do the following (where $N_{-i}$ denotes the set of agents excluding $i$): 
+\begin{enumerate}
+    \item Let $\nagtypevec_{-i} = (\nagtype_{-i}^1, \nagtype_{-i}^2, \ldots, \nagtype_{-i}^{\numtypes })$, where  $\nagtype_{-i}^t$ denotes the number of agents of type $t \in \typeset$ in $N_{-i}$.
+    \item Let $\typeapprox_{-i}$ be the minimal grid point that is coordinate-wise not less than $\nagtypevec_{-i}$. Formally, $\typeapprox_{-i} = \mathbf{u} \in \mathbf{G} :  \forall t, u^t$ is the minimal coordinate of $\mathbf{G}^t$ such that $u^t \geq \nagtype_{-i}^t$.
+    \item Compute a CERI for  $\mathcal{E}' = (\typeapprox_{-i}, \mathbf{c})$  with random budgets uniformly in $[1,\frac{\Delta}{\Delta-1}]$ and denote the price vector for this equilibrium by $\prices_{-i}$.
+    \item Allocate to agent $i$ his random demand  using the prices $\prices_{-i}$ and  budgets uniformly in $[1,\frac{\Delta}{\Delta-1}]$.
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+
+{Personalized pricing in \Mtwo\ can come at an efficiency and envy-freeness cost because there is some probability that in the overall allocation agents do not face the same price vector and their marginal rates of substitution are not equalized. In this case, we can no longer provide efficiency or envy-freeness guarantees in finite markets. However, our final result shows that personalized prices will converge with high probability in large markets.}
+
+\subsubsection*{Definitions of properties}
+
+
+
+We start by recalling the standard definition of strategyproofness.
+\begin{definition}
+    A mechanism $\Phi$ is strategyproof if for each agent $i$  and all $(\succ_i,\succ_i', \succ_{-i})$
+    $$\Phi(\succ_i,\succ_{-i})\succeq^{sd}_i \Phi(\succ'_i,\succ_{-i}).$$
+\end{definition}
+
+A mechanism is strategyproof if reporting one's type truthfully is a weakly dominant strategy for every agent. The truthtelling incentives in a strategyproof mechanism do not depend on the size of the market or on the beliefs about what other agents are reporting.
+
+
+
+Strategy-proofness entails a trade-off with efficiency and fairness. To formalize this, we introduce a weaker notion of efficiency, in comparison with the asymptotic ordinal efficiency defined in Definition~\ref{def:strongAE}.
+
+
+\begin{definition}
+     
+   A random mechanism $\Phi^{\samplespace}$ is { weak-asymptotically ordinally efficient}   if for every $\epsilon$, and discrete distribution of agent types $\typedist$, there exists $\nthresh$ such that for all $\capacities$ and $n \geq \nthresh$
+ $$
+ \mathbb{P}_{\outcome\sim \samplespace, \succ \sim  \typedist^n} (\Phi^\outcome\economy \text{ is ordinally  $\epsilon$-efficient})\ge 1-\epsilon. 
+ $$
+
+\end{definition}
+
+The above definition of asymptotic efficiency states that whenever preferences are independently drawn from any distribution, we can attain an ordinally $\epsilon$-efficient allocation with high probability in a large market.   The difference between this notion and  asymptotic efficiency (Definition~\ref{def:strongAE}) is that a mechanism that is weak-asymptotically ordinally efficient might have a realization of the external source of randomness that \emph{does not} produce an ordinally $\epsilon$-efficient allocation even in large market. Definition~\ref{def:strongAE}, on the other hand, requires that the condition hold for all realizations of external source of randomness $\outcome\in \samplespace$ rather than simply hold with high probability.
+
+
+
+We now give two definitions of our envy-freeness notions that are only required to hold in a large market. 
+
+
+
+
+\begin{definition}
+A randomized mechanism $\Phi^{\samplespace}$ is
+    \emph{asymptotically ordinally envy-free} if for every $\epsilon$, there exists an $\nthresh$ such that if $n\geq\nthresh$, then for all preference profiles $\succ$:
+$$
+\mathbb{P}_{\outcome\sim \samplespace}(\text{the allocation } \Phi^\outcome \economy\text{ is ordinally envy-free})
+\ge 1-\epsilon.
+$$
+\end{definition}
+
+
+\begin{definition}
+A randomized mechanism $\Phi^{\samplespace}$ is 
+    \emph{asymptotically ex-post EF1} if for every $\epsilon$, there exists $\nthresh$ such that if $n\geq\nthresh$, then for all preference profiles $\succ$:
+  $$
+\mathbb{P}_{\outcome\sim \samplespace}(\text{the allocation } \Phi^\outcome\economy \text{ is ex-post EF1})
+\ge 1-\epsilon.
+$$
+
+\end{definition}
+The above definitions state that a mechanism is asymptotically ordinally envy-free (resp. EF1) if we can attain an ordinally envy-free (resp. EF1) allocation with high probability in a large market. Note the dependence of both definitions on the external source of randomness similar to the definition of asymptotic efficiency.
+
+
+
+
+
+
+
+
+
+\begin{theorem}\label{thm:m2}
+Mechanism \Mtwo\ with  grid step size $\gridjump = \left\lfloor \numtypes \sqrt{n} \right\rfloor$ is strategyproof, asymptotically efficient, asymptotically ordinally envy-free and asymptotically ex-post EF1.
+\end{theorem}
+
+Before proving Theorem~\ref{thm:m2}, we require an additional lemma.
+
+\begin{lemma} \label{m2:2} Let $\epsilon>0$ and let $\typedist$ be a discrete type distribution. Let $\grid{\gridjump,\numtypes }$ be a random grid, where $\gridjump \geq \frac{2\tau}{\epsilon}$. Denote $\numtypes = |\support(\typedist)|$ and assume that $n \geq \nthresh$, where $\nthresh =  \frac{(8\numtypes )^2}{\epsilon^2\minp^2}$.  and let  $E = (\nagtypevec, \capacities)$ be  a random economy where $\nagtypevec~\sim \typedist^n$. Let  $\typeapprox_{-i}, i\in[n]$ be the points generated by \Mtwo.  Then with probability at least $1-\epsilon$,   there exists $\typeapprox$ such that $\forall i:  \typeapprox = \typeapprox_{-i}$, and  $ \nagtypevec \geq \left(1-\frac{\gridjump}{0.5\minp n}\right) \typeapprox$. 
+
+\end{lemma}
+
+
+\begin{proof}
+
+Let $\eventa$ denote the event that there exists $\typeapprox$ such that $\forall i:  \typeapprox = \typeapprox_{-i}$. $\eventa$ occurs if and only if
+for all $i,i', \typeapprox_{-i} = \typeapprox_{-i'}$.      Let $\nagtypevecbig = \{\nagtypevec_{-i}\}_{i=1}^{n}$. There are (at most) $2\numtypes $ distinct elements in $\nagtypevecbig$. For every $t \in [\numtypes ]$, let $\nagtype^t_g$ be such that for every $\nagtypevec \in \nagtypevecbig, \nagtype^t \in \{\nagtype^t_g, \nagtype^t_g + 1\} $. That is, $\nagtype^t_g$ is the smaller of the two possible values of $\nagtype^t$. As long as $\forall t \in [\numtypes ], \nagtype^t_g \notin \mathbf{G}^t$, for all $i,i', \typeapprox_{-i} = \typeapprox_{-i'}$.  For any $t \in [\numtypes ], \Pr[\nagtype^t_g \notin \mathbf{G}^t] = \frac{1}{\gridjump}$. Using the union bound, none of these events happens with probability at least $1-\frac{\numtypes }{\gridjump}$.
+     Therefore $\prob\left( \neg \eventa \right) \leq \frac{\numtypes }{\gridjump} \leq \frac{\epsilon}{2}$. 
+Combining this with Lemma~\ref{lem:usingchernoff} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:m2}]
+For any $\epsilon>0$, set $\nthresh = \frac{(8\numtypes )^2}{\epsilon^2\minp^2}$. 
+\begin{itemize}
+\item \emph{Strategyproofness}:
+The mechanism  is clearly strategyproof, as each agent's allocation does not depend on their declared type. 
+\item \emph{Weak asymptotic efficiency}: Similarly to the proof of Theorem~\ref{thm:m1},
+    plugging  $\gridjump = \gridjumplong$ into Lemma~\ref{m2:2}, gives that with probability at least $1-\epsilon$, all points $\typeapprox_{-i}$ generated by Mechanism \Mtwo\ will be identical and  $ \nagtypevec \geq \left(1-\epsilon\right) \typeapprox$ (where $\typeapprox$ is this common grid point). If this is the case, then by Lemma~\ref{lem:typediscrepancy},  \Mtwo\ is asymptotically efficient.%
+\item \emph{Asymptotic  envy-freeness and ex-post EF1}:  If all points $\typeapprox_{-i}$ generated by Mechanism \Mtwo\ are identical, then denoting by $\typeapprox$  this common grid point, the same CERI is computed for each agent by Mechanism \Mtwo. In this case, the allocation is envy-free and ex-post EF1  from Theorem~\ref{theo:envy}. As this happens with probability  at least $1-\epsilon$, the allocation is asymptotically envy-free and ex-post EF1.\qedhere
+\end{itemize}
+\end{proof}
+
+
+
+
+
+The choice of grid step size is also crucial in \Mtwo, but the tradeoff it captures here is distinct from the efficiency-strategyproofness tradeoff in \Mone. Since  \Mtwo\ is strategyproof, $\gridjump$ capture the tradeoffs in efficiency. There are two conditions to achieve ordinal efficiency: 1) agents must face the same prices that guide the allocation, and 2) the corresponding allocations must clear the market in expectation. If the grid step size $\gridjump$ is large, it is more likely that $\nagtypevec_{-i}$ will be the same for agents $i$ and, as a consequence, more likely that agents receive an allocation guided by the same prices. However, a larger $\gridjump$ increases the deviation from the true type distribution to its approximating grid point, introducing errors in market clearing. By carefully selecting $\gridjump$, \Mtwo\ balances this tradeoff. Note that, unlike \Mone, \Mtwo\ can only achieve asymptotic efficiency. The reason that \Mtwo\ cannot achieve stronger asymptotic efficiency  as in Definition~\ref{def:strongAE} is that  \Mtwo\ only ensures price convergence with high probability unlike \Mone\ that guarantees to allocate using a single CERI price vector regardless of random grid choice.
+
+}
+
+\newpage
+\section{CERI vs. ACEEI}
+\subsection{Existence of a CERI implies existence of an \aceei}\label{app:B}
+We first show that 
+the existence of a CERI implies the existence of an approximate competitive equilibrium from equal incomes (\aceei) with the same bound on the {excess} demand as in \citet{budish2011combinatorial}. In particular we show the following result.
+\begin{proposition}~\label{prop:budish}
+     For any CERI, there exists an ex-post implementation which has the excess demand bounded by  $\sqrt{\Delta m/2}$ in the $\ell^2$-norm.
+ \end{proposition}
+To show this, we use the following improved bound for the Shapley--Folkman theorem \citep{budish2020improved} in order to obtain an  \aceei. 
+\begin{lemma}[Theorem 3.1 in \citealp{budish2020improved}] \label{theo:bush} 
+If $S_1,\ldots,S_n$ are compact subsets of $\mathbf{R}^m$, if ${\bf c}\in conv(S_1+..+S_n)$, and $D$ is the maximum diameter of $S_i$, then there exists $\x_i\in S_i$ such that 
+    $$
+    ||{\bf c}-\sum_i \x_i||_{\ell_2} \le D\sqrt{m}/2.
+    $$
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{prop:budish}]
+Let $\randombudget{i}$ be a uniform distribution between $[1,1+\epsilon]$ for all agent $i$. 
+Let $\lottery{x}{1},..,\lottery{x}{n}$ and $\prices$ be a CERI.  Apply Lemma~\ref{theo:bush}, where $S_i$ is the convex hull of all realization of $\lottery{x}{i}$, and ${\bf c}$ is the capacity vector.  If all agents' acceptable bundles are of size at most $\Delta$, then the diameter of $S_i$ is at most $\sqrt{2\Delta}$. We obtain the existence of 
+$\x_i\in S_i$ such that $ ||{\bf c}-\sum_i \x_i||_2 \le \sqrt{\Delta m/2}.$ For each $\x_i\in S_i $, there is a realization $b_i$ of $\randombudget{\agent}$ such that 
+$\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\x_1,..,\x_n)$ corresponds to an ACEEI allocation in which the budget of each agent is perturbed by at most $\epsilon$.
+\end{proof}
+
+\subsection{The ACEEI mechanism is not ordinally efficient}\label{app:accei}  
+In Section~\ref{sec:relationship}, we argued that in the unit-demand setting the ACEEI mechanism coincides with the RSD. An example from \citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the ACEEI in multiunit-demand setting. In this example, the unique ACEEI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient.
+
+
+
+
+
+\begin{example}\label{ex:01}
+
+The economy consists of a single good with capacity of 20 units, and two identical agents. The only bundle that both agents prefer to the empty bundle has 100 units. In the convexified equilibrium, each agent is allocated a lottery over the empty bundle and the bundle containing 100 units.  
+
+ACEEI is a deterministic allocation that has excess demand bounded in the $\ell^2$-norm. In particular, the bound given by \citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\sqrt{Dm}/2$. This is generalized to the multiunit case in \citet{budish2020improved} as $D\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods.
+
+In this example, the diameter of the agents' choice set is 100, indicating an equilibrium where the $\ell^2$-norm of excess demand is at most $100/{2}=50$. If at least one agent receives the entire 100-unit bundle, the excess demand is 80. Consequently, the only allocation achieving the desired bound is the allocation in which agents receive nothing, which is not ordinally efficient.
+
+
+
+\end{example}
+
+\ignore{
+\begin{example} let $b\ge 3$, $n\ge 4$
+
+    $n$ agent labeled $1,..,n$; $n+1$ goods  labeled $g_0,g_1,..,g_n$. 
+    
+    $g_0$ has capacity of $(bn-2b-1)n$ and other  goods have capacity $b+1$. 
+    
+    
+    Agent $i$ is interested in 2 bundles in increasing order:   $\{g_0^{bn-2b},g_i^b\}$  $\prec_i$ $\{g_1^b,.., g_{i-1}^b, g_{i+1}^b,...,g_n^b\}$ 
+     the power indicates how many copies of the good.
+Notice the size of each bundle is $bn-b$.
+
+     
+ Easy to check that if agents consume the first bundle with prob $\frac{bn-2b-1}{bn-2b}$, the second with prob $\frac{1}{bn-2b}$, then market perfectly clear. One should be able to come up with prices so that this is equilibrium.
+
+
+Recall capacity of goods $g_0,..,g_n$ are
+$$(bn-2b-1)n,b+1,..,b+1$$
+Case 1: If all agents consume first bundle, then consumption is 
+$$(bn-2b)n,b,..,b \rightarrow \text{excess demand is } -n,1,..,1$$
+$$l_2\text{-norm is } \sqrt{n^2+n}$$
+
+case 2: If  agent 1 consumes the  better bundle, $\{g_2^b,..,g_n^b\}$ , then aggregate consumption is
+ $$(bn-2b)(n-1),0,2b,..,2b \rightarrow \text{excess demand is } (b-1)n-2b,b+1,1-b,..,1-b$$
+  $$l_2\text{-norm is about } (b-1)\sqrt{n^2+n}, \text{ when } n  \text{ is big}$$
+  
+case 3: If  agent 1,2 consume better bundle, then consumption is
+  $$(bn-2b)(n-2),b,b,3b,..,3b \text{ excess demand is } (2b-1)n-4b,1,1,1-2b,..,1-2b$$
+ $$l_2\text{-norm is about } (2b-1)\sqrt{n^2+n}, \text{ when } n  \text{ is big}$$
+
+
+If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than ACEEI bound \at{is that obvious from the three cases above?}. So the algorithm 
+end up with allocating the worse bundle to every one, which is not pareto optimal.
+\end{example}
+}

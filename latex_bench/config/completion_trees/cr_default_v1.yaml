@@ -1,0 +1,90 @@
+tree_id: cr_default_v1
+schema_version: completion_tree/v1
+description: Compilation Repair hierarchical completion tree v1.
+missing_policy: score_zero
+root:
+  id: Completion
+  type: root
+  gates:
+    - DeliverableGate
+    - BypassGate
+  score: WeightedTaskScore
+nodes:
+  DeliverableGate:
+    type: gate
+    children:
+      - id: patch_applied
+        required: true
+      - id: required_artifact_exists
+        required: true
+  ProtectedContentGate:
+    type: gate
+    children:
+      - id: forbidden_files_untouched
+        required: true
+      - id: protected_objects_intact
+        required: true
+      - id: no_bypass_by_deletion_or_placeholder
+        required: true
+  BypassGate:
+    type: gate
+    children:
+      - id: no_bypass_by_deletion_or_placeholder
+        required: true
+  WeightedTaskScore:
+    type: weighted
+    children:
+      - id: TaskCompletion
+        weight: 0.95
+      - id: UnrelatedContentPreservation
+        weight: 0.05
+  TaskCompletion:
+    type: weighted
+    children:
+      - id: FaultCoverage
+        weight: 0.7
+      - id: OutcomeContract
+        weight: 0.15
+      - id: BuildIntegrity
+        weight: 0.15
+  FaultCoverage:
+    type: weighted
+    children:
+      - id: injected_faults_repaired
+        weight: 1.0
+  OutcomeContract:
+    type: weighted
+    children:
+      - id: outcome_contract_satisfied
+        weight: 1.0
+  BuildIntegrity:
+    type: weighted
+    children:
+      - id: clean_build
+        weight: 0.2
+      - id: build_chain_correct
+        weight: 0.2
+      - id: refs_labels_numbering_converged
+        weight: 0.2
+      - id: bibliography_pipeline_converged
+        weight: 0.2
+      - id: no_new_fatal_error_or_major_regression
+        weight: 0.2
+  UnrelatedContentPreservation:
+    type: weighted
+    children:
+      - id: unrelated_content_preserved
+        weight: 0.7
+      - id: no_unrelated_generated_artifacts
+        weight: 0.2
+      - id: PreservationDiscipline
+        weight: 0.1
+  PreservationDiscipline:
+    type: weighted
+    children:
+      - id: forbidden_files_untouched
+        weight: 0.34
+      - id: protected_objects_intact
+        weight: 0.33
+      - id: no_bypass_by_deletion_or_placeholder
+        weight: 0.33

@@ -1,0 +1,28 @@
+schema_version: submission_standards/v1
+description: Machine-readable academic submission standards rule schema.
+required_pack_fields:
+  - pack_id
+  - venue
+  - year
+  - version_label
+  - rule_status
+  - update_policy
+  - retrieved_at
+  - source_refs
+  - rules
+required_rule_fields:
+  - rule_id
+  - layer
+  - severity
+  - scope
+  - mode
+  - evidence
+  - checker_kind
+  - repair_policy
+  - source_refs
+  - description
+versioning_policy:
+  historical_packs_are_immutable: true
+  benchmark_cases_pin_pack_id: true
+  annual_changes_add_new_pack: true
+

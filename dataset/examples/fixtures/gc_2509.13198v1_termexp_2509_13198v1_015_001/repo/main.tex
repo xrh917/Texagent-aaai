@@ -1,0 +1,195 @@
+    
+\documentclass[12pt]{amsart}
+\usepackage[margin=1.25in]{geometry}
+\usepackage[singlespacing]{setspace}
+\usepackage{xfrac}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage[font=smaller]{caption}
+\usepackage{tikz}
+\usetikzlibrary{patterns} %
+
+\pgfdeclarepatternformonly{wide vertical lines}{\pgfqpoint{-1pt}{-1pt}}{\pgfqpoint{10pt}{10pt}}{\pgfqpoint{2.5pt}{2.5pt}} %
+{
+  \pgfsetlinewidth{0.4pt}
+  \pgfpathmoveto{\pgfqpoint{0pt}{0pt}}
+  \pgfpathlineto{\pgfqpoint{0pt}{10pt}}
+  \pgfusepath{stroke}
+}
+\pgfdeclarepatternformonly{wide horizontal lines}{\pgfqpoint{-1pt}{-1pt}}{\pgfqpoint{10pt}{10pt}}{\pgfqpoint{2.5pt}{2.5pt}} %
+{
+  \pgfsetlinewidth{0.4pt}
+  \pgfpathmoveto{\pgfqpoint{0pt}{0pt}}
+  \pgfpathlineto{\pgfqpoint{10pt}{0pt}}
+  \pgfusepath{stroke}
+}
+
+\usepackage{amsthm}
+
+\usepackage{amsmath,amsfonts, amssymb}
+
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{subfigure}
+\usepackage{setspace}
+\usepackage[ruled]{algorithm2e} %
+\renewcommand{\algorithmcfname}{MECHANISM}
+\usepackage{etoolbox}
+\usepackage{bbm}
+\PassOptionsToPackage{hyphens}{url}
+
+
+\usepackage{hyperref}
+
+
+\hypersetup{
+     colorlinks=true,
+     linkcolor=blue,
+     filecolor=blue,
+     citecolor = blue,      
+     urlcolor=cyan,
+     }
+     
+     
+\usepackage[authoryear,sort]{natbib}
+ \bibpunct[, ]{(}{)}{,}{a}{}{,}%
+ \def\bibfont{\small}%
+ \def\bibsep{0pt}%
+ \def\bibhang{24pt}%
+ \def\newblock{\ }%
+ \def\BIBand{and}%
+
+
+\usepackage[normalem]{ulem}
+
+\usepackage{graphicx}
+\usepackage{color}
+
+\newtoggle{version}
+\toggletrue{version}
+
+
+
+
+
+\newtoggle{comments}
+\toggletrue{comments}
+
+
+
+
+
+
+
+
+\input{commands}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\title[Efficiency, Envy, and Incentives in Combinatorial Assignment]{Efficiency, Envy and Incentives \\ in Combinatorial Assignment}
+
+
+\author{Th\`anh Nguyen \and Alexander Teytelboym  \and Shai Vardi}
+\thanks{
+Nguyen: Daniels School of Business, Purdue University; {\tt nguye161@purdue.edu}.
+Teytelboym: Department of Economics, Institute for New Economic Thinking, and St.~Catherine's College, University of Oxford; {\tt alexander.teytelboym@economics.ox.ac.uk}.
+Vardi: Muma College of Business, University of South Florida; {\tt vardi@usf.edu}.\\
+An extended abstract of this paper appeared in the Proceedings of the 26th ACM Conference on Economics and Computation (EC'25). We are indebted to Aviad Rubinstein for the discussion that led to the conception of this paper. We are grateful to Eric Budish, Amrit Daswaney, Justin Hadad, Simon Jantschgi, Shengwu Li and Ludvig Sinander and many seminar participants at LBS, Monash, Columbia and Harvard for their terrific comments. 
+This project has received funding from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (grant agreement No.~949699). This material is based upon work supported by the National Science Foundation under Grant No. DMS-1928930 and by the Alfred P. Sloan Foundation under grant G-2021-16778, while Teytelboym was in residence at the Simons Laufer Mathematical Sciences Institute (formerly MSRI) in Berkeley, California, during the Fall 2023 semester.
+}
+
+
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+
+
+
+
+
+
+
+Ensuring efficiency and envy-freeness in allocating indivisible goods without money often requires randomization. However, existing combinatorial assignment mechanisms (for applications such as course allocation, food banks, and refugee resettlement) guarantee these properties either ex ante or ex post, but not both. We propose a new class of mechanisms based on Competitive Equilibrium from Random Incomes (CERI): Agents receive random token budgets and select optimal lotteries at competitive prices that clear markets in expectation. Our main insight is to let the CERI price vector guide all ex-post allocations. We show that all ordinally efficient allocations are CERI allocations, which can be implemented as lotteries over near-feasible Pareto-efficient outcomes. With identical budget distributions, CERI allocations are ordinally envy-free; with budget distributions on small supports, ex-post allocations are envy-free up to one good. Moreover, we design an asymptotically efficient implementation of CERI that satisfies a strong new non-manipulability property in large markets.
+
+\end{abstract}
+
+\onehalfspacing
+
+
+
+\newpage
+\section{Introduction}
+\input{intro.tex}
+
+\section{Model}\label{sec:model}
+\input{model.tex}
+
+
+\section{Competitive Equilibrium from Random Incomes}
+\label{sec:ceri}
+\input{efficiency}
+
+
+\input{envy-free}
+
+
+\section{The CERI mechanism and relationships to existing mechanisms}
+\label{sec:cerimech}
+\input{CERImech}
+
+\section{Incentive properties} %
+\label{sec:strategyproof}
+\input{SP}
+
+
+
+\section{Conclusion}\label{sec:conclusion}
+This paper has laid price-theoretic foundations for efficient combinatorial assignment.
+Our characterization of ordinally efficient allocations as CERI allocations provides valuable insights for comparing existing mechanisms and for constructing new ones. Our results illuminate the relationships between efficiency, envy-freeness and incentive compatibility in combinatorial assignment settings and suggest ways to manage the tradeoffs between them in market design. 
+
+There are many possible research directions. 
+The first direction is to theoretically explore other implementations of CERI that might strike a different balance between the objectives of market designers or to add new features to CERI. For example, one can imagine incorporating priorities into CERI \citep{kornbluth2021undergraduate}.
+The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \citet{othman2016complexity}, \citet{budish2017course} and \citet{budish2023practical} for such results for the CERI).
+The third direction would be to examine how CERI performs empirically relative to other mechanisms. For example, \citet{budish2012multi} empirically examined the Harvard Business School ``draft'' mechanism and pointed out its properties relative to RSD. %
+\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both CERI and BPS, these initial results suggest that CERI would perform well in practice.
+
+
+\newpage
+\appendix
+\renewcommand{\thelemma}{\thesection.\arabic{lemma}}
+\begin{center}
+{\bf \large APPENDIX}\\   
+\end{center}
+\vspace{0.4cm}
+\input{appendix}
+
+\newpage
+\bibliographystyle{chicago}
+\bibliography{ref}
+
+\end{document}

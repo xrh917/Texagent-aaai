@@ -1,0 +1,227 @@
+It remains to discuss the incentive properties of CERI mechanisms. To formally describe incentives in a large market, we fix the set $M$ of goods and the size $\Delta$ of the largest bundle,  increase the number of agents, but allow capacities and agents' preferences to be arbitrary.
+The \CERIU\ mechanism has already offered a strategyproof-in-the-large (SP-L) implementation of CERI (Theorem~\ref{thm:ceris}). However, SP-L only evaluates deviation incentives from an interim perspective: it merely requires that truthtelling be a best response to the empirical distribution of opponent types which must become exogenous to any given agent in a large market. 
+Another large-market incentive guarantee introduced by \cite{liu2016ordinal} requires that each agent find it approximately optimal to report their type truthfully in response to \emph{any realization} of other agents' reports.
+Denote by $\mathbb{P}_\mathbf{y}\left(\Phi_i(\capacities,\succ)\right)$ the probability that agent $i$ obtains (an acceptable) bundle $\mathbf{y}$ under the mechanism $\Phi$, when the reported preference profile is $\succ$ and the capacities are $\capacities$.
+In our setting with ordinal preferences, such a notion of \emph{asymptotic strategyproofness} is defined as follows.\footnote{Other existing notions of asymptotic strategyproofness are weaker as they are expressed in terms of von Neumann–Morgenstern utilities~\citep{kojima2010incentives,hatfield2018strategy,azevedo2019strategy}.}
+
+
+
+\begin{definition}\label{def:liu}
+A mechanism $\Phi$ is \emph{asymptotically strategyproof} if for every $\eta>0$, there exists $\nthresh$ such that if the number of agents is $n >\nthresh$, then for all agents $i$, preference profiles $\{\succ_i\}_{i=1}^n$, capacity vectors $\capacities$ and reports $\succ'_i$:
+$$
+\sum_{\mathbf{y}\succeq_i \mathbf{x}}\mathbb{P}_\mathbf{y}\left(\Phi_i(\capacities,(\succ_i,\succ_{-i}))\right)\geq \sum_{\mathbf{y}\succeq_i \mathbf{x}}\mathbb{P}_\mathbf{y}\left(\Phi_i(\capacities,(\succ'_i,\succ_{-i}))\right)-\eta \;\; \text{for all}\;\; \mathbf{x}\in\Psi_i.
+$$
+\end{definition}
+
+In words, asymptotic strategyproofness requires that every agent's lottery under truthtelling ``almost'' first-order stochastically dominates the lottery under any misreport in a large market.
+
+
+
+Asymptotic strategyproofness is strictly stronger than SP-L and indeed many mechanisms used in practice that are SP-L (such as uniform-price auctions and stable matching mechanisms) are not asymptotically strategyproof \citep[Section 3.3.2]{azevedo2019strategy}. 
+However, all notions of incentive compatibility in large markets (including SP-L and asymptotic strategyproofness) share a fundamental limitation: they bound misreporting incentives \emph{agent by agent} and merely assume that each agent is content with following an approximately optimal strategy. Such guarantees are not explicitly tied to how the mechanism is implemented and do not ensure that, with some probability, the mechanism is strategyproof. In fact, there is no guarantee that any positive fraction of the agents will find it optimal to report their preferences truthfully with any given probability. This is a significant shortcoming of existing incentive guarantees, since a mechanism’s outcomes may deviate substantially from theoretical predictions even if only a small fraction of agents misreport their preferences.
+To overcome this limitation of existing incentive guarantees, we will require a stronger property: we say that a mechanism is \emph{uniformly strategyproof} if the event that \emph{all} agents have a dominant strategy to report their types truthfully occurs with a high probability in a large market.
+
+In order to describe a uniformly strategyproof mechanism based on CERI, we will use an additional external source of randomness in the mechanism. In particular, let $\samplespace$ be a (finite) sample space, and for every outcome $\outcome\sim \samplespace$, let   $\Phi^\outcome$ be a direct mechanism. Define $\Phi^{\samplespace}$ to be the \emph{random mechanism} that  outputs $\Phi^\outcome$ with the same probability as drawing $\outcome$ from $\samplespace$. Therefore, $\mathbb{P}_{\outcome\sim \samplespace}\left(\Phi_i^\omega(\capacities,\succ)\right)$ denotes the lottery that agent $i$ obtains under the random mechanism $\Phi^\Omega$, when the reported preference profile is $\succ$, the capacities are $\capacities$ and the realization of the external source of randomness is $\omega$.
+The following definition formalizes our new guarantee for truthtelling incentives.
+
+\begin{definition}~\label{def:uniform}
+A random mechanism $\Phi^{\samplespace}$ is \emph{uniformly strategyproof} if for every $\epsilon>0$, there exists $\nthresh$ such that if the number of agents is $n >\nthresh$, then for all  preference profiles $\{\succ_i\}_{i=1}^n$ and capacity vectors $\capacities$, and reports $\succ'_i$:
+$$
+\mathbb{P}_{\outcome\sim \samplespace}(\Phi_i^\outcome(\capacities,(\succ_i,\succ_{-i}))\succeq^{sd}_i \Phi_i^\outcome(\capacities,(\succ'_i,\succ_{-i})) \text{ for all } i \text{ and } \succ_i' )\ge 1-\epsilon.
+$$
+
+\end{definition}
+
+Definition~\ref{def:uniform} of uniform strategyproofness is stronger than Definition~\ref{def:liu} of asymptotic strategyproofness in two ways. First, though less importantly, if a random mechanism is uniformly strategyproof, then for any agent $i$ and any preference profile $\succ_{-i}$ of the other agents, the probability that the lottery achieved by a misreport first-order stochastically dominates her lottery under truthtelling is at most $\epsilon$. This immediately implies that the error bound $\eta$ in Definition~\ref{def:liu} of asymptotic strategyproofness is bounded by $\epsilon$.
+Second, and more importantly, uniform strategyproofness ensures that with arbitrarily high probability the mechanism is strategyproof; that is, it is a dominant strategy for \emph{every agent} to be truthful in a large market. This immediately implies that any individual agent is better off by being truthful in a large market which is all that is required by Definition~\ref{def:liu}.
+Thus, uniform strategyproofness strictly strengthens both asymptotic strategyproofness and, \emph{a fortiori}, \mbox{SP-L}.
+
+
+
+
+
+
+
+\subsection{Random grid}
+We will now show how we can use CERI to implement a large-market mechanism that is uniformly strategyproof but nevertheless maintains the strong guarantees for efficiency and envy-freeness. 
+The key feature that allows the mechanism to achieve its desirable properties is an external source of randomness that we call a \emph{random grid}.
+In our next CERI implementation, we will approximate the reported type distribution by a nearby point on the grid. The intuitive reason for doing this is that with a sufficiently coarse grid, the likelihood of a single agent significantly altering the approximation to the grid is reduced, giving agents stronger incentives to report their types truthfully in a large market. On the other hand, the grid cannot be too coarse because in that case the grid point we use to approximate the type distribution might be too far from the true distribution, leading to an inefficient allocation.  
+Let $\tau\in \mathbb{Z}_{>0}$ denote the dimension and $\gridjump\in \mathbb{Z}_{>0}$ denote the step size.
+\begin{definition}\label{grid}
+The \emph{random grid} $\mathbf{G}(\gridjump, \tau)$ is defined as follows. First, for each coordinate $t \in \{1, \ldots, \tau\}$, draw a random point $z^t$ independently and uniformly from $\{1, \ldots, \gridjump\}$. Second, set
+\(
+\mathbf{G}^t = \{0, \, z^t, \, z^t + \gridjump, \, z^t + 2\gridjump, \ldots\}.
+\)
+The random grid is then:
+\[
+\mathbf{G}(\gridjump, \tau) \;=\; \mathbf{G}^1 \times \mathbf{G}^2 \times \cdots \times \mathbf{G}^\tau.
+\]
+\end{definition}
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+The random grid is instantiated in the $\tau$-dimensional type-space, where dimension $\tau$ is the number of agent types. Hence, a point on the grid represents the number of agents of each type. The step size $\lambda$ of the grid is key to trading off the properties of the mechanism: larger $\lambda$ can improve truthtelling incentives but can reduce efficiency. We note that if the grid were deterministic, certain type distributions would tend to be near the grid lines. In such cases, the choice of grid point for the approximation would become highly sensitive to the actions of a single agent. Choosing a random grid mitigates this problem and ensures that, for every type distribution, the probability of any single agent substantially altering the approximation in a large market is negligible.
+
+\subsection{\Mone\ mechanism}
+Our large-market mechanism, denoted \Mone, works as follows.\footnote{Pronounced ``cereal'' where ``L'' is for ``large market''.} First, it instantiates a random grid. It then elicits a vector of agent types $\nagtypevec = (\nagtype^1, \nagtype^2, \ldots, \nagtype^{\numtypes })$, where  $\nagtype^t$ denotes the number of agents of type $t$, and approximates $\nagtypevec$  by a grid point $\typeapprox$. The mechanism then computes a CERI on the economy defined by $\typeapprox$, by identical budget distributions with a small support, and by the true capacities, and then implements an ex-post allocation according to this CERI. For clarity, we use an alternative definition of an economy. Instead of $\mathcal{E} = \economy$, we define it using the capacities and a vector of agent types: $\mathcal{E} = \pseconomy$, where $\nagtypevec \in \mathbb{Z}^\numtypes $ is as above. 
+Formally, the mechanism is the following.
+
+
+
+
+
+\begin{definition}[\Mone~mechanism] Let $\mathcal{E} = \pseconomy$ denote the economy, let $\typeset$ denote the set of agent types, let  $\numtypes  = |\typeset|$, and let $\grid{\gridjump,\numtypes }$ be a random grid for some $\gridjump\in \mathbb{Z}_{>0}$.
+\begin{enumerate}
+\item[(i)] Fix each agent's budget distribution to be $\randombudget{\agent}\sim U[1,\frac{\Delta}{\Delta-1}]$.
+\item[(ii)] Elicit the agents' types. %
+Let $\nagtypevec = (\nagtype^1, \nagtype^2, \ldots, \nagtype^{\numtypes })$, where  $\nagtype^t$ denotes the number of agents of type $t \in \typeset$. Let $\typeapprox$ be the minimal grid point that is coordinate-wise at least  $\nagtypevec$. Formally, \\      
+    $\overline{\psi}^t=\min \{g \in G^t: g \geq \psi^t\}$ for each $t=1, \ldots, \tau$ and let $\typeapprox=\left(\overline{\psi}^1, \ldots, \overline{\psi}^\tau\right)$.
+    
+    \item[(iii)] Compute a CERI for   $\mathcal{E}' = \zeconomy$. %
+    \item[(iv)] 
+    Construct a $\Delta-1$-near feasible ex-post  implementation of this CERI (according to Theorem~\ref{theo:feasibility}).
+\end{enumerate}
+
+\end{definition}
+\Mone\ specifies two features of a CERI mechanism. First, like \CERIU, it sets agents' budget distributions to be identical and to have a small support. Second, \Mone\ approximates the type distribution using a random grid before calculating a CERI.
+Figure~\ref{fig:grid} illustrates how the random grid works in \Mone. %
+In this illustration, there are two types: $\tau=2$. We elicit agents' types $\nagtypevec = (\nagtype^1, \nagtype^2)$ and  then compute the minimal grid point $\typeapprox$ that, for each agent type $t$, is no smaller than the stated number of types, $\nagtype^t$. We then use these approximate type vector as an input in \Mone. %
+
+\begin{figure}[t]
+\smaller
+\begin{centering}
+\begin{tikzpicture}[scale=1.3]
+
+  \foreach \x in {0.6,1.6,...,5.6} {
+    \draw[thin, dotted] (\x,0) -- (\x,5.3);
+  }
+  \foreach \y in {0,1,...,5} {
+    \draw[thin, dotted] (0,\y+0.3) -- (5.6,\y+0.3);
+  }
+  \draw[-] (0,0) -- (5.6, 0);
+  \draw[-] (0,0) -- (0,5.3);
+
+  \node at (-0.1,-0.1) {0};
+  \node[rotate=90, above] at (-0.8,3) {number of agents of type 2};
+  \node[below] at (3,-0.4) {number of agents of type 1};
+
+  \draw[fill=gray] (2.8,3.9) circle[radius=0.06];
+  \node at (3.05,3.75) {$\nagtypevec$};
+
+  \iftoggle{version}{
+  \draw[fill=gray] (2.5,3.9) circle[radius=0.06];
+  \node at (2.2,3.75) {$\nagtypevec^{*}$};
+  \draw[fill=black] (2.6,4.3) circle[radius=0.06];
+  \node at (2.2,4.45) {$\typeapprox^{*}$};
+  }{}
+  
+  \draw[fill=black] (3.6,4.3) circle[radius=0.06];
+  \node at (3.75,4.45) {$\typeapprox$};
+
+
+  
+ 
+ \node at (0.6,-0.2) {$z^1 $};
+ \node at (-0.2,0.3) {$z^2 $};
+  \node at (1.6,-0.2) {$z^1 + $ $\gridjump$};
+  \node at (-0.4,1.3) {$z^2 + $ $\gridjump$};
+
+  \foreach \i in {2,3,...,5} {
+    \node at (\i + 0.6,-0.2) {$z^1 + $ \i $\gridjump$};
+    \node at (-0.4,\i+0.3) {$z^2 + $ \i $\gridjump$};
+    \foreach \x in {0,1,2,3,4,5} {
+        \foreach \y in {0,1,2,3,4,5} {
+        \filldraw (\x+0.6,\y+0.3) circle [radius=0.01];
+        }
+    }
+  }
+\end{tikzpicture}
+\caption{Example of a realization of a random grid $\mathbf{G}(\gridjump, \numtypes )$, where $\numtypes =2$, and the grid is seeded with the point $(z^1, z^2)$. Also depicted is the rounding used in Mechanism \Mone, where two  type vectors ($\psi$ and $\psi^*$) are approximated by two grid points ($\overline{\psi}$ and $\overline{\psi}^*$) respectively.} 
+\label{fig:grid}
+\end{centering}
+\end{figure}
+
+
+
+\subsection{Properties}\label{sec:asymproperties}
+
+
+Since \Mone~ approximates agents' preferences by the random grid, it will not in general be ordinally efficient. Nevertheless, we can guarantee efficiency properties of \Mone~ in large markets.
+In order to define notions of asymptotic efficiency, we will require the following two definitions of ex-ante and ex-post approximate efficiency. 
+
+
+
+
+
+
+
+\begin{definition}
+Given an economy $\mathcal{E} = \economy$,     a lottery allocation $\Tilde{\mathbf{X}}$ is  \emph{ordinally $\epsilon$-efficient} for $\mathcal{E}$ if there exists some $\capacities'$, $\capacities(1-\epsilon)\le \capacities'\le \capacities(1+\epsilon)$, such that $\Tilde{\mathbf{X}}$ is ordinally efficient for the economy $\mathcal{E}' = \alteconomy$.   
+\end{definition}
+
+Ordinal $\epsilon$-efficiency simply requires that an allocation be ordinally efficient in an economy with slightly relaxed capacities.
+Naturally, we also consider a definition of approximate ex-post efficiency. 
+\begin{definition}
+Given an economy $\mathcal{E} = \economy$,     a deterministic allocation ${\mathbf{X}}$ is  \emph{$(\kappa, \epsilon)$-ex-post  efficient} if there exists some $\capacities'$, $\capacities(1-\epsilon)\le \capacities'\le \capacities(1+\epsilon)$, such that ${\mathbf{X}}$ is $\kappa$-ex-post  efficient for the economy $\mathcal{E}' = \alteconomy$.  \end{definition}
+
+A $(\kappa, \epsilon)$-ex-post efficient allocation relaxes capacities in two ways: by a multiplicative factor of $1\pm \epsilon$ and by an additive error of at most $\kappa$. As above, we will show that the additive error $\kappa$ is bounded by the maximum bundle size minus one. Hence, in large markets, the additive error is negligible relative to capacities and can be absorbed into the multiplicative error. 
+
+
+
+We can now define our two notions of \emph{asymptotic efficiency}, one from the ex-ante perspective and the other from the ex-post perspective. Let $\typedist$ be the (discrete) distribution of agents' types, and let $\typedist^n$ denote the distribution of preference profiles for $n$ agents drawn i.i.d.\ from $\typedist$.
+
+
+
+\begin{definition}\label{def:strongAE}
+ A random mechanism $\Phi^{\samplespace}$ is  \emph{asymptotically {ordinally} efficient} if for every $\epsilon$, and distribution $\typedist$ of agent types, there exists $\nthresh$ such that for all $\capacities$ and $n > \nthresh$  
+ $$
+ \prob_{\succ \sim  \typedist^n} (\Phi^\outcome\economy \text{ is ordinally  $\epsilon$-efficient})\ge 1-\epsilon  \text{ for all } \outcome\sim \samplespace.
+ $$
+ \end{definition}
+
+ \begin{definition}
+A random mechanism $\Phi^{\samplespace}$ is \emph{asymptotically $\kappa$-ex-post efficient} if for every $\epsilon$, and distribution $\typedist$ of agent types, there exists $\nthresh$ such that for all $\capacities$ and $n > \nthresh$ 
+$$
+ \prob_{\succ \sim  \typedist^n}(\text{all allocations produced by } \Phi^\outcome \text{ are } (\kappa, \epsilon)\text{-ex-post efficient}) \ge 1-\epsilon \;\;  \text{ for all } \outcome\sim \samplespace.
+ $$
+         
+\end{definition}
+
+
+In an asymptotically  ordinally/$\kappa$-ex-post efficient mechanism, the ex-ante/ex-post allocation is guaranteed to be ordinally $\epsilon$-/($\kappa,\epsilon)$-ex-post efficient with an arbitrarily high probability when the market is sufficiently large. Note that the probability bound has to hold in \emph{all} outcomes of the random grid.
+
+
+  
+  
+ 
+
+
+
+
+
+As the agents' budget distributions are identical and meet the requirements of Theorem~\ref{theo:envy}, \Mone~is ordinally envy-free and ex-post EF1 despite the approximation of types by the random grid. In addition, \Mone~is uniformly  strategyproof  and asymptotically efficient from ex-ante and ex-post perspectives as the following result shows.
+
+
+\begin{theorem}[\Mone]\label{thm:m1}
+The \Mone~mechanism with random grid step size $\mbox{$\gridjump = \left\lfloor\numtypes \sqrt{n} \right\rfloor$}$ is (i) uniformly  strategyproof, (ii) asymptotically ordinally efficient,  (iii) asymptotically $\Delta-1$-ex-post efficient,  (iv) ordinally envy-free and (v) ex-post EF1.
+\end{theorem}
+The proof is in Appendix~\ref{proof:thm1}.  
+The choice of the random grid step size $\gridjump$ is crucial as $\gridjump$ represents a trade-off between efficiency and strategyproofness. When the grid step size $\gridjump$ is set to 1, \Mone\ coincides with \CERIU\. In this case, \Mone\ is ordinally efficient in a market of any size, but it cannot be guaranteed to be uniformly strategyproof.
+A larger $\gridjump$ reduces the probability of an agent having a significant influence on the grid point and, consequently, on equilibrium prices, {thereby increasing truthtelling incentives}. 
+However, a larger $\gridjump$ also corresponds to a larger error in the approximation of the true type distribution, leading to a less efficient allocation. As Theorem~\ref{thm:m1} shows, in a large market, one can {carefully} choose a grid step size to achieve a high probability of both minimizing the influence of individual agents on the grid and ensuring an asymptotically ordinally efficient allocation.
+
+
+
+

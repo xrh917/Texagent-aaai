@@ -1,0 +1,89 @@
+family: content_generation
+completion_tree_id: cg_default_v1
+subtypes:
+  - id: cg_repo_grounded_artifact_insertion
+    family: content_generation
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [workspace_edit_checker, target_file_checker, forbidden_file_edit_checker, insertion_anchor_checker, required_fields_checker, structure_checker, success_conditions_checker, latex_compile_checker, llm_judge]
+    spec_text: |
+      [任务定义] 在真实论文仓库的指定结构槽位中生成并插入 repo-grounded artifact，例如公式、算法、表格、定义、figure stub 或结果段落。
+      [边界] 不是孤立 snippet generation；生成内容必须使用仓库已有宏、术语、label/cite 风格和上下文变量，并插入到既有论文结构中。
+      [分类] 这是 CG 默认生成 subtype；forward generation、structured reverse reconstruction、artifact-family continuation 和 corruption repair 只能作为 case_family/source-state 元数据，不再作为 subtype。
+      [难点] L3 可要求读取多个 tex/bib/sty 文件、理解局部 slot、跨段证据和 appendix/main text 关系，生成内容同时满足结构、语义、引用和编译约束。
+      [造题规则] 脚本必须确定 target_file、插入 anchor、artifact_forms、generation_targets、repo evidence、protected ranges 和可检查 rubric；public prompt 公开槽位和高层内容目标，但不得发布 exact label、完整公式变量清单、完整 eqref 列表、表格行答案或 reference diff。
+      [评测规则] workspace edit、target file、anchor、公开结构、LaTeX build 和 LLM grounding 审核均通过，且 forbidden scope 未被修改；hidden literals 只能作为 judge/rubric evidence，不应成为 public prompt。
+    critical_rules:
+      - id: repo_grounded_anchor_respected
+        levels: [L1, L2, L3]
+        expr: insertion_anchor_checker.passed == true
+        on_fail: record
+      - id: repo_grounded_content_valid
+        levels: [L1, L2, L3]
+        expr: success_conditions_checker.passed == true
+        on_fail: record
+  - id: cg_constraint_dense_latex_generation
+    family: content_generation
+    levels: [L2, L3]
+    judge_mode: script+llm
+    required_checkers: [workspace_edit_checker, target_file_checker, forbidden_file_edit_checker, insertion_anchor_checker, required_fields_checker, structure_checker, success_conditions_checker, latex_compile_checker, llm_judge]
+    spec_text: |
+      [任务定义] 根据 solver 可见的完整内容契约，在真实论文仓库的指定位置生成复杂、可编辑且符合局部风格的 LaTeX artifact，例如分组表格、算法或多行数学块。
+      [边界] 题面必须公开 artifact 中应出现的数据、文字、逻辑关系和读者可见约束；不要求 solver 猜测 hidden scientific facts，也不公开 reference LaTeX 源码或逐命令实现配方。
+      [分类] reverse reconstruction、forward generation 等仍由 case_family 表示；本 subtype 区分的是 TeXpert-style 的公开完整语义契约和 constraint-dense LaTeX 实现能力。
+      [难点] 难度来自多个相互耦合的 LaTeX 约束，例如多层表头、分组/跨行单元格、特殊字符、caption/label、局部 booktabs 风格、可编辑性、版面适配、插入位置与最小修改范围，而不是隐藏判题点。
+      [造题规则] public prompt 必须覆盖 evaluator 使用的全部语义要求，可直接列出完整行/单元格、算法步骤或数学条件；脚本仍需记录结构化 contract、reference implementation、protected scope 和可检查 success conditions。不得把 exact gold LaTeX、reference diff 或命令级答案放入题面。
+      [评测规则] 只评公开题面要求；脚本负责 scope、anchor、字段/结构、风格约束和编译，LLM 仅判断脚本难以覆盖的语义等价实现，不得引入隐藏要求。
+    critical_rules:
+      - id: constraint_dense_anchor_respected
+        levels: [L2, L3]
+        expr: insertion_anchor_checker.passed == true
+        on_fail: score_zero
+      - id: constraint_dense_public_contract_satisfied
+        levels: [L2, L3]
+        expr: success_conditions_checker.passed == true
+        on_fail: score_zero
+      - id: constraint_dense_compiles
+        levels: [L2, L3]
+        expr: latex_compile_checker.passed == true
+        on_fail: score_zero
+  - id: cg_others
+    family: content_generation
+    levels: [L1, L2, L3]
+    judge_mode: script+llm
+    required_checkers: [workspace_edit_checker, target_file_checker, forbidden_file_edit_checker, required_fields_checker, structure_checker, success_conditions_checker, latex_compile_checker, llm_judge]
+    spec_text: |
+      [任务定义] 汇总低频但有效的内容生成任务，包括跨语言本地化、正文或数学表达生成、视觉公式或表格重建，以及原生 TikZ 图生成。
+      [边界] Others 是 paper-level taxonomy 的汇总标签，不会抹去 case-level 任务契约；每个案例仍通过 generation_targets、artifact_forms、可见输入和 success conditions 指定自己的实际目标。
+      [难点] 案例可要求语义忠实、数学等价、可编辑结构、视觉输入恢复或原生图形生成，并同时保持仓库已有内容、引用和局部风格。
+      [造题规则] 脚本必须记录具体生成目标、目标文件、允许修改范围、必要证据和可检查验收条件；public prompt 必须公开任务目标，但不得泄露 reference diff 或 exact gold LaTeX。
+      [评测规则] 使用案例自己的目标文件、结构、成功条件、构建和 LLM 语义检查；本地化、公式/表格和 TikZ 专项要求继续由 case-level metadata 与 evaluator 路由触发。
+    critical_rules:
+      - id: others_requirements_satisfied
+        levels: [L1, L2, L3]
+        expr: success_conditions_checker.passed == true
+        on_fail: score_zero
+      - id: others_semantics_valid
+        levels: [L1, L2, L3]
+        expr: llm_judge.passed == true
+        on_fail: score_zero
+  - id: cg_visual_reconstruction
+    family: content_generation
+    levels: [L1, L2, L3]
+    judge_mode: script
+    required_checkers: [workspace_edit_checker, target_file_checker, forbidden_file_edit_checker, latex_compile_checker]
+    spec_text: |
+      [任务定义] 从 solver 可见的固定视觉 crop 重建可编辑 LaTeX，并插入真实论文仓库指定的 target file 与前后 anchor 之间。
+      [边界] 图片是唯一的 artifact 内容参考；不得使用 includegraphics、截图或不可编辑占位符替代重建。视觉答案的官方分数来自 gold PDF 的固定页、固定 DPI、固定 crop 像素相似度。
+      [难点] L2/L3 可包含 algorithm、复杂公式、表格或 TikZ 结构，以及论文现有宏、字体、间距和局部排版风格。
+      [造题规则] 必须由脚本应用 reference diff、编译初始状态和 gold、生成 reference_image、固定 pdf_page/dpi/crop_box，并记录完整 visual authoring receipt；public prompt 只给图片、目标文件、subsection 和前后 anchor，不泄露 gold LaTeX。
+      [评测规则] source contract、allowed scope、编译和固定 crop 渲染是硬门；通过后直接返回 foreground_pixel_similarity，不调用通用 CG LLM judge 或 insertion-anchor 语义树。
+    critical_rules:
+      - id: visual_gold_source_contract
+        levels: [L1, L2, L3]
+        expr: workspace_edit_checker.passed == true
+        on_fail: score_zero
+      - id: visual_gold_compiles
+        levels: [L1, L2, L3]
+        expr: latex_compile_checker.passed == true
+        on_fail: score_zero

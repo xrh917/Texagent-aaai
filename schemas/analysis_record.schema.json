@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/texagentbench/analysis_record.schema.json",
+  "title": "TexAgentBench analysis record",
+  "type": "object",
+  "required": [
+    "repository_id",
+    "case_id",
+    "family",
+    "agent_scaffold",
+    "model",
+    "condition",
+    "run_id",
+    "completion"
+  ],
+  "properties": {
+    "repository_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "family": {"type": "string", "minLength": 1},
+    "agent_scaffold": {"type": "string", "minLength": 1},
+    "model": {"type": "string", "minLength": 1},
+    "condition": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "completion": {"type": "number", "minimum": 0, "maximum": 1}
+  },
+  "additionalProperties": true
+}

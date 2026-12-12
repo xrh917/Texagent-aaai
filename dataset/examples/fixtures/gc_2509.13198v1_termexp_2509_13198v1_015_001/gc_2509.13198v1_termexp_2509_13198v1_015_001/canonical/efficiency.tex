@@ -1,0 +1,175 @@
+We first describe our novel equilibrium concept.
+Consider a random variable $\randombudget{}\ge 0$ which we call a \emph{random income}.  For any agent $\agent$,  price vector $\prices \ge 0$ and random income $\randombudget{\agent}$, define the following random variable
+\begin{equation}\label{eq:xhat}
+\optbundle{\agent}(\prices,\randombudget{\agent}) := \left\{\max_{\succ_{\agent}} \{\gallocv{}:  \gallocv{} \in \choices_{\agent} \text{ and } \prices\cdot \gallocv{} \leq \budget{\agent} \} \;\; \middle| \;\;  \budget{\agent}\sim \randombudget{\agent} \right\} .
+\end{equation}
+ We call $\optbundle{\agent}(\prices,\randombudget{\agent})$ the \emph{random demand} of the  agent $\agent$. The realizations of $\optbundle{\agent}$ are the   optimal bundles for agent $\agent$ at prices $\prices$ when $\agent$'s budget is drawn from the distribution $\randombudget{\agent}$. 
+Denote agent $i$'s \emph{expected demand} by $\expect{\optbundle{\agent}(\prices,\randombudget{\agent})}$, where the expectation is over $\randombudget{\agent}$.  %
+
+
+Using this definition, our equilibrium concept is intuitive: when each agent receives what they demand given their random incomes, the markets for all goods clear exactly in expectation.
+  
+
+
+\begin{definition}Given  an economy $\mathcal{E}=\economy$  and a profile of random incomes, \label{def:ceri} $(\randombudget{1},\ldots,\randombudget{\nagents})$,  the prices $\prices = (\price{1},\ldots,\price{\ngoods})$ and the lottery allocation $ \lottery{X}{}=(\lottery{x}{1},..,\lottery{x}{n})$ comprise a \emph{competitive equilibrium from random incomes} (CERI) if %
+ 
+\begin{enumerate}%
+\item[(i)]  $\lottery{x}{i}=\mathcal{X}_i(\prices,\randombudget{i})$ for each $i$, and
+\item[(ii)] $\sum_{\agent \in \agentset} \expect{\lottery{x}{i}}_\good \le \supply{\good}$ for every good $\good$, with equality whenever $\price{\good}>0$.
+ \end{enumerate}  
+\end{definition}
+We refer to a lottery allocation $\lottery{X}{}$ as a \emph{CERI allocation} if there exists a price vector such that, together with $\lottery{X}{}$, it forms a CERI. Similarly, a price vector is called \emph{CERI prices} if it corresponds to the price vector of a CERI. In Section~\ref{sec:cerimech}, we define a \emph{CERI mechanism}, which explicitly describes how the concept of CERI can be used in an allocation mechanism.
+
+A CERI allocation is a profile of independent lotteries over acceptable bundles.
+In order to make such an allocation economically meaningful, we must ensure that this lottery allocation can be implemented as a lottery over ex-post allocations.
+
+\begin{definition}\label{def:implementation}
+Given  an economy $\mathcal{E}=\economy$  and a profile of random incomes,  $(\randombudget{1},\ldots,\randombudget{\nagents})$, and a CERI $(\prices,\lottery{X}{})$, a lottery $\{\mathbf{X}^{\mathbf{w}} \; | \;\mathbf{w} =(w_1,..,w_n) \sim  \mathcal{W} \}$ over allocations is an \emph{ex-post implementation} of the CERI if
+\begin{enumerate}
+\item $\mathcal{W}$ is a joint income distribution over $\mathbb{R}^n$ for which each marginal distribution in coordinate~$i$ coincides with $\randombudget{i}$, and
+\item in each supporting allocation $\mathbf{X}^{\mathbf{w}}:= (x^\mathbf{w}_1,..,x^\mathbf{w}_n)$ we have that $
+x^\mathbf{w}_i:= \max_{\succ_{\agent}} \{\gallocv{}:  \gallocv{} \in \choices_{\agent} \text{ and } \prices\cdot \gallocv{} \leq w_i \}$ for all $i$. 
+\end{enumerate}
+
+\end{definition}
+
+An ex-post implementation of a CERI is a joint distribution over incomes (in which the marginals coincide with the agents' budget distributions) supported by a set of ex-post allocations in which every agent gets their most preferred bundle under CERI prices.  This definition entails one of the key conceptual contributions of the paper: the allocations in the support of any ex-post implementation are governed by a single CERI price vector.
+
+We call an ex-post implementation of a CERI \emph{feasible} if all supporting allocations are feasible, i.e., $\sum_{i=1}^n x_i^\mathbf{w} \leq \supplyvector$; in this case, each $\mathbf{X}^{\mathbf{w}}$ is a competitive equilibrium allocation with deterministic incomes $\mathbf{w}$ and supported by the CERI price vector $\prices$. When agents have unit demand, a feasible ex-post implementation of the CERI always exists by the Birkhoff--von Neumann Theorem \citep{birkhoff1946tres,vonneumann1953assignment}.
+ Unfortunately, due to the presence of combinatorial demand, in general it is impossible to implement a lottery allocation over feasible ex-post allocations (no matter which prices they are supported by). The reason is intuitive: the joint distribution of incomes $\mathcal{D}$ might allow several agents to independently draw a large budget and demand the same desirable bundle that cannot be provided by the designer.
+We therefore allow the designer to relax the capacity of any good in any ex-post allocation by a small amount in order to achieve approximate implementability.
+
+\begin{definition}\label{def:nearimplementation}
+Given  an economy $\mathcal{E}=\economy$  and a profile of random incomes,  $(\randombudget{1},\ldots,\randombudget{\nagents})$, and a CERI $(\prices,\lottery{X}{})$, we say that an ex-post implementation $\mbox{$ \{\mathbf{X}^\mathbf{w} \;|\; \mathbf{w}\sim\mathcal{W} \}$}$ is \emph{$\kappa$-near-feasible} if all supporting allocations $ (x^\mathbf{w}_1,..,x^\mathbf{w}_n)$ satisfy
+$$
+\sum_{i=1}^n x^\mathbf{w}_i \le  \supplyvector +\kappa\cdot {\bf 1}.\footnote{Note that the definition of $\kappa$-near-feasible allocations only relaxes the upper bound, but does not impose a lower bound. It is straightforward to adapt this definition and the results to include a lower bound. See footnote~\ref{fn:lowerbound}.}
+$$
+
+\end{definition}
+To illustrate the definitions of CERI, exact ex-post implementation and $\kappa$-near-feasible ex-post implementation, consider the following example.
+\begin{example}
+Consider two unit-demand agents $\{1,2\}$ and two goods $\{a,b\}$. Both agents have the same preference ordering: $\{a\} \succ_{1,2} \{b\}$. Each agent's random income is either $(\$1\, \text{w.p.}\, \frac{1}{2}, \$2\, \text{w.p.}\, \frac{1}{2})$.  A CERI in this economy has prices $(p_a,p_b)=(2,1)$. Each agent receives each good w.p. $\frac{1}{2}$.  There are both feasible and near-feasible implementations of this CERI. One ex-post implementation occurs when the joint income distribution is $(\$1, \$2)$ w.p. $\frac{1}{2}$ and $(\$2, \$1)$  w.p. $\frac{1}{2}$, leading to ex-post allocations $(b, a)$ and $(a, b)$, respectively (where, e.g., $a$ denotes a unit-vector in coordinate of good $a$.).
+
+Another joint income distribution is $(\$1, \$1)$ w.p. $\frac{1}{2}$ and $(\$2, \$2)$ w.p. $\frac{1}{2}$, yielding ex-post allocations $(b, b)$ and $(a, a)$. This is not an exactly feasible ex-post implementation of the CERI, but it is a 1-near-feasible ex-post implementation. 
+\end{example}
+
+
+
+
+
+
+
+
+
+
+\subsection*{Existence and Implementability}
+A CERI is not guaranteed to exist for all profiles of budget distributions (e.g., when budgets are deterministic). Nonetheless, we establish that a CERI always exists when the budget distributions are continuous.
+
+\begin{theorem}[Existence]\label{theo:exist}
+Given  an economy $\mathcal{E}=\economy$  and a profile of random incomes,  $(\randombudget{1},\ldots,\randombudget{\nagents})$,  if $\randombudget{i}$  %
+is continuous on its domain for all $i \in \agentset$, %
+then a CERI exists.
+\end{theorem} 
+
+The crucial observation in the proof of Theorem~\ref{theo:exist} is that with continuous income distributions, random demand is continuous in the lottery space. This allows us to apply a standard fixed-point argument.
+
+
+For discrete distributions of agents' budgets, however, a CERI might not exist. Yet, we can slightly perturb the budget profile so that a CERI exists. Specifically, for any discrete budget distribution $\mathcal{B}_i$, we can replace each mass $\rho$ with a uniform distribution on $[\rho, \rho + \epsilon]$ for any $\epsilon > 0$. The resulting profile of budget distributions will have cumulative distribution functions that are continuous, and therefore, a CERI will exist under the new profile.
+
+Next, we discuss ex-post implementation of CERI. In general, there is no exact ex-post implementation of a CERI allocation. %
+However, if the designer can relax the supply of any good by one less than the size of the largest bundle, any CERI allocation be near-feasibly implemented.   
+
+\begin{theorem}[Implementability]\label{theo:feasibility}
+    Fix an economy $\mathcal{E} = \economy$, and a profile of random incomes,  $(\randombudget{1},\ldots,\randombudget{\nagents})$. 
+    If the maximum size of an acceptable bundle is $\Delta$, then any CERI has a $\Delta-1$-near feasible ex-post implementation.\footnote{\label{fn:lowerbound} Using methods from \cite{nguyen2021delta}, it is straightforward to show that if a symmetric lower bound were introduced in Definition~\ref{def:nearimplementation} of $\kappa$-near-feasibility then the feasibility error on both bounds of the ex-post implementation would double.}
+\end{theorem}
+The proof of Theorem~\ref{theo:feasibility} applies a generalization of the Birkhoff--von Neumann theorem due to \citet{nguyen2016assignment} and works as follows.
+For each agent $i$, given any realization of the random demand, we can construct a conditional income distribution under which the agent’s consumption matches the realization. Since the marginals of the lottery over near-feasible ex-post allocations coincide with the random demand for each agent $i$, the marginals of the corresponding joint income distribution also coincide with $\randombudget{\agent}$ for all $\agent$. 
+
+Two properties of the near-feasibility bound in Theorem~\ref{theo:feasibility} are worth emphasizing. First, the bound is tight. For example, when  $\Delta=1$ we recover the Birkhoff--von Neumann theorem.
+Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\Delta-1$.\footnote{By contrast, the $\ell^2$-norm near-feasibility bound for ACEEI depends on the market size \citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}
+
+
+
+
+
+\ignore{
+A CERI specifies a lottery for each agent, but it does not require that all these lotteries can be simultaneously realized as a lottery over feasible allocations. In fact,  ordinally efficient allocations might not realizable over feasible deterministic allocations. However, we will now show that any ordinally efficient allocation (and hence any CERI allocation) can be approximately realized over ex-post efficient allocations.
+
+We first introduce our notion of approximate ex-post efficiency.
+
+
+
+
+
+\begin{definition}\label{def:deltaeff}Given an economy $\mathcal{E} = \economy$, 
+    a deterministic allocation $\allocs$ is $\Delta$-ex-post efficient if there exists $\supplyvector'\le \supplyvector +\Delta\cdot {\bf 1}$, such that $\allocs$ is Pareto-efficient with respect to $\supplyvector'$.
+\end{definition}
+
+In words, $\Delta$-ex-post efficiency requires that when the supply of each good is relaxed by at most $\Delta$, the allocation is Pareto-efficient. The following result gives a tight condition on the realizability of ordinally efficient allocations.
+
+
+\begin{theorem}\label{theo:feasibility} Fix an economy $\mathcal{E} = \economy$.
+If the maximum bundle is of size at most $\Delta$, then any ordinally efficient random allocation is realizable over $(\Delta-1)$-ex-post efficient allocations.
+
+\end{theorem}
+ 
+
+\begin{proof}
+Let $\lottery{X}{}$ be an ordinally efficient random allocation, established as equivalent to CERI. Let $\prices^*$ be the equilibrium price for this allocation. When realized as a lottery over deterministic allocations, each realized allocation corresponds to the realization of random budgets. Agents then consume their optimal bundle under the realized budget and price $\prices^*$. Let $\supplyvector'$ be the corresponding aggregate consumption; this deterministic allocation is CE with respect to $\supplyvector'$. Therefore, the realized allocation is ex-post efficient with respect to $\supplyvector'$.
+
+We use the following result in \citet[Theorem 2.1]{nguyen2016assignment} :
+\begin{quote}
+    Any feasible random allocation with respect to $\supplyvector$ can be realized through deterministic allocations that are feasible 
+    with respect to $\supplyvector + (\Delta-1) \cdot {\bf 1}$.
+\end{quote}
+As a consequence, we can construct $\lottery{X}{}$ such that each realized aggregate consumption satisfies $\supplyvector' \le \supplyvector + (\Delta-1) \cdot {\bf 1}$. This allows us to derive the desired result.
+ \end{proof}
+
+Note that the bound in  Theorem~\ref{theo:feasibility}  is tight. For example, when  $\Delta=1$ we recover the Birkhoff-von Neumann theorem.
+
+}
+
+
+
+\subsection*{Efficiency} We now analyze the efficiency properties of CERI both from the ex-ante and ex-post perspectives. We begin with the definition of ordinal efficiency.
+\begin{definition}[\citeauthor{bogomolnaia2001new}, \citeyear{bogomolnaia2001new}]
+Given an economy $\mathcal{E} = \economy$, a feasible lottery  allocation $\lottery{X}{}= (\lottery{x}{1},..,\lottery{x}{n})$  is \emph{ordinally efficient} if there does not exist another 
+feasible  random  lottery allocation $\lottery{Y}{}= (\lottery{y}{1},..,\lottery{y}{n})$ such that 
+$\lottery{y}{i} \succeq^{sd}_i \lottery{x}{i}$ for all $i$, and for at least for one agent the inequality is strict.
+\end{definition}
+A key result of our paper is that CERI characterizes ordinally efficient outcomes thereby  
+\begin{theorem}[Characterization and Welfare Theorems]
+\label{thm:characterization}
+Given an economy $\mbox{$\mathcal{E} = \economy$}$, an allocation $\lottery{X}{}$ is ordinally efficient  if and only if there exists a profile of random incomes $(\randombudget{1},\ldots,\randombudget{\nagents})$ for which $\lottery{X}{}$ is a CERI allocation.  
+
+\end{theorem}
+
+The key insight in the proof lies in the requirement that for an allocation to be supported by a CERI, there must exist a price vector $\mathbf{p}$ such that, for every agent $i$, if the probability of consuming a bundle $\mathbf{x}$ is positive, then for every bundle $\mathbf{y} \succ_i \mathbf{x}$, the cost of $\mathbf{y}$ must be strictly greater than the cost of $\mathbf{x}$. Otherwise, agent $i$ would be better off consuming $\mathbf{y}$ instead of $\mathbf{x}$. Conversely, if such a price vector exists, it is possible to construct random budgets for the agents so that each lottery allocation precisely corresponds to the optimal consumption under the random budget.
+
+Note that CERI prices can be scaled to ensure that the cost difference between bundles $\mathbf{y}$ and $\mathbf{x}$ is at least 1. Consequently, a lottery allocation can be sustained by a CERI if and only if there exists a price vector $\mathbf{p} \geq 0$ such that
+ $$\prices \cdot (\y-\x)\ge 1 \text{ for every } \y\succ_i \x \text{ and } \prob(\tilde{\mathbf{x}}_i=\x)>0. $$ 
+
+Therefore, the presence of a price vector $\mathbf{p}$ satisfying the given conditions can be expressed as a solution to a linear program. Farkas' lemma offers a characterization for the existence of such a solution through the dual of the linear program.  We show that the dual condition precisely captures the criterion for the allocation to be ordinally efficient.
+
+ We now consider whether the allocations in the ex-post implementation of CERI are Pareto-efficient. As Theorem~\ref{theo:feasibility} showed ex-post implementations of CERI are only near-feasible in general. The following definition adapts Pareto efficiency to take into account the near-feasibility of allocations.
+
+\begin{definition}\label{def:deltaeff}Given an economy $\mathcal{E} = \economy$, 
+    a deterministic allocation $\allocs$ is \emph{$\kappa$-ex-post efficient} if there exists $\supplyvector'\le \supplyvector +\kappa\cdot {\bf 1}$, such that $\allocs$ is Pareto-efficient with respect to $\supplyvector'$.
+\end{definition}
+
+In words, $\kappa$-ex-post efficiency requires that when the supply of each good is relaxed by at most $\kappa$, the allocation is Pareto-efficient.
+Each allocation in the CERI ex-post implementation corresponds to a competitive equilibrium under a particular realization of budgets and adjusted capacities. By the First Welfare Theorem, such a competitive equilibrium is Pareto-efficient with respect to the adjusted capacities. This logic is summarized in the following result.
+
+
+
+\begin{theorem}[Ex-post efficiency]\label{theo:expostefficiency}
+    All deterministic allocations in a $\Delta-1$-near feasible ex-post implementation of a CERI are $\Delta-1$-ex-post efficient.  
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{theo:feasibility}, every CERI has a $\Delta-1$-near-feasible ex-post implementation.
+Using Definitions~\ref{def:implementation} and~\ref{def:nearimplementation}, note that each allocation in this ex-post implementation is a competitive equilibrium allocation with adjusted capacities. Therefore, by the First Welfare Theorem, each allocation is Pareto-efficient with respect to these adjusted capacities and hence $\Delta-1$-ex-post efficient.
+\end{proof}
+
+If the designer wished to ensure that the capacities are never violated ex-post, she can progressively reduce capacities, find a CERI and then check whether the allocations in the ex-post implementation violate the capacities. Theorem~\ref{theo:feasibility} and~\ref{theo:expostefficiency} guarantee can such preliminary capacity reductions never have to exceed $\Delta-1$ for any good.

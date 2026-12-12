@@ -1,0 +1,34 @@
+tree_id: gcs_citation_diagnosis_v1
+schema_version: completion_tree/v1
+description: Citation diagnosis scoring with complete-audit high-score eligibility.
+missing_policy: score_zero
+root:
+  id: Completion
+  type: root
+  gates:
+    - AnswerValidGate
+  score: CappedCitationDiagnosisScore
+nodes:
+  AnswerValidGate:
+    type: gate
+    children:
+      - id: output_json_valid
+        required: true
+      - id: repo_unchanged
+        required: true
+  CappedCitationDiagnosisScore:
+    type: minimum
+    children:
+      - id: CitationDiagnosisScore
+      - id: citation_diagnosis_quality_cap
+  CitationDiagnosisScore:
+    type: weighted
+    children:
+      - id: all_required_citations_checked
+        weight: 0.25
+      - id: true_errors_identified
+        weight: 0.30
+      - id: evidence_and_recommendation_correct
+        weight: 0.25
+      - id: correct_citations_not_false_flagged
+        weight: 0.20

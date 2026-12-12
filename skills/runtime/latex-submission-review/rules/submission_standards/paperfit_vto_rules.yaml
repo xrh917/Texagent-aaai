@@ -1,0 +1,192 @@
+schema_version: submission_standards_rules/v1
+rules:
+  - rule_id: paperfit_vto.A1_widow_orphan
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images]
+    checker_kind: hybrid
+    repair_policy: prevent_or_repair_widow_orphan_lines_without_semantic_deletion
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Page images should not contain widow or orphan lines, or extremely short paragraph tails that visibly break reading flow.
+  - rule_id: paperfit_vto.A2_trailing_whitespace
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images]
+    checker_kind: hybrid
+    repair_policy: rebalance_floats_or_local_spacing_without_deleting_content
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Final pages or object pages should not contain large unexplained trailing whitespace beyond the submission layout tolerance.
+  - rule_id: paperfit_vto.A3_page_budget_violation
+    layer: visual_layout_quality
+    severity: fatal
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [rendered_pdf, source_text]
+    checker_kind: hybrid
+    repair_policy: preserve_content_and_report_if_page_budget_cannot_be_met
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: The rendered paper should satisfy the target page budget without deleting protected scientific content.
+  - rule_id: paperfit_vto.A4_unbalanced_column_heights
+    layer: visual_layout_quality
+    severity: minor
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images]
+    checker_kind: script
+    repair_policy: balance_two_column_terminal_pages_with_local_layout_controls
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Two-column terminal pages should not have visibly unbalanced column bottoms beyond normal tolerance.
+  - rule_id: paperfit_vto.A5_intra_column_vertical_void
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, build_log]
+    checker_kind: hybrid
+    repair_policy: localize_float_or_break_source_owner_and_close_column_void
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Two-column pages should not contain a large vertical void inside one column while the adjacent column continues with dense content.
+  - rule_id: paperfit_vto.A6_abrupt_density_shift
+    layer: visual_layout_quality
+    severity: minor
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images]
+    checker_kind: hybrid
+    repair_policy: smooth_local_density_changes_after_identifying_layout_owner
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Adjacent page regions should not show abrupt density changes caused by avoidable layout controls or float disruption.
+  - rule_id: paperfit_vto.B1_float_reference_distance
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: keep_floats_near_first_reference_without_crossing_protected_boundaries
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Figures and tables should not appear far from their first textual reference unless the target template makes that unavoidable.
+  - rule_id: paperfit_vto.B2_float_width_mismatch
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: adapt_float_width_to_target_column_or_text_width_without_brutal_scaling
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Figures and tables should use the target column or text width appropriately and should not be tiny, clipped, or over-wide.
+  - rule_id: paperfit_vto.B3_float_clustering
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images]
+    checker_kind: hybrid
+    repair_policy: separate_or_reflow_clustered_floats_while_preserving_caption_object_pairs
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Multiple floats should not be stacked, collided, or clustered so tightly that captions, tables, or reading flow become ambiguous.
+  - rule_id: paperfit_vto.B4_float_page_orphaning
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images]
+    checker_kind: hybrid
+    repair_policy: avoid_orphan_float_pages_and_preserve_bibliography_boundary
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Floats should not be stranded on isolated pages or split across page boundaries in a way that harms readability.
+  - rule_id: paperfit_vto.C1_inconsistent_table_font_sizes
+    layer: visual_layout_quality
+    severity: minor
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: normalize_table_typography_without_resizebox_or_scalebox_defaulting
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Tables should not show inconsistent font sizes caused by ad hoc scaling, tiny fonts, or mixed table construction styles.
+  - rule_id: paperfit_vto.C2_inconsistent_figure_quality
+    layer: visual_layout_quality
+    severity: minor
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, package_tree]
+    checker_kind: hybrid
+    repair_policy: use_available_high_quality_assets_without_fabricating_figures
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Figures should not differ sharply in resolution, scaling, or visual style due to avoidable template migration mistakes.
+  - rule_id: paperfit_vto.C3_inconsistent_caption_format
+    layer: visual_layout_quality
+    severity: minor
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: follow_target_template_caption_style_without_rewriting_caption_semantics
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Figure and table captions should follow the target template style consistently without changing caption meaning.
+  - rule_id: paperfit_vto.D1_overfull_hbox
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, build_log]
+    checker_kind: script
+    repair_policy: repair_visible_overfull_or_report_source_line_and_attempt
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Severe overfull hbox diagnostics or visible horizontal protrusions must be repaired or reported with source owner and attempt evidence.
+  - rule_id: paperfit_vto.D2_unbroken_long_equation
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: break_or_align_long_equations_without_changing_formula_semantics
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Long equations should not protrude, collide, or remain unbroken after template migration.
+  - rule_id: paperfit_vto.D3_url_or_identifier_overflow
+    layer: visual_layout_quality
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, build_log, source_text]
+    checker_kind: hybrid
+    repair_policy: enable_safe_url_or_identifier_breaking_without_hiding_warnings
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: URLs, code identifiers, and long tokens should not overflow columns or page margins.
+  - rule_id: paperfit_vto.E1_cross_template_float_size_mismatch
+    layer: visual_layout_quality
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [rendered_pdf, page_images, source_text]
+    checker_kind: hybrid
+    repair_policy: adapt_float_sizing_to_target_template_columns_and_float_types
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Cross-template migration must adapt one-column, two-column, figure star, table star, and width settings to the target template.
+  - rule_id: paperfit_vto.E2_page_budget_mismatch
+    layer: visual_layout_quality
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready]
+    evidence: [rendered_pdf, source_text]
+    checker_kind: hybrid
+    repair_policy: satisfy_target_page_budget_without_deleting_protected_content
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Template migration must account for target page-budget changes instead of silently exceeding or underfilling the required format.
+  - rule_id: paperfit_vto.E3_template_specific_macro_compatibility
+    layer: visual_layout_quality
+    severity: fatal
+    scope: [template_migration, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [source_text, build_log, rendered_pdf]
+    checker_kind: script
+    repair_policy: migrate_source_template_macros_instead_of_masking_them_with_shims
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Source-template macros, endmatter controls, and compatibility shims must be migrated or removed rather than hidden behind fake definitions.

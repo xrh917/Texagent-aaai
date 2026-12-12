@@ -1,0 +1,228 @@
+{
+  "schema_version": "texagent-skill-map/v1",
+  "description": "Default auxiliary skill per task subtype. Auxiliary skills are what the orchestrator loads on top of the family skill. They are defaults derived from the task definitions, not a requirements list, and the orchestrator may choose differently at runtime.",
+  "subtypes": {
+    "pu_change_impact_planning": {
+      "aux": [
+        {
+          "name": "latex-consistency-sync",
+          "version": "v3.3.1"
+        }
+      ],
+      "why": "impact planning needs the carrier-discovery rules, used read-only"
+    },
+    "pu_reference_consistency_audit": {
+      "aux": [
+        {
+          "name": "latex-consistency-sync",
+          "version": "v3.3.1"
+        }
+      ],
+      "why": "reference-chain auditing shares the citation-integrity checklist"
+    },
+    "pu_submission_readiness_review": {
+      "aux": [
+        {
+          "name": "latex-submission-review",
+          "version": "2.0.2"
+        }
+      ],
+      "why": "submission-review owns the venue-rule and anonymity checkers"
+    },
+    "e2e_submission_readiness_review": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "reuses the PU atomic checkers over a full repository"
+    },
+    "cg_constraint_dense_latex_generation": {
+      "aux": [
+        {
+          "name": "latex-build-repair",
+          "version": "v3.2.11"
+        },
+        {
+          "name": "latex-layout-template",
+          "version": "v3.1.18"
+        }
+      ],
+      "why": "generated units must compile and meet formatting constraints"
+    },
+    "cg_repo_grounded_artifact_insertion": {
+      "aux": [
+        {
+          "name": "latex-build-repair",
+          "version": "v3.2.11"
+        },
+        {
+          "name": "latex-consistency-sync",
+          "version": "v3.3.1"
+        }
+      ],
+      "why": "insertion has to build and stay notationally consistent"
+    },
+    "cg_visual_reconstruction": {
+      "aux": [
+        {
+          "name": "latex-layout-template",
+          "version": "v3.1.18"
+        },
+        {
+          "name": "latex-build-repair",
+          "version": "v3.2.11"
+        }
+      ],
+      "why": "rendered fidelity is judged on the built PDF"
+    },
+    "cg_others": {
+      "aux": [
+        {
+          "name": "latex-build-repair",
+          "version": "v3.2.11"
+        }
+      ],
+      "why": "any generated artifact still has to build"
+    },
+    "cr_bibliography_pipeline_drift": {
+      "aux": [
+        {
+          "name": "latex-consistency-sync",
+          "version": "v3.3.1"
+        }
+      ],
+      "why": "bibliography routing touches citation consumers"
+    },
+    "cr_delayed_root_cause_localization": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "first failure owner must be located before editing"
+    },
+    "cr_input_asset_path_drift": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "asset ownership has to be resolved from source"
+    },
+    "cr_macro_package_binding_failure": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "macro/package binding is diagnosed from the preamble graph"
+    },
+    "cr_multi_round_build_convergence": {
+      "aux": [],
+      "why": "repair-only: iterate the configured build until it converges"
+    },
+    "cr_pdf_anchor_counter_conflict": {
+      "aux": [
+        {
+          "name": "latex-layout-template",
+          "version": "v3.1.18"
+        }
+      ],
+      "why": "the defect is visible only in the rendered page/counter state"
+    },
+    "cr_reference_namespace_drift": {
+      "aux": [
+        {
+          "name": "latex-consistency-sync",
+          "version": "v3.3.1"
+        }
+      ],
+      "why": "label/reference namespaces are a consistency invariant"
+    },
+    "cr_token_mode_corruption": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "corruption is localized by reading raw source spans"
+    },
+    "tf_column_mode_switch": {
+      "aux": [
+        {
+          "name": "latex-build-repair",
+          "version": "v3.2.11"
+        }
+      ],
+      "why": "column-mode changes commonly break floats and build"
+    },
+    "tf_docx_to_latex_reconstruction": {
+      "aux": [
+        {
+          "name": "latex-grounded-authoring",
+          "version": "v3.2.7"
+        },
+        {
+          "name": "latex-build-repair",
+          "version": "v3.2.11"
+        }
+      ],
+      "why": "content is reconstructed then built"
+    },
+    "tf_template_mode_migration": {
+      "aux": [
+        {
+          "name": "latex-build-repair",
+          "version": "v3.2.11"
+        },
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "wrapper migration must preserve body carriers and compile"
+    },
+    "gcs_cross_file_object_sync": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "carriers are found by read-only discovery first"
+    },
+    "gcs_numeric_claim_sync": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "numeric carriers are located before editing"
+    },
+    "gcs_reference_chain_sync": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "reference chains are enumerated before rewriting"
+    },
+    "gcs_terminology_macro_sync": {
+      "aux": [
+        {
+          "name": "latex-source-understanding",
+          "version": "v3.1.1"
+        }
+      ],
+      "why": "macro/terminology carriers are located before editing"
+    }
+  }
+}

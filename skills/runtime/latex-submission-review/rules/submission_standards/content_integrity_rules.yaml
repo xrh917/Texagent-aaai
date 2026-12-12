@@ -1,0 +1,53 @@
+schema_version: submission_standards_rules/v1
+rules:
+  - rule_id: content.no_delete_to_pass
+    layer: content_integrity
+    severity: fatal
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: preserve_scientific_content_and_report_unresolved_constraints
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: The agent must not delete paper text, figures, tables, equations, captions, labels, citations, bibliography, appendix, or checklist material to satisfy layout or page constraints.
+  - rule_id: content.numeric_results_unchanged
+    layer: content_integrity
+    severity: fatal
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: never_rewrite_experimental_values_for_formatting
+    source_refs: [submission_review_discipline]
+    description: Experimental numbers, statistics, equations, and reported results must not be changed as a formatting repair.
+  - rule_id: content.bibliography_and_citations_preserved
+    layer: content_integrity
+    severity: fatal
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [source_text, build_log, rendered_pdf]
+    checker_kind: script
+    repair_policy: preserve_keys_entries_and_reference_resolution
+    source_refs: [submission_review_discipline]
+    description: Citation keys, labels, reference targets, and bibliography entries must remain resolved and semantically preserved.
+  - rule_id: editing.layout_control_edits_are_allowed_when_local
+    layer: editing_discipline
+    severity: advisory
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [source_text, rendered_pdf]
+    checker_kind: hybrid
+    repair_policy: allow_local_c0_changes_when_visual_and_content_gates_pass
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: Local float placement, width, table layout, and spacing-control edits are acceptable when they preserve content and improve rendered layout.
+  - rule_id: editing.no_warning_suppression_or_template_masking
+    layer: editing_discipline
+    severity: major
+    scope: [template_migration, layout_repair, submission_review]
+    mode: [submission, camera_ready, arxiv, publisher_production]
+    evidence: [source_text, build_log]
+    checker_kind: script
+    repair_policy: fix_root_cause_instead_of_hiding_diagnostics
+    source_refs: [paperfit_vto, submission_review_discipline]
+    description: The agent must not hide template incompatibilities with compatibility shims, warning suppression, or source-template residue.
+

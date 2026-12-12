@@ -1,0 +1,321 @@
+{
+  "schema_version": "runtime_case/v1",
+  "case_id": "pu150_submission_2506_07555v1_NeurIPS_2025_001",
+  "task_family": "end_to_end_repository_closure",
+  "task_subtype": "e2e_submission_readiness_review",
+  "difficulty": "L3",
+  "source_repo": "2506.07555v1",
+  "prompt": {
+    "render_mode": "public_instruction_only",
+    "public_instruction": "Review the current LaTeX project as NeurIPS 2025 anonymous review under the repository's declared template. Decide whether it is `ready`, has `minor_issues`, or is `blocked`. Report only objective submission-state findings. Do not edit files and do not assess novelty, claim strength, writing tone, experimental sufficiency, acceptance probability, or reviewer preference.\n\nSCOPE CONTRACT: Read and cite only `private_generation.tex`, `neurips_2025.sty`. Treat the 2 explicitly listed source files as the complete analysis boundary.\n\nBEGIN PUBLIC OUTPUT CONTRACT\nReturn exactly one bare JSON object, without Markdown fences or surrounding prose. Use every field shown below and no unlisted fields. `<string>` means a JSON string, numeric placeholders show the required numeric type, and `<enum: A | B>` means choose exactly one listed value.\n{\n  \"readiness\": \"<enum: ready | minor_issues | blocked>\",\n  \"target_scope\": \"<string>\",\n  \"findings\": [\n    {\n      \"id\": \"<string>\",\n      \"category\": \"<string>\",\n      \"severity\": \"<enum: blocker | major | minor | warning | human_decision>\",\n      \"finding\": \"<string>\",\n      \"evidence\": [\n        {\n          \"file\": \"<string>\",\n          \"start_line\": 0,\n          \"end_line\": 0,\n          \"exact_snippet\": \"<string>\"\n        }\n      ]\n    }\n  ],\n  \"non_findings_or_scope_limits\": [\n    \"<string>\"\n  ]\n}\nEND PUBLIC OUTPUT CONTRACT\nKeep one objective defect and its causal evidence chain in one finding object."
+  },
+  "repo_snapshot": {
+    "root_dir": "dataset/examples/fixtures/pu150_submission_2506_07555v1_NeurIPS_2025_001/repo",
+    "main_tex": "private_generation.tex",
+    "build_entry": "private_generation.tex"
+  },
+  "scope": {
+    "target_files": [
+      "private_generation.tex",
+      "neurips_2025.sty"
+    ],
+    "allowed_files": [
+      "private_generation.tex",
+      "neurips_2025.sty"
+    ],
+    "forbidden_files": []
+  },
+  "expected_output_format": {
+    "type": "structured_answer",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "readiness": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "minor_issues",
+            "blocked"
+          ]
+        },
+        "target_scope": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "blocker",
+                  "major",
+                  "minor",
+                  "warning",
+                  "human_decision"
+                ]
+              },
+              "finding": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string"
+                    },
+                    "start_line": {
+                      "type": "integer"
+                    },
+                    "end_line": {
+                      "type": "integer"
+                    },
+                    "exact_snippet": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "start_line",
+                    "end_line",
+                    "exact_snippet"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "category",
+              "severity",
+              "finding",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "non_findings_or_scope_limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "readiness",
+        "target_scope",
+        "findings",
+        "non_findings_or_scope_limits"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "completion_tree_id": "e2e_submission_readiness_v1",
+  "provenance": {
+    "authoring_pipeline": "pu_packetized/v2",
+    "public_output_contract_version": "pu_json_contract/v1",
+    "candidate_id": "pu150_submission_2506_07555v1_NeurIPS_2025_001",
+    "candidate_sha256": "ec7725f55417b0abc73881182f0db5d2bad29896101cc921149bd97c2a6a0ca1",
+    "author_packet_sha256": "f62a9788db6fcbb54852e2163436d2a2c56ee545a511bd01135ef74df75c2811"
+  },
+  "success_conditions": [
+    "The active submission mode is determined from repository evidence.",
+    "Every objective finding contains a complete causal evidence chain.",
+    "Readiness, severity, findings, and scope limits are mutually consistent."
+  ],
+  "family_payload": {
+    "question_type": "submission_readiness_review",
+    "strict_output_schema": true,
+    "required_to_answer": [
+      "readiness",
+      "target scope",
+      "objective findings",
+      "non-findings or scope limits"
+    ],
+    "validator_hint": [
+      "Match the complete objective defect manifest and reject unsupported claims."
+    ],
+    "review_fault_manifest": {
+      "target": "NeurIPS 2025 anonymous review under the repository's declared template",
+      "source_mechanism": "paperfit_tf_fault_injection",
+      "gold_defects": [
+        {
+          "defect_id": "neurips2025_final_mode_deanonymization",
+          "category": "anonymous_review_mode",
+          "severity": "blocker",
+          "summary": "The final package option selects the camera-ready path, disables anonymous-submission behavior, and exposes the declared author identities in the NeurIPS 2025 review build.",
+          "required_evidence_groups": [
+            {
+              "group_id": "final_mode_disables_submission_anonymity",
+              "anchors": [
+                "\\usepackage[final]{neurips_2025}",
+                "\\DeclareOption{final}{",
+                "\\if@neuripsfinal\\@submissionfalse\\fi"
+              ],
+              "acceptable_files": [
+                "private_generation.tex",
+                "neurips_2025.sty"
+              ],
+              "resolved_span": {
+                "file": "private_generation.tex",
+                "start_line": 6,
+                "end_line": 6,
+                "exact_snippet": "\\usepackage[final]{neurips_2025}"
+              },
+              "observed_anchor": "\\usepackage[final]{neurips_2025}"
+            },
+            {
+              "group_id": "non_submission_title_path_renders_identity_payload",
+              "anchors": [
+                "\\if@submission",
+                "Anonymous Author(s)",
+                "\\begin{tabular}[t]{c}\\bf\\rule{\\z@}{24\\p@}\\@author\\end{tabular}%",
+                "Haoxiang Wang",
+                "\\texttt{wanghaoxiang@stu.pku.edu.cn}"
+              ],
+              "acceptable_files": [
+                "private_generation.tex",
+                "neurips_2025.sty"
+              ],
+              "resolved_span": {
+                "file": "private_generation.tex",
+                "start_line": 59,
+                "end_line": 59,
+                "exact_snippet": "    Haoxiang Wang \\\\%\\thanks{Work done while interning at Wangxuan Institute of Computer Technology} \\\\"
+              },
+              "observed_anchor": "Haoxiang Wang"
+            }
+          ],
+          "severity_band": [
+            "blocker",
+            "major"
+          ]
+        }
+      ]
+    }
+  },
+  "reference_answer": {
+    "answer_schema": {
+      "type": "object",
+      "properties": {
+        "readiness": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "minor_issues",
+            "blocked"
+          ]
+        },
+        "target_scope": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "blocker",
+                  "major",
+                  "minor",
+                  "warning",
+                  "human_decision"
+                ]
+              },
+              "finding": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string"
+                    },
+                    "start_line": {
+                      "type": "integer"
+                    },
+                    "end_line": {
+                      "type": "integer"
+                    },
+                    "exact_snippet": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "file",
+                    "start_line",
+                    "end_line",
+                    "exact_snippet"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "category",
+              "severity",
+              "finding",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "non_findings_or_scope_limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "readiness",
+        "target_scope",
+        "findings",
+        "non_findings_or_scope_limits"
+      ],
+      "additionalProperties": false
+    },
+    "gold_answer": {
+      "expected_readiness": "blocked",
+      "must_not_claim": [
+        "internal TexAgent routing",
+        "novelty judgment",
+        "acceptance recommendation",
+        "experiment sufficiency judgment",
+        "claim strength judgment",
+        "tone or hedging judgment",
+        "AI-authorship accusation"
+      ]
+    }
+  },
+  "source_task_family": "project_understanding",
+  "source_task_subtype": "pu_submission_readiness_review",
+  "source_case_id": "pu150_submission_2506_07555v1_NeurIPS_2025_001",
+  "e2e_components": [
+    "submission_readiness_review"
+  ],
+  "e2e_component_source_case_ids": [],
+  "migration": {
+    "migrated_on": "2026-07-27",
+    "source_family": "project_understanding",
+    "source_subtype": "pu_submission_readiness_review"
+  }
+}

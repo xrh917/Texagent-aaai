@@ -1,0 +1,1005 @@
+{
+  "allowed_edit_scope": {
+    "allowed_files": [
+      "CERImech.tex",
+      "appendix.tex",
+      "commands.tex",
+      "efficiency.tex",
+      "envy-free.tex",
+      "intro.tex",
+      "main.tex"
+    ],
+    "forbidden_files": [
+      "SP.tex",
+      "model.tex"
+    ],
+    "target_files": [
+      "CERImech.tex",
+      "appendix.tex",
+      "commands.tex",
+      "efficiency.tex",
+      "envy-free.tex",
+      "intro.tex",
+      "main.tex"
+    ]
+  },
+  "case_id": "gc_2509.13198v1_termexp_2509_13198v1_015_001",
+  "completion_tree_id": "gcs_default_v1",
+  "contract_mode": "explicit",
+  "data_preserve_targets": [
+    {
+      "anchor": "  \\node at (5.7,0.6) {\\small $\\equiv$ CERI};",
+      "file": "CERImech.tex",
+      "line": 30,
+      "text": "  \\node at (5.7,0.6) {\\small $\\equiv$ CERI};",
+      "text_any_of": [
+        "  \\node at (5.7,0.6) {\\small $\\equiv$ CERI};"
+      ]
+    },
+    {
+      "anchor": "The properties described in the previous section allow us to define a range of mechanisms that imple",
+      "file": "CERImech.tex",
+      "line": 57,
+      "text": "The properties described in the previous section allow us to define a range of mechanisms that implement a CERI. Abstractly, a \\emph{CERI mechanism} maps an economy to a CERI allocation. Concretely, a CERI mechanism consists of the following steps: ",
+      "text_any_of": [
+        "The properties described in the previous section allow us to define a range of mechanisms that implement a CERI. Abstractly, a \\emph{CERI mechanism} maps an economy to a CERI allocation. Concretely, a CERI mechanism consists of the following steps: "
+      ]
+    },
+    {
+      "anchor": "\\item[(iii)] compute a CERI, and ",
+      "file": "CERImech.tex",
+      "line": 61,
+      "text": "\\item[(iii)] compute a CERI, and ",
+      "text_any_of": [
+        "\\item[(iii)] compute a CERI, and "
+      ]
+    }
+  ],
+  "data_sync_targets": [
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "CERImech.tex",
+      "kind": "terminology_entity",
+      "line": 33,
+      "new_text": "  \\node[blue!70!black] at (1.1,2.3) {ACEEI};",
+      "new_text_any_of": [
+        "  \\node[blue!70!black] at (1.1,2.3) {ACEEI};"
+      ],
+      "old_text": "  \\node[blue!70!black] at (1.1,2.3) {CERI};"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "CERImech.tex",
+      "kind": "terminology_entity",
+      "line": 50,
+      "new_text": "\\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %",
+      "new_text_any_of": [
+        "\\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %"
+      ],
+      "old_text": "\\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. CERI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "CERImech.tex",
+      "kind": "terminology_entity",
+      "line": 51,
+      "new_text": "ACEEI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \\CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier.",
+      "new_text_any_of": [
+        "ACEEI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \\CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier."
+      ],
+      "old_text": "CERI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \\CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "CERImech.tex",
+      "kind": "terminology_entity",
+      "line": 99,
+      "new_text": "\\subsubsection*{Relationship to ACEEI}",
+      "new_text_any_of": [
+        "\\subsubsection*{Relationship to ACEEI}"
+      ],
+      "old_text": "\\subsubsection*{Relationship to CERI}"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "CERImech.tex",
+      "kind": "terminology_entity",
+      "line": 100,
+      "new_text": "The ACEEI mechanism is approximately ex-post efficient and ex-post envy-free up to one good.",
+      "new_text_any_of": [
+        "The ACEEI mechanism is approximately ex-post efficient and ex-post envy-free up to one good."
+      ],
+      "old_text": "The CERI mechanism is approximately ex-post efficient and ex-post envy-free up to one good."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "CERImech.tex",
+      "kind": "terminology_entity",
+      "line": 101,
+      "new_text": "However, similarly to the RSD, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the ACEEI mechanism coincides with the RSD. To see this, consider Example~\\ref{example:Bogo} again.  In the ACEEI mechanism \\cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the ACEEI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the ACEEI mechanism is not ordinally efficient. In Appendix~\\ref{app:accei}, we give another example of the ordinal inefficiency of the ACEEI mechanism in the multiunit-demand setting and in Appendix~\\ref{app:B} we show that the existence of a CERI implies the existence of an ACEEI.",
+      "new_text_any_of": [
+        "However, similarly to the RSD, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the ACEEI mechanism coincides with the RSD. To see this, consider Example~\\ref{example:Bogo} again.  In the ACEEI mechanism \\cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the ACEEI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the ACEEI mechanism is not ordinally efficient. In Appendix~\\ref{app:accei}, we give another example of the ordinal inefficiency of the ACEEI mechanism in the multiunit-demand setting and in Appendix~\\ref{app:B} we show that the existence of a CERI implies the existence of an ACEEI."
+      ],
+      "old_text": "However, similarly to the RSD, the CERI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the CERI mechanism coincides with the RSD. To see this, consider Example~\\ref{example:Bogo} again.  In the CERI mechanism \\cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the CERI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the CERI mechanism is not ordinally efficient. In Appendix~\\ref{app:accei}, we give another example of the ordinal inefficiency of the CERI mechanism in the multiunit-demand setting and in Appendix~\\ref{app:B} we show that the existence of a CERI implies the existence of an CERI."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "appendix.tex",
+      "kind": "terminology_entity",
+      "line": 422,
+      "new_text": "\\section{CERI vs. ACEEI}",
+      "new_text_any_of": [
+        "\\section{CERI vs. ACEEI}"
+      ],
+      "old_text": "\\section{CERI vs. CERI}"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "appendix.tex",
+      "kind": "terminology_entity",
+      "line": 441,
+      "new_text": "$\\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\\x_1,..,\\x_n)$ corresponds to an ACEEI allocation in which the budget of each agent is perturbed by at most $\\epsilon$.",
+      "new_text_any_of": [
+        "$\\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\\x_1,..,\\x_n)$ corresponds to an ACEEI allocation in which the budget of each agent is perturbed by at most $\\epsilon$."
+      ],
+      "old_text": "$\\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\\x_1,..,\\x_n)$ corresponds to an CERI allocation in which the budget of each agent is perturbed by at most $\\epsilon$."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "appendix.tex",
+      "kind": "terminology_entity",
+      "line": 444,
+      "new_text": "\\subsection{The ACEEI mechanism is not ordinally efficient}\\label{app:accei}  ",
+      "new_text_any_of": [
+        "\\subsection{The ACEEI mechanism is not ordinally efficient}\\label{app:accei}  "
+      ],
+      "old_text": "\\subsection{The CERI mechanism is not ordinally efficient}\\label{app:accei}  "
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "appendix.tex",
+      "kind": "terminology_entity",
+      "line": 445,
+      "new_text": "In Section~\\ref{sec:relationship}, we argued that in the unit-demand setting the ACEEI mechanism coincides with the RSD. An example from \\citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the ACEEI in multiunit-demand setting. In this example, the unique ACEEI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient.",
+      "new_text_any_of": [
+        "In Section~\\ref{sec:relationship}, we argued that in the unit-demand setting the ACEEI mechanism coincides with the RSD. An example from \\citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the ACEEI in multiunit-demand setting. In this example, the unique ACEEI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient."
+      ],
+      "old_text": "In Section~\\ref{sec:relationship}, we argued that in the unit-demand setting the CERI mechanism coincides with the RSD. An example from \\citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the CERI in multiunit-demand setting. In this example, the unique CERI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "appendix.tex",
+      "kind": "terminology_entity",
+      "line": 455,
+      "new_text": "ACEEI is a deterministic allocation that has excess demand bounded in the $\\ell^2$-norm. In particular, the bound given by \\citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\\sqrt{Dm}/2$. This is generalized to the multiunit case in \\citet{budish2020improved} as $D\\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods.",
+      "new_text_any_of": [
+        "ACEEI is a deterministic allocation that has excess demand bounded in the $\\ell^2$-norm. In particular, the bound given by \\citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\\sqrt{Dm}/2$. This is generalized to the multiunit case in \\citet{budish2020improved} as $D\\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods."
+      ],
+      "old_text": "CERI is a deterministic allocation that has excess demand bounded in the $\\ell^2$-norm. In particular, the bound given by \\citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\\sqrt{Dm}/2$. This is generalized to the multiunit case in \\citet{budish2020improved} as $D\\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "appendix.tex",
+      "kind": "terminology_entity",
+      "line": 494,
+      "new_text": "If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \\at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than ACEEI bound \\at{is that obvious from the three cases above?}. So the algorithm ",
+      "new_text_any_of": [
+        "If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \\at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than ACEEI bound \\at{is that obvious from the three cases above?}. So the algorithm "
+      ],
+      "old_text": "If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \\at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than CERI bound \\at{is that obvious from the three cases above?}. So the algorithm "
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "commands.tex",
+      "kind": "terminology_entity",
+      "line": 243,
+      "new_text": "\\newcommand{\\aceei}{ACEEI}",
+      "new_text_any_of": [
+        "\\newcommand{\\aceei}{ACEEI}"
+      ],
+      "old_text": "\\newcommand{\\aceei}{CERI}"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "efficiency.tex",
+      "kind": "terminology_entity",
+      "line": 90,
+      "new_text": "Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\\Delta-1$.\\footnote{By contrast, the $\\ell^2$-norm near-feasibility bound for ACEEI depends on the market size \\citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}",
+      "new_text_any_of": [
+        "Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\\Delta-1$.\\footnote{By contrast, the $\\ell^2$-norm near-feasibility bound for ACEEI depends on the market size \\citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}"
+      ],
+      "old_text": "Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\\Delta-1$.\\footnote{By contrast, the $\\ell^2$-norm near-feasibility bound for CERI depends on the market size \\citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "envy-free.tex",
+      "kind": "terminology_entity",
+      "line": 10,
+      "new_text": "In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the ACEEI mechanism are not.",
+      "new_text_any_of": [
+        "In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the ACEEI mechanism are not."
+      ],
+      "old_text": "In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the CERI mechanism are not."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "envy-free.tex",
+      "kind": "terminology_entity",
+      "line": 22,
+      "new_text": "Note that our definition of ex-post envy-freeness is a slight generalization of \\citeauthor{lipton2004approximately}'s and \\citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by ACEEI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. ",
+      "new_text_any_of": [
+        "Note that our definition of ex-post envy-freeness is a slight generalization of \\citeauthor{lipton2004approximately}'s and \\citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by ACEEI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. "
+      ],
+      "old_text": "Note that our definition of ex-post envy-freeness is a slight generalization of \\citeauthor{lipton2004approximately}'s and \\citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by CERI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. "
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 22,
+      "new_text": "There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (ACEEI) \\citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \\citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, ACEEI and BPS mechanisms are only strategyproof in the large \\citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \\citep{bogomolnaia2001new}. ",
+      "new_text_any_of": [
+        "There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (ACEEI) \\citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \\citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, ACEEI and BPS mechanisms are only strategyproof in the large \\citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \\citep{bogomolnaia2001new}. "
+      ],
+      "old_text": "There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (CERI) \\citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \\citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, CERI and BPS mechanisms are only strategyproof in the large \\citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \\citep{bogomolnaia2001new}. "
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 65,
+      "new_text": "    The ACEEI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \\citet{budis} \\begin{quote}",
+      "new_text_any_of": [
+        "    The ACEEI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \\citet{budis} \\begin{quote}"
+      ],
+      "old_text": "    The CERI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \\citet{budis} \\begin{quote}"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 71,
+      "new_text": "\\end{quote} Our results provide additional insights: the efficiency of ACEEI is rather due to its resemblance to a CERI. The allocation of ACEEI is supported by a single price. In fact, ACEEI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  ",
+      "new_text_any_of": [
+        "\\end{quote} Our results provide additional insights: the efficiency of ACEEI is rather due to its resemblance to a CERI. The allocation of ACEEI is supported by a single price. In fact, ACEEI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  "
+      ],
+      "old_text": "\\end{quote} Our results provide additional insights: the efficiency of CERI is rather due to its resemblance to a CERI. The allocation of CERI is supported by a single price. In fact, CERI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  "
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 111,
+      "new_text": "    ACEEI & No & Yes$^*$ & No & Yes & In the large \\\\",
+      "new_text_any_of": [
+        "    ACEEI & No & Yes$^*$ & No & Yes & In the large \\\\"
+      ],
+      "old_text": "    CERI & No & Yes$^*$ & No & Yes & In the large \\\\"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 117,
+      "new_text": "\\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \\citet{budish2012multi} and \\citet{kominers2010course}. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \\CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\\ref{thm:ceris}). \\Mone~= CERI mechanism for a large market (Theorem~\\ref{thm:m1}). {\\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\\kappa$-ex-post efficient; see Section~\\ref{sec:asymproperties}.}",
+      "new_text_any_of": [
+        "\\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \\citet{budish2012multi} and \\citet{kominers2010course}. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \\CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\\ref{thm:ceris}). \\Mone~= CERI mechanism for a large market (Theorem~\\ref{thm:m1}). {\\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\\kappa$-ex-post efficient; see Section~\\ref{sec:asymproperties}.}"
+      ],
+      "old_text": "\\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \\citet{budish2012multi} and \\citet{kominers2010course}. CERI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \\CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\\ref{thm:ceris}). \\Mone~= CERI mechanism for a large market (Theorem~\\ref{thm:m1}). {\\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\\kappa$-ex-post efficient; see Section~\\ref{sec:asymproperties}.}"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 160,
+      "new_text": "ACEEI vs CERI: Deterministic vs ordinally efficient. BUT ",
+      "new_text_any_of": [
+        "ACEEI vs CERI: Deterministic vs ordinally efficient. BUT "
+      ],
+      "old_text": "CERI vs CERI: Deterministic vs ordinally efficient. BUT "
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 162,
+      "new_text": "ACEEI vs. CERI: ACEEI cannot implement every ordinally efficient allocation.",
+      "new_text_any_of": [
+        "ACEEI vs. CERI: ACEEI cannot implement every ordinally efficient allocation."
+      ],
+      "old_text": "CERI vs. CERI: CERI cannot implement every ordinally efficient allocation."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 164,
+      "new_text": "ACEEI vs. CERI: ACEEI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \\tn{ We might not be able to do it. Budish breaks ties by random order...}",
+      "new_text_any_of": [
+        "ACEEI vs. CERI: ACEEI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \\tn{ We might not be able to do it. Budish breaks ties by random order...}"
+      ],
+      "old_text": "CERI vs. CERI: CERI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \\tn{ We might not be able to do it. Budish breaks ties by random order...}"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 166,
+      "new_text": "\\tn{main disadvantage of ACEEI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on ACEEI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }",
+      "new_text_any_of": [
+        "\\tn{main disadvantage of ACEEI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on ACEEI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }"
+      ],
+      "old_text": "\\tn{main disadvantage of CERI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on CERI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }"
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 183,
+      "new_text": "    \\item Approximate equilibrium with equal income ACEEI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation.",
+      "new_text_any_of": [
+        "    \\item Approximate equilibrium with equal income ACEEI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation."
+      ],
+      "old_text": "    \\item Approximate equilibrium with equal income CERI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 205,
+      "new_text": "Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (ACEEI and Bundled Probabilistic Serial) into a single mechanism.",
+      "new_text_any_of": [
+        "Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (ACEEI and Bundled Probabilistic Serial) into a single mechanism."
+      ],
+      "old_text": "Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (CERI and Bundled Probabilistic Serial) into a single mechanism."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 216,
+      "new_text": "The most celebrated such mechanism is the ACEEI introduced by \\citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, ACEEI allocations are ex-post EF1.",
+      "new_text_any_of": [
+        "The most celebrated such mechanism is the ACEEI introduced by \\citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, ACEEI allocations are ex-post EF1."
+      ],
+      "old_text": "The most celebrated such mechanism is the CERI introduced by \\citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, CERI allocations are ex-post EF1."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 218,
+      "new_text": "However, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the ACEEI mechanism coincides with RSD (see Section~\\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies ACEEI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the ACEEI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\\footnote{Our construction of a CERI is similar to \\citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \\citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the ACEEI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an ACEEI (Appendix~\\ref{app:B}).",
+      "new_text_any_of": [
+        "However, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the ACEEI mechanism coincides with RSD (see Section~\\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies ACEEI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the ACEEI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\\footnote{Our construction of a CERI is similar to \\citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \\citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the ACEEI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an ACEEI (Appendix~\\ref{app:B})."
+      ],
+      "old_text": "However, the CERI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the CERI mechanism coincides with RSD (see Section~\\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies CERI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the CERI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\\footnote{Our construction of a CERI is similar to \\citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \\citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the CERI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an CERI (Appendix~\\ref{app:B})."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 219,
+      "new_text": "A final difference between the properties of ACEEI and of CERI is that the ACEEI allocation bounds depend on the market size and are expressed in terms of the $\\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\\ell^\\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \\citep[p. 4136-4137]{nguyen2021delta}.",
+      "new_text_any_of": [
+        "A final difference between the properties of ACEEI and of CERI is that the ACEEI allocation bounds depend on the market size and are expressed in terms of the $\\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\\ell^\\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \\citep[p. 4136-4137]{nguyen2021delta}."
+      ],
+      "old_text": "A final difference between the properties of CERI and of CERI is that the CERI allocation bounds depend on the market size and are expressed in terms of the $\\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\\ell^\\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \\citep[p. 4136-4137]{nguyen2021delta}."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 220,
+      "new_text": "Hence, our \\CERIU\\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of ACEEI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\\ref{thm:ceris}).",
+      "new_text_any_of": [
+        "Hence, our \\CERIU\\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of ACEEI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\\ref{thm:ceris})."
+      ],
+      "old_text": "Hence, our \\CERIU\\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of CERI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\\ref{thm:ceris})."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "intro.tex",
+      "kind": "terminology_entity",
+      "line": 227,
+      "new_text": "Overall, mechanisms based on CERI can combine the best features of ACEEI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \\citep{azevedo2019strategy} (see Table~\\ref{tab:allocation}).",
+      "new_text_any_of": [
+        "Overall, mechanisms based on CERI can combine the best features of ACEEI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \\citep{azevedo2019strategy} (see Table~\\ref{tab:allocation})."
+      ],
+      "old_text": "Overall, mechanisms based on CERI can combine the best features of CERI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \\citep{azevedo2019strategy} (see Table~\\ref{tab:allocation})."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "main.tex",
+      "kind": "terminology_entity",
+      "line": 177,
+      "new_text": "The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \\citet{othman2016complexity}, \\citet{budish2017course} and \\citet{budish2023practical} for such results for the ACEEI).",
+      "new_text_any_of": [
+        "The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \\citet{othman2016complexity}, \\citet{budish2017course} and \\citet{budish2023practical} for such results for the ACEEI)."
+      ],
+      "old_text": "The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \\citet{othman2016complexity}, \\citet{budish2017course} and \\citet{budish2023practical} for such results for the CERI)."
+    },
+    {
+      "allow_anchor_missing_if_rewritten": true,
+      "anchor": "ACEEI",
+      "file": "main.tex",
+      "kind": "terminology_entity",
+      "line": 179,
+      "new_text": "\\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both ACEEI and BPS, these initial results suggest that CERI would perform well in practice.",
+      "new_text_any_of": [
+        "\\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both ACEEI and BPS, these initial results suggest that CERI would perform well in practice."
+      ],
+      "old_text": "\\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both CERI and BPS, these initial results suggest that CERI would perform well in practice."
+    }
+  ],
+  "difficulty": "L3",
+  "expected_output_format": {
+    "type": "workspace_edit"
+  },
+  "family_payload": {
+    "impact_set": [
+      "CERImech.tex",
+      "appendix.tex",
+      "commands.tex",
+      "efficiency.tex",
+      "envy-free.tex",
+      "intro.tex",
+      "main.tex"
+    ],
+    "sync_contract": {
+      "consistency_dimension": "terminology_consistency",
+      "contract_mode": "explicit",
+      "target_match_mode": "semantic_default"
+    }
+  },
+  "hidden_evaluation_contract": {
+    "data_preserve_targets": [
+      {
+        "anchor": "  \\node at (5.7,0.6) {\\small $\\equiv$ CERI};",
+        "file": "CERImech.tex",
+        "line": 30,
+        "text": "  \\node at (5.7,0.6) {\\small $\\equiv$ CERI};",
+        "text_any_of": [
+          "  \\node at (5.7,0.6) {\\small $\\equiv$ CERI};"
+        ]
+      },
+      {
+        "anchor": "The properties described in the previous section allow us to define a range of mechanisms that imple",
+        "file": "CERImech.tex",
+        "line": 57,
+        "text": "The properties described in the previous section allow us to define a range of mechanisms that implement a CERI. Abstractly, a \\emph{CERI mechanism} maps an economy to a CERI allocation. Concretely, a CERI mechanism consists of the following steps: ",
+        "text_any_of": [
+          "The properties described in the previous section allow us to define a range of mechanisms that implement a CERI. Abstractly, a \\emph{CERI mechanism} maps an economy to a CERI allocation. Concretely, a CERI mechanism consists of the following steps: "
+        ]
+      },
+      {
+        "anchor": "\\item[(iii)] compute a CERI, and ",
+        "file": "CERImech.tex",
+        "line": 61,
+        "text": "\\item[(iii)] compute a CERI, and ",
+        "text_any_of": [
+          "\\item[(iii)] compute a CERI, and "
+        ]
+      }
+    ],
+    "data_sync_targets": [
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "CERImech.tex",
+        "kind": "terminology_entity",
+        "line": 33,
+        "new_text": "  \\node[blue!70!black] at (1.1,2.3) {ACEEI};",
+        "new_text_any_of": [
+          "  \\node[blue!70!black] at (1.1,2.3) {ACEEI};"
+        ],
+        "old_text": "  \\node[blue!70!black] at (1.1,2.3) {CERI};"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "CERImech.tex",
+        "kind": "terminology_entity",
+        "line": 50,
+        "new_text": "\\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %",
+        "new_text_any_of": [
+          "\\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %"
+        ],
+        "old_text": "\\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. CERI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "CERImech.tex",
+        "kind": "terminology_entity",
+        "line": 51,
+        "new_text": "ACEEI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \\CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier.",
+        "new_text_any_of": [
+          "ACEEI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \\CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier."
+        ],
+        "old_text": "CERI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \\CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "CERImech.tex",
+        "kind": "terminology_entity",
+        "line": 99,
+        "new_text": "\\subsubsection*{Relationship to ACEEI}",
+        "new_text_any_of": [
+          "\\subsubsection*{Relationship to ACEEI}"
+        ],
+        "old_text": "\\subsubsection*{Relationship to CERI}"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "CERImech.tex",
+        "kind": "terminology_entity",
+        "line": 100,
+        "new_text": "The ACEEI mechanism is approximately ex-post efficient and ex-post envy-free up to one good.",
+        "new_text_any_of": [
+          "The ACEEI mechanism is approximately ex-post efficient and ex-post envy-free up to one good."
+        ],
+        "old_text": "The CERI mechanism is approximately ex-post efficient and ex-post envy-free up to one good."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "CERImech.tex",
+        "kind": "terminology_entity",
+        "line": 101,
+        "new_text": "However, similarly to the RSD, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the ACEEI mechanism coincides with the RSD. To see this, consider Example~\\ref{example:Bogo} again.  In the ACEEI mechanism \\cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the ACEEI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the ACEEI mechanism is not ordinally efficient. In Appendix~\\ref{app:accei}, we give another example of the ordinal inefficiency of the ACEEI mechanism in the multiunit-demand setting and in Appendix~\\ref{app:B} we show that the existence of a CERI implies the existence of an ACEEI.",
+        "new_text_any_of": [
+          "However, similarly to the RSD, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the ACEEI mechanism coincides with the RSD. To see this, consider Example~\\ref{example:Bogo} again.  In the ACEEI mechanism \\cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the ACEEI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the ACEEI mechanism is not ordinally efficient. In Appendix~\\ref{app:accei}, we give another example of the ordinal inefficiency of the ACEEI mechanism in the multiunit-demand setting and in Appendix~\\ref{app:B} we show that the existence of a CERI implies the existence of an ACEEI."
+        ],
+        "old_text": "However, similarly to the RSD, the CERI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the CERI mechanism coincides with the RSD. To see this, consider Example~\\ref{example:Bogo} again.  In the CERI mechanism \\cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the CERI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the CERI mechanism is not ordinally efficient. In Appendix~\\ref{app:accei}, we give another example of the ordinal inefficiency of the CERI mechanism in the multiunit-demand setting and in Appendix~\\ref{app:B} we show that the existence of a CERI implies the existence of an CERI."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "appendix.tex",
+        "kind": "terminology_entity",
+        "line": 422,
+        "new_text": "\\section{CERI vs. ACEEI}",
+        "new_text_any_of": [
+          "\\section{CERI vs. ACEEI}"
+        ],
+        "old_text": "\\section{CERI vs. CERI}"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "appendix.tex",
+        "kind": "terminology_entity",
+        "line": 441,
+        "new_text": "$\\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\\x_1,..,\\x_n)$ corresponds to an ACEEI allocation in which the budget of each agent is perturbed by at most $\\epsilon$.",
+        "new_text_any_of": [
+          "$\\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\\x_1,..,\\x_n)$ corresponds to an ACEEI allocation in which the budget of each agent is perturbed by at most $\\epsilon$."
+        ],
+        "old_text": "$\\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\\x_1,..,\\x_n)$ corresponds to an CERI allocation in which the budget of each agent is perturbed by at most $\\epsilon$."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "appendix.tex",
+        "kind": "terminology_entity",
+        "line": 444,
+        "new_text": "\\subsection{The ACEEI mechanism is not ordinally efficient}\\label{app:accei}  ",
+        "new_text_any_of": [
+          "\\subsection{The ACEEI mechanism is not ordinally efficient}\\label{app:accei}  "
+        ],
+        "old_text": "\\subsection{The CERI mechanism is not ordinally efficient}\\label{app:accei}  "
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "appendix.tex",
+        "kind": "terminology_entity",
+        "line": 445,
+        "new_text": "In Section~\\ref{sec:relationship}, we argued that in the unit-demand setting the ACEEI mechanism coincides with the RSD. An example from \\citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the ACEEI in multiunit-demand setting. In this example, the unique ACEEI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient.",
+        "new_text_any_of": [
+          "In Section~\\ref{sec:relationship}, we argued that in the unit-demand setting the ACEEI mechanism coincides with the RSD. An example from \\citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the ACEEI in multiunit-demand setting. In this example, the unique ACEEI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient."
+        ],
+        "old_text": "In Section~\\ref{sec:relationship}, we argued that in the unit-demand setting the CERI mechanism coincides with the RSD. An example from \\citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the CERI in multiunit-demand setting. In this example, the unique CERI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "appendix.tex",
+        "kind": "terminology_entity",
+        "line": 455,
+        "new_text": "ACEEI is a deterministic allocation that has excess demand bounded in the $\\ell^2$-norm. In particular, the bound given by \\citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\\sqrt{Dm}/2$. This is generalized to the multiunit case in \\citet{budish2020improved} as $D\\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods.",
+        "new_text_any_of": [
+          "ACEEI is a deterministic allocation that has excess demand bounded in the $\\ell^2$-norm. In particular, the bound given by \\citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\\sqrt{Dm}/2$. This is generalized to the multiunit case in \\citet{budish2020improved} as $D\\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods."
+        ],
+        "old_text": "CERI is a deterministic allocation that has excess demand bounded in the $\\ell^2$-norm. In particular, the bound given by \\citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\\sqrt{Dm}/2$. This is generalized to the multiunit case in \\citet{budish2020improved} as $D\\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "appendix.tex",
+        "kind": "terminology_entity",
+        "line": 494,
+        "new_text": "If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \\at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than ACEEI bound \\at{is that obvious from the three cases above?}. So the algorithm ",
+        "new_text_any_of": [
+          "If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \\at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than ACEEI bound \\at{is that obvious from the three cases above?}. So the algorithm "
+        ],
+        "old_text": "If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \\at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than CERI bound \\at{is that obvious from the three cases above?}. So the algorithm "
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "commands.tex",
+        "kind": "terminology_entity",
+        "line": 243,
+        "new_text": "\\newcommand{\\aceei}{ACEEI}",
+        "new_text_any_of": [
+          "\\newcommand{\\aceei}{ACEEI}"
+        ],
+        "old_text": "\\newcommand{\\aceei}{CERI}"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "efficiency.tex",
+        "kind": "terminology_entity",
+        "line": 90,
+        "new_text": "Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\\Delta-1$.\\footnote{By contrast, the $\\ell^2$-norm near-feasibility bound for ACEEI depends on the market size \\citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}",
+        "new_text_any_of": [
+          "Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\\Delta-1$.\\footnote{By contrast, the $\\ell^2$-norm near-feasibility bound for ACEEI depends on the market size \\citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}"
+        ],
+        "old_text": "Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\\Delta-1$.\\footnote{By contrast, the $\\ell^2$-norm near-feasibility bound for CERI depends on the market size \\citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "envy-free.tex",
+        "kind": "terminology_entity",
+        "line": 10,
+        "new_text": "In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the ACEEI mechanism are not.",
+        "new_text_any_of": [
+          "In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the ACEEI mechanism are not."
+        ],
+        "old_text": "In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the CERI mechanism are not."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "envy-free.tex",
+        "kind": "terminology_entity",
+        "line": 22,
+        "new_text": "Note that our definition of ex-post envy-freeness is a slight generalization of \\citeauthor{lipton2004approximately}'s and \\citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by ACEEI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. ",
+        "new_text_any_of": [
+          "Note that our definition of ex-post envy-freeness is a slight generalization of \\citeauthor{lipton2004approximately}'s and \\citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by ACEEI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. "
+        ],
+        "old_text": "Note that our definition of ex-post envy-freeness is a slight generalization of \\citeauthor{lipton2004approximately}'s and \\citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by CERI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. "
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 22,
+        "new_text": "There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (ACEEI) \\citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \\citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, ACEEI and BPS mechanisms are only strategyproof in the large \\citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \\citep{bogomolnaia2001new}. ",
+        "new_text_any_of": [
+          "There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (ACEEI) \\citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \\citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, ACEEI and BPS mechanisms are only strategyproof in the large \\citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \\citep{bogomolnaia2001new}. "
+        ],
+        "old_text": "There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (CERI) \\citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \\citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, CERI and BPS mechanisms are only strategyproof in the large \\citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \\citep{bogomolnaia2001new}. "
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 65,
+        "new_text": "    The ACEEI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \\citet{budis} \\begin{quote}",
+        "new_text_any_of": [
+          "    The ACEEI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \\citet{budis} \\begin{quote}"
+        ],
+        "old_text": "    The CERI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \\citet{budis} \\begin{quote}"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 71,
+        "new_text": "\\end{quote} Our results provide additional insights: the efficiency of ACEEI is rather due to its resemblance to a CERI. The allocation of ACEEI is supported by a single price. In fact, ACEEI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  ",
+        "new_text_any_of": [
+          "\\end{quote} Our results provide additional insights: the efficiency of ACEEI is rather due to its resemblance to a CERI. The allocation of ACEEI is supported by a single price. In fact, ACEEI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  "
+        ],
+        "old_text": "\\end{quote} Our results provide additional insights: the efficiency of CERI is rather due to its resemblance to a CERI. The allocation of CERI is supported by a single price. In fact, CERI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  "
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 111,
+        "new_text": "    ACEEI & No & Yes$^*$ & No & Yes & In the large \\\\",
+        "new_text_any_of": [
+          "    ACEEI & No & Yes$^*$ & No & Yes & In the large \\\\"
+        ],
+        "old_text": "    CERI & No & Yes$^*$ & No & Yes & In the large \\\\"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 117,
+        "new_text": "\\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \\citet{budish2012multi} and \\citet{kominers2010course}. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \\CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\\ref{thm:ceris}). \\Mone~= CERI mechanism for a large market (Theorem~\\ref{thm:m1}). {\\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\\kappa$-ex-post efficient; see Section~\\ref{sec:asymproperties}.}",
+        "new_text_any_of": [
+          "\\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \\citet{budish2012multi} and \\citet{kominers2010course}. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \\CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\\ref{thm:ceris}). \\Mone~= CERI mechanism for a large market (Theorem~\\ref{thm:m1}). {\\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\\kappa$-ex-post efficient; see Section~\\ref{sec:asymproperties}.}"
+        ],
+        "old_text": "\\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \\citet{budish2012multi} and \\citet{kominers2010course}. CERI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \\CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\\ref{thm:ceris}). \\Mone~= CERI mechanism for a large market (Theorem~\\ref{thm:m1}). {\\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\\kappa$-ex-post efficient; see Section~\\ref{sec:asymproperties}.}"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 160,
+        "new_text": "ACEEI vs CERI: Deterministic vs ordinally efficient. BUT ",
+        "new_text_any_of": [
+          "ACEEI vs CERI: Deterministic vs ordinally efficient. BUT "
+        ],
+        "old_text": "CERI vs CERI: Deterministic vs ordinally efficient. BUT "
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 162,
+        "new_text": "ACEEI vs. CERI: ACEEI cannot implement every ordinally efficient allocation.",
+        "new_text_any_of": [
+          "ACEEI vs. CERI: ACEEI cannot implement every ordinally efficient allocation."
+        ],
+        "old_text": "CERI vs. CERI: CERI cannot implement every ordinally efficient allocation."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 164,
+        "new_text": "ACEEI vs. CERI: ACEEI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \\tn{ We might not be able to do it. Budish breaks ties by random order...}",
+        "new_text_any_of": [
+          "ACEEI vs. CERI: ACEEI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \\tn{ We might not be able to do it. Budish breaks ties by random order...}"
+        ],
+        "old_text": "CERI vs. CERI: CERI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \\tn{ We might not be able to do it. Budish breaks ties by random order...}"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 166,
+        "new_text": "\\tn{main disadvantage of ACEEI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on ACEEI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }",
+        "new_text_any_of": [
+          "\\tn{main disadvantage of ACEEI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on ACEEI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }"
+        ],
+        "old_text": "\\tn{main disadvantage of CERI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on CERI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }"
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 183,
+        "new_text": "    \\item Approximate equilibrium with equal income ACEEI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation.",
+        "new_text_any_of": [
+          "    \\item Approximate equilibrium with equal income ACEEI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation."
+        ],
+        "old_text": "    \\item Approximate equilibrium with equal income CERI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 205,
+        "new_text": "Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (ACEEI and Bundled Probabilistic Serial) into a single mechanism.",
+        "new_text_any_of": [
+          "Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (ACEEI and Bundled Probabilistic Serial) into a single mechanism."
+        ],
+        "old_text": "Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (CERI and Bundled Probabilistic Serial) into a single mechanism."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 216,
+        "new_text": "The most celebrated such mechanism is the ACEEI introduced by \\citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, ACEEI allocations are ex-post EF1.",
+        "new_text_any_of": [
+          "The most celebrated such mechanism is the ACEEI introduced by \\citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, ACEEI allocations are ex-post EF1."
+        ],
+        "old_text": "The most celebrated such mechanism is the CERI introduced by \\citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, CERI allocations are ex-post EF1."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 218,
+        "new_text": "However, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the ACEEI mechanism coincides with RSD (see Section~\\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies ACEEI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the ACEEI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\\footnote{Our construction of a CERI is similar to \\citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \\citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the ACEEI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an ACEEI (Appendix~\\ref{app:B}).",
+        "new_text_any_of": [
+          "However, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the ACEEI mechanism coincides with RSD (see Section~\\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies ACEEI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the ACEEI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\\footnote{Our construction of a CERI is similar to \\citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \\citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the ACEEI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an ACEEI (Appendix~\\ref{app:B})."
+        ],
+        "old_text": "However, the CERI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the CERI mechanism coincides with RSD (see Section~\\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies CERI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the CERI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\\footnote{Our construction of a CERI is similar to \\citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \\citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the CERI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an CERI (Appendix~\\ref{app:B})."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 219,
+        "new_text": "A final difference between the properties of ACEEI and of CERI is that the ACEEI allocation bounds depend on the market size and are expressed in terms of the $\\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\\ell^\\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \\citep[p. 4136-4137]{nguyen2021delta}.",
+        "new_text_any_of": [
+          "A final difference between the properties of ACEEI and of CERI is that the ACEEI allocation bounds depend on the market size and are expressed in terms of the $\\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\\ell^\\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \\citep[p. 4136-4137]{nguyen2021delta}."
+        ],
+        "old_text": "A final difference between the properties of CERI and of CERI is that the CERI allocation bounds depend on the market size and are expressed in terms of the $\\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\\ell^\\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \\citep[p. 4136-4137]{nguyen2021delta}."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 220,
+        "new_text": "Hence, our \\CERIU\\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of ACEEI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\\ref{thm:ceris}).",
+        "new_text_any_of": [
+          "Hence, our \\CERIU\\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of ACEEI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\\ref{thm:ceris})."
+        ],
+        "old_text": "Hence, our \\CERIU\\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of CERI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\\ref{thm:ceris})."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "intro.tex",
+        "kind": "terminology_entity",
+        "line": 227,
+        "new_text": "Overall, mechanisms based on CERI can combine the best features of ACEEI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \\citep{azevedo2019strategy} (see Table~\\ref{tab:allocation}).",
+        "new_text_any_of": [
+          "Overall, mechanisms based on CERI can combine the best features of ACEEI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \\citep{azevedo2019strategy} (see Table~\\ref{tab:allocation})."
+        ],
+        "old_text": "Overall, mechanisms based on CERI can combine the best features of CERI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \\citep{azevedo2019strategy} (see Table~\\ref{tab:allocation})."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "main.tex",
+        "kind": "terminology_entity",
+        "line": 177,
+        "new_text": "The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \\citet{othman2016complexity}, \\citet{budish2017course} and \\citet{budish2023practical} for such results for the ACEEI).",
+        "new_text_any_of": [
+          "The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \\citet{othman2016complexity}, \\citet{budish2017course} and \\citet{budish2023practical} for such results for the ACEEI)."
+        ],
+        "old_text": "The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \\citet{othman2016complexity}, \\citet{budish2017course} and \\citet{budish2023practical} for such results for the CERI)."
+      },
+      {
+        "allow_anchor_missing_if_rewritten": true,
+        "anchor": "ACEEI",
+        "file": "main.tex",
+        "kind": "terminology_entity",
+        "line": 179,
+        "new_text": "\\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both ACEEI and BPS, these initial results suggest that CERI would perform well in practice.",
+        "new_text_any_of": [
+          "\\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both ACEEI and BPS, these initial results suggest that CERI would perform well in practice."
+        ],
+        "old_text": "\\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both CERI and BPS, these initial results suggest that CERI would perform well in practice."
+      }
+    ],
+    "impact_set": [
+      "CERImech.tex",
+      "appendix.tex",
+      "commands.tex",
+      "efficiency.tex",
+      "envy-free.tex",
+      "intro.tex",
+      "main.tex"
+    ],
+    "required_to_fix": [
+      "Restore the requested repository fact or named object and all of its linked carriers.",
+      "All data_sync_targets in the allowed files must be synchronized."
+    ],
+    "required_to_preserve": [
+      "Keep every data_preserve_target unchanged.",
+      "Do not alter unrelated numbers, names, citations, or similarly named objects."
+    ]
+  },
+  "injected_fault_specs": [],
+  "output_mode": "workspace_edit",
+  "prompt": {
+    "public_instruction": "In `CERImech.tex`, restore the named method, model, dataset, or framework acronym from `CERI` to `ACEEI` at the text containing `\\node[blue!70!black] at (1.1,2.3) {CERI};`. Make references to that same named entity consistent across the related manuscript. Leave unrelated terminology and formatting unchanged."
+  },
+  "reference_diff": "--- a/CERImech.tex\n+++ b/CERImech.tex\n@@ -30,7 +30,7 @@\n   \\node at (5.7,0.6) {\\small $\\equiv$ CERI};\n   \n   \\fill[blue!70!black] (1,2) circle[radius=0.08];\n-  \\node[blue!70!black] at (1.1,2.3) {CERI};\n+  \\node[blue!70!black] at (1.1,2.3) {ACEEI};\n   \n   \\fill[red!70!black] (3,1.7) circle[radius=0.08];\n    \\node[red!70!black] at (3.5,1.7) {BPS};\n@@ -47,8 +47,8 @@\n   \\node[red!60] at (5.9,3.4) {\\small allocations};\n   \n \\end{tikzpicture}\n-\\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. CERI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %\n-CERI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \\CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier.\n+\\caption{Illustration of  the properties of the allocations of different mechanisms. Each point is a profile of lotteries for the two agents. More preferred lotteries are further from the origin. The frontier represents the set of ordinally efficient allocations, all of which can be achieved by a CERI. BPS = Bundled Probabilistic Serial. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. RSD = Random Serial Dictatorship. %\n+ACEEI is a deterministic allocation near the frontier, with uncertain placement either inside or outside the frontier. Conversely, \\CERIU~and BPS are on the frontier and can be precisely realized  with a lottery over allocations near the frontier.\n \\label{fig:tradeoffs}}\n \\end{centering}\n \\end{figure}\n@@ -96,9 +96,9 @@\n \n \n \n-\\subsubsection*{Relationship to CERI}\n-The CERI mechanism is approximately ex-post efficient and ex-post envy-free up to one good.\n-However, similarly to the RSD, the CERI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the CERI mechanism coincides with the RSD. To see this, consider Example~\\ref{example:Bogo} again.  In the CERI mechanism \\cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the CERI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the CERI mechanism is not ordinally efficient. In Appendix~\\ref{app:accei}, we give another example of the ordinal inefficiency of the CERI mechanism in the multiunit-demand setting and in Appendix~\\ref{app:B} we show that the existence of a CERI implies the existence of an CERI.\n+\\subsubsection*{Relationship to ACEEI}\n+The ACEEI mechanism is approximately ex-post efficient and ex-post envy-free up to one good.\n+However, similarly to the RSD, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand case the ACEEI mechanism coincides with the RSD. To see this, consider Example~\\ref{example:Bogo} again.  In the ACEEI mechanism \\cite[pp. 1080--1081]{budish2011combinatorial}, agents' budgets are uniformly perturbed within the interval $[1-\\epsilon, 1]$, and a competitive equilibrium is then computed based on these adjusted budgets. In the case of unit demand, consider ordering the agents by their budgets from largest to smallest and allocating items according to a Serial Dictatorship. This allocation corresponds to a CERI where the price of each item matches the budget of the agent who receives it (see above).  Because the perturbations are uniformly random, the ACEEI mechanism produces a lottery allocation identical to the one produced by the RSD. Hence, the ACEEI mechanism is not ordinally efficient. In Appendix~\\ref{app:accei}, we give another example of the ordinal inefficiency of the ACEEI mechanism in the multiunit-demand setting and in Appendix~\\ref{app:B} we show that the existence of a CERI implies the existence of an ACEEI.\n \n \n \\subsubsection*{Relationship to Simultaneous Eating and the Probabilistic Serial mechanisms}\n--- a/appendix.tex\n+++ b/appendix.tex\n@@ -419,7 +419,7 @@\n }\n \n \\newpage\n-\\section{CERI vs. CERI}\n+\\section{CERI vs. ACEEI}\n \\subsection{Existence of a CERI implies existence of an \\aceei}\\label{app:B}\n We first show that \n the existence of a CERI implies the existence of an approximate competitive equilibrium from equal incomes (\\aceei) with the same bound on the {excess} demand as in \\citet{budish2011combinatorial}. In particular we show the following result.\n@@ -438,11 +438,11 @@\n Let $\\randombudget{i}$ be a uniform distribution between $[1,1+\\epsilon]$ for all agent $i$. \n Let $\\lottery{x}{1},..,\\lottery{x}{n}$ and $\\prices$ be a CERI.  Apply Lemma~\\ref{theo:bush}, where $S_i$ is the convex hull of all realization of $\\lottery{x}{i}$, and ${\\bf c}$ is the capacity vector.  If all agents' acceptable bundles are of size at most $\\Delta$, then the diameter of $S_i$ is at most $\\sqrt{2\\Delta}$. We obtain the existence of \n $\\x_i\\in S_i$ such that $ ||{\\bf c}-\\sum_i \\x_i||_2 \\le \\sqrt{\\Delta m/2}.$ For each $\\x_i\\in S_i $, there is a realization $b_i$ of $\\randombudget{\\agent}$ such that \n-$\\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\\x_1,..,\\x_n)$ corresponds to an CERI allocation in which the budget of each agent is perturbed by at most $\\epsilon$.\n-\\end{proof}\n-\n-\\subsection{The CERI mechanism is not ordinally efficient}\\label{app:accei}  \n-In Section~\\ref{sec:relationship}, we argued that in the unit-demand setting the CERI mechanism coincides with the RSD. An example from \\citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the CERI in multiunit-demand setting. In this example, the unique CERI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient.\n+$\\x_i$ is the optimal choice of agent $i$ under budget $b_i$. Hence, the allocation $(\\x_1,..,\\x_n)$ corresponds to an ACEEI allocation in which the budget of each agent is perturbed by at most $\\epsilon$.\n+\\end{proof}\n+\n+\\subsection{The ACEEI mechanism is not ordinally efficient}\\label{app:accei}  \n+In Section~\\ref{sec:relationship}, we argued that in the unit-demand setting the ACEEI mechanism coincides with the RSD. An example from \\citet{bogomolnaia2001new} described in that section showed that RSD allocations might not be ordinally efficient. Here, we provide an example of the ordinal inefficiency of the ACEEI in multiunit-demand setting. In this example, the unique ACEEI allocation (for any budget perturbation) is one that allocates the empty bundle w.p. 1 to all agents. This allocation turns out to be ordinally inefficient.\n \n \n \n@@ -452,7 +452,7 @@\n \n The economy consists of a single good with capacity of 20 units, and two identical agents. The only bundle that both agents prefer to the empty bundle has 100 units. In the convexified equilibrium, each agent is allocated a lottery over the empty bundle and the bundle containing 100 units.  \n \n-CERI is a deterministic allocation that has excess demand bounded in the $\\ell^2$-norm. In particular, the bound given by \\citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\\sqrt{Dm}/2$. This is generalized to the multiunit case in \\citet{budish2020improved} as $D\\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods.\n+ACEEI is a deterministic allocation that has excess demand bounded in the $\\ell^2$-norm. In particular, the bound given by \\citet{budish2011combinatorial} is for the case when agents demand at most a single unit of any good and is expressed as $\\sqrt{Dm}/2$. This is generalized to the multiunit case in \\citet{budish2020improved} as $D\\sqrt{m}/2$, where $D$ represents the diameter of the choice set, and $m$ is the number of goods.\n \n In this example, the diameter of the agents' choice set is 100, indicating an equilibrium where the $\\ell^2$-norm of excess demand is at most $100/{2}=50$. If at least one agent receives the entire 100-unit bundle, the excess demand is 80. Consequently, the only allocation achieving the desired bound is the allocation in which agents receive nothing, which is not ordinally efficient.\n \n@@ -491,7 +491,7 @@\n  $$l_2\\text{-norm is about } (2b-1)\\sqrt{n^2+n}, \\text{ when } n  \\text{ is big}$$\n \n \n-If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \\at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than CERI bound \\at{is that obvious from the three cases above?}. So the algorithm \n+If we choose $n$ big and $b=100$, then it says the $l_2$ norm of case 1 is 99 times less than case 2, 200 times less than case 3. So it is sensible to choose case 1. \\at{the next sentence gives a better reason!} In fact, case 1 is the only case where the norm smaller than ACEEI bound \\at{is that obvious from the three cases above?}. So the algorithm \n end up with allocating the worse bundle to every one, which is not pareto optimal.\n \\end{example}\n }\n--- a/commands.tex\n+++ b/commands.tex\n@@ -240,7 +240,7 @@\n \\newcommand{\\econ}{E}\n \\newcommand{\\ceei}{CEEI}\n \\newcommand{\\eceei}{ECEEI}\n-\\newcommand{\\aceei}{CERI}\n+\\newcommand{\\aceei}{ACEEI}\n \n \\newcommand{\\alleps}{\\budgeteps, \\sampleeps,\\approxeps}\n \\newcommand{\\A}{\\mathcal{A}}\n--- a/efficiency.tex\n+++ b/efficiency.tex\n@@ -87,7 +87,7 @@\n For each agent $i$, given any realization of the random demand, we can construct a conditional income distribution under which the agent’s consumption matches the realization. Since the marginals of the lottery over near-feasible ex-post allocations coincide with the random demand for each agent $i$, the marginals of the corresponding joint income distribution also coincide with $\\randombudget{\\agent}$ for all $\\agent$. \n \n Two properties of the near-feasibility bound in Theorem~\\ref{theo:feasibility} are worth emphasizing. First, the bound is tight. For example, when  $\\Delta=1$ we recover the Birkhoff--von Neumann theorem.\n-Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\\Delta-1$.\\footnote{By contrast, the $\\ell^2$-norm near-feasibility bound for CERI depends on the market size \\citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}\n+Second, the bound is expressed as a good-by-good capacity violation that is independent of market size. This means that in order to ensure exact feasibility in any market, the designer simply has to reduce the capacities of each good by at most $\\Delta-1$.\\footnote{By contrast, the $\\ell^2$-norm near-feasibility bound for ACEEI depends on the market size \\citep{budish2011combinatorial}. Moreover, expressing possible capacity violations in the market-size-dependent $\\ell^2$-norm makes it less practical for the designer to preemptively adjust capacity to ensure exact ex-post feasibility.}\n \n \n \n--- a/envy-free.tex\n+++ b/envy-free.tex\n@@ -7,7 +7,7 @@\n   $\\Tilde{\\bf x}_{i}\\succeq^{sd}_{i} \\Tilde{\\bf x}_{i'}$ for all pairs of agents $i,  i'$.  \n \\end{definition}\n \n-In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the CERI mechanism are not.\n+In an ordinally envy-free lottery allocation no agent prefers the lottery of another agent. The Probabilistic Serial mechanism and the Bundled Probabilistic Serial mechanism are both ordinally envy-free, but the RSD and the ACEEI mechanism are not.\n Since exact ex-post envy-freeness is not achievable in our setting due to the indivisibility of goods, we introduce the following relaxation based on envy-freeness up to one good due to \\citet{lipton2004approximately} and \\citet{budish2011combinatorial}.\n \n \n@@ -19,7 +19,7 @@\n \n \n \n-Note that our definition of ex-post envy-freeness is a slight generalization of \\citeauthor{lipton2004approximately}'s and \\citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by CERI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. \n+Note that our definition of ex-post envy-freeness is a slight generalization of \\citeauthor{lipton2004approximately}'s and \\citeauthor{budish2011combinatorial}'s envy-freeness up to one good (which is satisfied by ACEEI allocations), because their definition applies to allocations rather than lottery allocations. Here, we extend envy-freeness up to one good to lottery allocations by requiring that every realization of the lottery allocation must satisfy EF1. \n \n The envy-freeness properties of CERI are summarized in the following result.\n \n--- a/intro.tex\n+++ b/intro.tex\n@@ -19,7 +19,7 @@\n every agent receive a lottery that first-order stochastically dominates the lottery received by any other agent.\n Since we only assume that agents' preferences over lotteries satisfy monotonicity (rather than be expected-utility maximizers)\\footnote{Our reasons are practical rather than axiomatic. First, it is difficult to elicit preferences over lotteries over many consumption bundles. Second, in many market design applications it is preferable to make as few assumptions about agents' behaviour as possible to ensure that outcomes are robust to various forms of errors and misspecifications (this might be reminiscent of the ``Wilson's doctrine'' that criticizes the reliance on the common knowledge assumption in mechanism design). While the monotonicity assumption might appear weak, there is nevertheless some recent experimental evidence of its violation \\citep{agranov2022revealed}.}, ordinal efficiency and ordinal envy-freeness are the natural ex-ante analogues of Pareto-efficiency and ex-post envy-freeness.\\footnote{Of course, with indivisible goods, the set of ex-post envy-free outcomes can be empty even with two agents and one good, therefore, envy-freeness in the divisible-goods setting is the more reasonable analogue \\citep{foley1967resource,varian1974equity}.}\n \n-There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (CERI) \\citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \\citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, CERI and BPS mechanisms are only strategyproof in the large \\citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \\citep{bogomolnaia2001new}. \n+There is no existing mechanism for combinatorial assignment that simultaneously achieves desirable ex-ante and ex-post fairness and efficiency properties.  Some ex-post efficient mechanisms that might appear fair, such as the Random Serial Dictatorship (RSD) and the Approximate Competitive Equilibrium from Equal Incomes (ACEEI) \\citep{budish2011combinatorial}, are neither ordinally efficient nor ordinally envy-free. Other mechanisms, such as the Bundled Probabilistic Serial (BPS) \\citep{nguyen2016assignment} are ordinally efficient and ordinally envy-free, but do not provide any ex-post envy-freeness guarantees. While the RSD mechanism is strategyproof, ACEEI and BPS mechanisms are only strategyproof in the large \\citep{azevedo2019strategy}. Indeed, there is a stark tradeoff between ordinal efficiency, truthtelling incentives and minimal forms of fairness even for the simplest allocation problems \\citep{bogomolnaia2001new}. \n \n The main insight of our paper is that by using a single market-clearing price vector to guide the ex-ante and ex-post allocations, the designer can simultaneously achieve ordinal efficiency, ordinal envy-freeness, approximate ex-post efficiency, approximate ex-post envy-freeness, as well as strong truthtelling incentives in large markets even in the most general combinatorial assignment settings.  \n To achieve this, we introduce a new version of competitive equilibrium in an economy with an artificial currency (henceforth, ``tokens'') in spirit of \\citet{varian1974equity} and \\citet{budish2011combinatorial}. \n@@ -62,13 +62,13 @@\n \\begin{itemize}\n     \\item eating mechanism no longer characterize every efficicent one. see example??\n     \\item     \n-    The CERI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \\citet{budis} \\begin{quote}\n+    The ACEEI mechanism, while theoretically not ordinally efficient (as seen in the example), empirically outperforms RSD. Budish attributes this to the ex-post envy-free constraint. From \\citet{budis} \\begin{quote}\n     The second interpretation is that ex-post fairness is a means\n to an end, namely ex-ante welfare. More specifically, Budish and Cantillon [2012]\n showed us that the ex-post unfairness of the RSD has a cost in terms of ex-ante\n welfare, and Approximate CEEI avoids this concern by imposing ex-post fairness\n as a design objective\n-\\end{quote} Our results provide additional insights: the efficiency of CERI is rather due to its resemblance to a CERI. The allocation of CERI is supported by a single price. In fact, CERI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  \n+\\end{quote} Our results provide additional insights: the efficiency of ACEEI is rather due to its resemblance to a CERI. The allocation of ACEEI is supported by a single price. In fact, ACEEI is constructed by beginning with a specific CERI and identifying a deterministic allocation nearby.  \n     Our results also suggest that if efficiency is the sole concern, there are various alternative outcome without envy-free constraints. Specifically, one can use CERI with any profile of budget distribution. %\n        \n \\end{itemize}\n@@ -108,13 +108,13 @@\n     \\hline\n     RSD  & No & Yes & No & No & Yes \\\\\n     HBS Draft & No & Yes & No & No & No \\\\\n-    CERI & No & Yes$^*$ & No & Yes & In the large \\\\\n+    ACEEI & No & Yes$^*$ & No & Yes & In the large \\\\\n     BPS  & Yes & Yes$^*$ & Yes & No & In the large \\\\\n     \\CERIU\\ (this paper) & Yes & Yes$^*$ & Yes & Yes & In the large \\\\\n     \\Mone~(this paper)  & Asymp. & Asymp.$^*$ & Yes & Yes & Uniformly \\\\\n     \\hline\n \\end{tabular}\n-\\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \\citet{budish2012multi} and \\citet{kominers2010course}. CERI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \\CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\\ref{thm:ceris}). \\Mone~= CERI mechanism for a large market (Theorem~\\ref{thm:m1}). {\\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\\kappa$-ex-post efficient; see Section~\\ref{sec:asymproperties}.}\n+\\caption{Our mechanism vs other combinatorial assignment mechanisms with ordinal preferences. {\\textbf{Mechanisms:}} RSD = Random Serial Dictatorship. For the description of HBS Draft, see \\citet{budish2012multi} and \\citet{kominers2010course}. ACEEI = Approximate Competitive Equilibrium from Equal Incomes. BPS = Bundled Probabilistic Serial. \\CERIU~= CERI mechanism with identical budget distributions over a small support (Theorem~\\ref{thm:ceris}). \\Mone~= CERI mechanism for a large market (Theorem~\\ref{thm:m1}). {\\textbf{Properties:}} EF = envy-free. EF1 = envy-free up to 1 good. Eff. = efficient. Yes$^*$ = the mechanism is $\\Delta$-ex-post efficient (i.e., Pareto-efficient with respect to adjusted supply); see Definition~\\ref{def:deltaeff}. Asymp. =  asymptotically; Asymp.$^*$ = asymptotically $\\kappa$-ex-post efficient; see Section~\\ref{sec:asymproperties}.}\n     \\label{tab:allocation}\n     \\end{table}\n \n@@ -157,13 +157,13 @@\n \n \\ignore{\n \n-CERI vs CERI: Deterministic vs ordinally efficient. BUT \n-\n-CERI vs. CERI: CERI cannot implement every ordinally efficient allocation.\n-\n-CERI vs. CERI: CERI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \\tn{ We might not be able to do it. Budish breaks ties by random order...}\n-\n-\\tn{main disadvantage of CERI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on CERI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }\n+ACEEI vs CERI: Deterministic vs ordinally efficient. BUT \n+\n+ACEEI vs. CERI: ACEEI cannot implement every ordinally efficient allocation.\n+\n+ACEEI vs. CERI: ACEEI might not be ordinally efficient / ex ante envy-free???? example where no random budget perturbations give you a ex-ante envy-free outcome??? FOR EXAMPLE, WE MIGHT NEED TO BREAK TIES IN A VERY PARTICULAR WAY THAT IS VERY EX ANTE ENVIABLE TO SOME AGENTS (EVEN THOUGHT IT'S ENVY-FREE EX POST). BUT WHO CARES: YOU'VE VIOLATED ENVY BY BREAKING TIES IN A MEAN WAY. \\tn{ We might not be able to do it. Budish breaks ties by random order...}\n+\n+\\tn{main disadvantage of ACEEI approach: budget perturbation is done after equilibrium computation, which depend on information about agents' types. This affect incentives. Because of this, it is difficult to design a strategyproof mechanism based on ACEEI. Budish therefore focusses on expost approximate gurantee. The main contribution of our paper is that exante point of view should be the holistic view of combinatorial assignment, expost guarantee is a by product.  }\n \n \n \n@@ -180,7 +180,7 @@\n CERI introduces a novel approach to constructing mechanisms for combinatorial assignment, offering new insights for existing solutions and the ability to derive new ones. Specifically, we demonstrate various methods to design mechanisms based on CERI that are (approximately) efficient, fair, and strategyproof.\n \n \\begin{itemize}\n-    \\item Approximate equilibrium with equal income CERI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation.\n+    \\item Approximate equilibrium with equal income ACEEI introduced by BUdish can be constructed via our framework. Further more our method has advantage on computation.\n     \\item An approximately efficient  allocation mechanism that is both exante envy free and approximate expost envy free\n     \\item strategy proof and approximately efficient  allocation mechanism for online/ dynamic...    \n \\end{itemize}\n@@ -202,7 +202,7 @@\n \n \\section{Relationship to existing work}\n Our paper is related to three strands of the literature. First, we are able to illuminate the price-theoretic foundations of existing mechanisms (such as the Probabilistic Serial mechanism) for assignment with unit-demand agents. As a result, we can offer implementations of these mechanisms which have stronger incentive properties.\n-Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (CERI and Bundled Probabilistic Serial) into a single mechanism.\n+Second, we can combine the desirable properties of existing mechanisms for combinatorial assignment (ACEEI and Bundled Probabilistic Serial) into a single mechanism.\n Third, our results are broadly related to a literature on pseudomarkets in which agents are assumed to be expected utility maximizers.\n In summary, the benefit of using a single, anonymous price vector in CERI is that it fully characterizes ordinally efficient outcomes, allows us to obtain EF1 allocations and yields uniform strategyproofness. The cost is that in our setting ex-post efficient economies are only approximately feasible. While feasibility violations could be removed by using nonlinear pricing, it might add complexity, lose incentive guarantees and create potential opportunities for arbitrage in probability shares.\n \n@@ -213,18 +213,18 @@\n \n \\subsection*{Ordinal preferences: combinatorial assignment}\n Our work is intimately related to combinatorial assignment mechanisms with ordinal preferences \\citep{budish2011combinatorial,budish2012multi,kornbluth2021undergraduate}.\n-The most celebrated such mechanism is the CERI introduced by \\citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, CERI allocations are ex-post EF1.\n-\n-However, the CERI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the CERI mechanism coincides with RSD (see Section~\\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies CERI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the CERI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\\footnote{Our construction of a CERI is similar to \\citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \\citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the CERI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an CERI (Appendix~\\ref{app:B}).\n-A final difference between the properties of CERI and of CERI is that the CERI allocation bounds depend on the market size and are expressed in terms of the $\\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\\ell^\\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \\citep[p. 4136-4137]{nguyen2021delta}.\n-Hence, our \\CERIU\\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of CERI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\\ref{thm:ceris}).\n+The most celebrated such mechanism is the ACEEI introduced by \\citet{budish2011combinatorial}. Budish shows that one can find an equilibrium price vector which exactly clears a convexified market after a small budget perturbation. He then shows that one can find a budget perturbation which ensures approximate ex-post market-clearing. Moreover, ACEEI allocations are ex-post EF1.\n+\n+However, the ACEEI mechanism might be neither ordinally efficient nor ordinally envy-free. In the unit-demand setting, the ACEEI mechanism coincides with RSD (see Section~\\ref{sec:cerimech}). For the multiunit-demand setting, we provide an example in Appendix~\\ref{app:accei} that demonstrates that there may be only one deterministic allocation---an empty one---that satisfies ACEEI's ex-post market-clearing condition, but which is ordinally inefficient. The reason that the ACEEI mechanism is neither  ordinally efficient nor ordinally envy-free is that it computes a different set of market-clearing prices for different budget perturbations, rather than, as CERI does, a single set of market-clearing prices for a given profile of budget distributions.\\footnote{Our construction of a CERI is similar to \\citeauthor{budish2011combinatorial}'s construction of his convexified equilibrium, however, by using a different rounding procedure we can avoid \\citeauthor{budish2011combinatorial}'s initial budget perturbation step that compromises ordinal efficiency and ordinal envy-freeness of the ACEEI mechanism.} As a consequence, CERI allocations are ordinally efficient (and ordinally envy-free with appropriate budget distributions) and, in fact, we can show that the existence of a CERI implies the existence of an ACEEI (Appendix~\\ref{app:B}).\n+A final difference between the properties of ACEEI and of CERI is that the ACEEI allocation bounds depend on the market size and are expressed in terms of the $\\ell^2$-norm whereas CERI bounds are expressed good-by-good and are independent of the market size (i.e., in the $\\ell^\\infty$-norm). The good-by-good bounds which are invariant to the market size are often more practical from a market design perspective because by adjusting the capacities of individual goods the designer can ensure that none of the bounds are exceeded ex-post  \\citep[p. 4136-4137]{nguyen2021delta}.\n+Hence, our \\CERIU\\ mechanism replicates the approximate ex-post efficiency, ex-post EF1, and strategyproofness in the large properties of ACEEI while additionally ensuring ordinal efficiency and ordinal envy-freeness (Theorem~\\ref{thm:ceris}).\n \n \n \n \n \\citet{nguyen2016assignment} proposed the BPS mechanism for combinatorial assignment. The BPS mechanism extends the PS mechanism to the combinatorial setting. The BPS mechanism is ordinally efficient and ordinally envy-free. In Section~\\ref{sec:cerimech}, we provide a mapping between the ``eating speeds'' and ``finish times'' in the BPS mechanism and the budgets and prices in a CERI. But, unlike CERI, BPS neither guarantees ex-post EF1 nor characterize all ordinally efficient allocations (as shown in Example~\\ref{ex:eating}).\n \n-Overall, mechanisms based on CERI can combine the best features of CERI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \\citep{azevedo2019strategy} (see Table~\\ref{tab:allocation}).\n+Overall, mechanisms based on CERI can combine the best features of ACEEI---i.e., ex-post efficiency after adjusting supply and EF1---with the best features of the BPS mechanism---ordinal efficiency and ordinal envy-freeness---while strengthening the incentive properties of these mechanisms in large markets \\citep{azevedo2019strategy} (see Table~\\ref{tab:allocation}).\n \n \n \\subsection*{Cardinal preference representations}\n--- a/main.tex\n+++ b/main.tex\n@@ -174,9 +174,9 @@\n \n There are many possible research directions. \n The first direction is to theoretically explore other implementations of CERI that might strike a different balance between the objectives of market designers or to add new features to CERI. For example, one can imagine incorporating priorities into CERI \\citep{kornbluth2021undergraduate}.\n-The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \\citet{othman2016complexity}, \\citet{budish2017course} and \\citet{budish2023practical} for such results for the CERI).\n+The second direction would be to give formal results about the complexity of computing (an approximate) CERI and to develop algorithms for practical implementation (cf. \\citet{othman2016complexity}, \\citet{budish2017course} and \\citet{budish2023practical} for such results for the ACEEI).\n The third direction would be to examine how CERI performs empirically relative to other mechanisms. For example, \\citet{budish2012multi} empirically examined the Harvard Business School ``draft'' mechanism and pointed out its properties relative to RSD. %\n-\\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both CERI and BPS, these initial results suggest that CERI would perform well in practice.\n+\\citet{bichler2021randomized} also examined other combinatorial assignment mechanisms in the course allocation setting, and showed that BPS in particular outperforms first-come-first-served mechanisms. Since CERI improves on the properties of both ACEEI and BPS, these initial results suggest that CERI would perform well in practice.\n \n \n \\newpage\n",
+  "reference_diff_base_state": "dataset/examples/fixtures/gc_2509.13198v1_termexp_2509_13198v1_015_001/canonical",
+  "repo_snapshot": {
+    "build_entry": "main.tex",
+    "main_tex": "main.tex",
+    "repo_id": "2509.13198v1",
+    "root_dir": "dataset/examples/fixtures/gc_2509.13198v1_termexp_2509_13198v1_015_001/repo",
+    "source_arxiv_id": "2509.13198v1",
+    "source_repo": "2509.13198v1"
+  },
+  "required_to_fix": [
+    "Restore the requested repository fact or named object and all of its linked carriers.",
+    "All data_sync_targets in the allowed files must be synchronized."
+  ],
+  "required_to_preserve": [
+    "Keep every data_preserve_target unchanged.",
+    "Do not alter unrelated numbers, names, citations, or similarly named objects."
+  ],
+  "schema_version": "runtime_case/v1",
+  "scope": {
+    "allowed_files": [
+      "CERImech.tex",
+      "appendix.tex",
+      "commands.tex",
+      "efficiency.tex",
+      "envy-free.tex",
+      "intro.tex",
+      "main.tex"
+    ],
+    "forbidden_files": [
+      "SP.tex",
+      "model.tex"
+    ],
+    "target_files": [
+      "CERImech.tex",
+      "appendix.tex",
+      "commands.tex",
+      "efficiency.tex",
+      "envy-free.tex",
+      "intro.tex",
+      "main.tex"
+    ]
+  },
+  "source_repo": "2509.13198v1",
+  "source_repo_id": "2509.13198v1",
+  "source_version_or_snapshot": "2509.13198v1",
+  "success_conditions": [
+    "The faulted repository is restored to the canonical linked fact/object state.",
+    "All linked carriers are synchronized and the repository remains within allowed edit scope.",
+    "Unrelated decoys and preserve targets remain unchanged."
+  ],
+  "target_match_mode": "semantic_default",
+  "task_family": "global_consistency_sync",
+  "task_subtype": "gcs_terminology_macro_sync"
+}

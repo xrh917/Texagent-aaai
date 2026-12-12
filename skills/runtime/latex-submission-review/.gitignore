@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.texagent_submission_review/
+.texagent_gcs_audit/
+.texagent_visual/
+.texagent_visual_preflight/

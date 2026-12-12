@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX Submission Review"
+  short_description: "Review LaTeX paper submission readiness without editing"
+  default_prompt: "Use $latex-submission-review to review a LaTeX paper or PDF for submission readiness and report evidence-backed findings, coverage gaps, and suggested author actions without modifying the paper."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TexAgent LaTeX Workflow"
+  short_description: "Route LaTeX tasks to six family skills"
+  default_prompt: "Use $texagent-latex-workflow to route this LaTeX repository task to the right family skill."

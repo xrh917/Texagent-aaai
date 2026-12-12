@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX Grounded Authoring"
+  short_description: "Build grounded LaTeX artifacts with visual closure"
+  default_prompt: "Use $latex-grounded-authoring to route the public task, create one bounded editable LaTeX artifact, and close compilation and rendered fidelity with the bundled tools."

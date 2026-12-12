@@ -1,0 +1,63 @@
+schema_version: submission_standards_sources/v1
+sources:
+  neurips_2025_cfp:
+    title: NeurIPS 2025 Call for Papers
+    url: ""
+    authority: venue
+    retrieved_at: "2026-07-05"
+    notes: Official NeurIPS 2025 CFP and submission requirements.
+  iclr_2026_author_guide:
+    title: ICLR 2026 Author Guide
+    url: ""
+    authority: venue
+    retrieved_at: "2026-07-05"
+    notes: Official ICLR 2026 author instructions.
+  icml_2026_cfp:
+    title: ICML 2026 Call for Papers
+    url: ""
+    authority: venue
+    retrieved_at: "2026-07-05"
+    notes: Official ICML 2026 submission requirements.
+  cvpr_2026_author_kit:
+    title: CVPR 2026 Author Kit
+    url: ""
+    authority: venue
+    retrieved_at: "2026-07-05"
+    notes: Official CVPR/ICCV/3DV author kit repository with CVPR 2026 release.
+  acm_taps_workflow:
+    title: ACM TAPS Production Workflow
+    url: ""
+    authority: publisher
+    retrieved_at: "2026-07-05"
+    notes: ACM source package processing and validation workflow.
+  arxiv_submit_tex:
+    title: arXiv TeX/LaTeX Submission Help
+    url: ""
+    authority: repository
+    retrieved_at: "2026-07-05"
+    notes: arXiv TeX package requirements and common submission mistakes.
+  acm_artifact_badging:
+    title: ACM Artifact Review and Badging
+    url: ""
+    authority: publisher
+    retrieved_at: "2026-07-05"
+    notes: ACM artifact availability, evaluation, and result validation badges.
+  equator_reporting_guidelines:
+    title: EQUATOR Reporting Guidelines Database
+    url: ""
+    authority: reporting_guideline_library
+    retrieved_at: "2026-07-05"
+    notes: Reporting guideline index used as a general reporting-rule source.
+  paperfit_vto:
+    title: PaperFit Visual Typesetting Optimization
+    url: ""
+    authority: research_system
+    retrieved_at: "2026-07-05"
+    notes: Research system for visual layout repair workflow and VTO taxonomy.
+  texagent_submission_discipline:
+    title: TexAgent Submission Discipline Synthesis
+    url: file:docs/submission-standards/README.md
+    authority: local_synthesis
+    retrieved_at: "2026-07-05"
+    notes: Local synthesis of submission-grade editing discipline.
+

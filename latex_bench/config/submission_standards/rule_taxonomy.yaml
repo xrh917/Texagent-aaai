@@ -1,0 +1,34 @@
+schema_version: submission_standards_taxonomy/v1
+layers:
+  venue_compliance: Target venue/template/page-limit/anonymity requirements.
+  build_and_package_hygiene: Build reproducibility and final submission package cleanliness.
+  content_integrity: Preservation of scientific content and paper objects.
+  visual_layout_quality: Rendered PDF readability and page-level layout quality.
+  checklist_and_reporting: Required checklists, disclosures, limitations, and reporting statements.
+  artifact_reproducibility: Code/data/artifact availability and reproducibility readiness.
+  editing_discipline: Allowed and forbidden repair actions.
+severities:
+  fatal: Failing this can invalidate a submission or benchmark deliverable.
+  major: Serious submission risk or visible quality defect.
+  minor: Non-blocking polish or documentation risk.
+  advisory: Guidance used by skills and reports but not directly scored.
+checker_kinds:
+  script: Deterministic source, log, PDF, or package checker.
+  vlm: Vision-language page-image judge.
+  llm: Text/source semantic judge.
+  hybrid: Script plus LLM/VLM evidence aggregation.
+  manual: Human-review fallback.
+evidence_types:
+  source_text: LaTeX or project source files.
+  rendered_pdf: Final compiled PDF.
+  page_images: Rendered PDF page images.
+  build_log: LaTeX/build logs.
+  package_tree: Source package and generated artifact tree.
+  checklist_file: Checklist or disclosure source/PDF text.
+  venue_assets: Official template/style/class files.
+  artifact_files: Code, data, README, scripts, or artifact bundle.
+rule_statuses:
+  pinned: Historical or yearly rule pack fixed for reproducible evaluation.
+  current: Non-yearly current rule pack with retrieval metadata.
+  draft: Draft pack that must not be used for benchmark scoring.
+

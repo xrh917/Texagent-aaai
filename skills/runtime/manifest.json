@@ -1,0 +1,55 @@
+{
+  "schema_version": "texagent-skills-release/v1",
+  "description": "Runtime solving skills for TexAgentBench: one shared orchestrator plus one skill per task family. Case-authoring and evolution skills are not part of this release.",
+  "source_snapshot": "active managed TexAgent skills, verified 2026-12-08",
+  "skills": [
+    {
+      "name": "texagent-latex-workflow",
+      "version": "v1.0.0",
+      "path": "texagent-latex-workflow",
+      "role": "runtime_orchestrator"
+    },
+    {
+      "name": "latex-source-understanding",
+      "version": "v3.1.1",
+      "path": "latex-source-understanding",
+      "role": "runtime_family",
+      "source_tree_sha256": "2eddae8a30fc1b87b40e932b7b24814ec0732a2a06e87594df10e29365f66cce"
+    },
+    {
+      "name": "latex-submission-review",
+      "version": "2.0.2",
+      "path": "latex-submission-review",
+      "role": "runtime_family",
+      "source_tree_sha256": "bd534a4c4f5483ba894c273064b95dbfa0866dea3e61ccf87e4b1de045d9b73b"
+    },
+    {
+      "name": "latex-grounded-authoring",
+      "version": "v3.2.7",
+      "path": "latex-grounded-authoring",
+      "role": "runtime_family",
+      "source_tree_sha256": "623f425972b1a0e3972efe0238e1c0e3a67fe8c72257d77bb35d7d4b749ccf7a"
+    },
+    {
+      "name": "latex-build-repair",
+      "version": "v3.2.11",
+      "path": "latex-build-repair",
+      "role": "runtime_family",
+      "source_tree_sha256": "9b3d879a47e528d6a1223260997b1c4f0ce76ca5e6626725851d9587be530ac5"
+    },
+    {
+      "name": "latex-layout-template",
+      "version": "v3.1.18",
+      "path": "latex-layout-template",
+      "role": "runtime_family",
+      "source_tree_sha256": "002011f0de901e924db577309efcd71844611460424bfe4bf24a53e4b3771fcd"
+    },
+    {
+      "name": "latex-consistency-sync",
+      "version": "v3.3.1",
+      "path": "latex-consistency-sync",
+      "role": "runtime_family",
+      "source_tree_sha256": "29c179497740052ea2404e7d599ae63fb80b5cde92527ea7f89531315ce6871b"
+    }
+  ]
+}
